@@ -1,0 +1,35 @@
+//
+// Created by alex_ on 23/10/2023.
+//
+#include <string>
+#include "vector"
+#include "set"
+#include <iostream>
+#include <fstream>
+#include <sstream>
+#include <iomanip>
+#include "class.h"
+#include "student.h"
+#include "schedule.h"
+using namespace std;
+
+#ifndef PROJETO1_DATA_MANAGEMENT_H
+#define PROJETO1_DATA_MANAGEMENT_H
+
+
+class Data_management {
+public:
+    std::vector<Schedule> schedules;
+    std::set<Student> students;
+    std::vector<Class> classes;
+
+    void createStudents();
+
+    void createSchedules();
+
+    void createClasses();
+
+};
+
+
+#endif //PROJETO1_DATA_MANAGEMENT_H
