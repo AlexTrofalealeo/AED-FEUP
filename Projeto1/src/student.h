@@ -30,15 +30,11 @@ class Student {
 
     void addClass(const Class class_);
 
-    void removeClass(const Class &ucTurma);
+    void removeClass(const Class &class_);
 
-    bool operator==(const Student student) const{
-        return up == student.up;
-    }
+    bool operator==(const Student student) const;
 
-    bool operator<(const Student& other) const {
-        return up < other.up;
-    }
+    bool operator<(const Student& other) const;
 
     Student(int up, std::string name, std::list<Class> classes);
 };

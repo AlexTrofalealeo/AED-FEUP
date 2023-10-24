@@ -23,6 +23,7 @@ public:
 
     Class(std::string ucCode, std::string classCode);
 
+    bool operator==(const Class class_) const;
 
 };
 

@@ -55,7 +55,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "d:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/cmake-build-debug"
+			"value" : "d:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/cmake-build-debug"
 		},
 		{
 			"name" : "CMAKE_CACHE_MAJOR_VERSION",
@@ -623,7 +623,7 @@
 				}
 			],
 			"type" : "INTERNAL",
-			"value" : "D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1"
+			"value" : "D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1"
 		},
 		{
 			"name" : "CMAKE_INSTALL_PREFIX",
@@ -1239,7 +1239,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/cmake-build-debug"
+			"value" : "D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/cmake-build-debug"
 		},
 		{
 			"name" : "Projeto1_IS_TOP_LEVEL",
@@ -1263,7 +1263,7 @@
 				}
 			],
 			"type" : "STATIC",
-			"value" : "D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1"
+			"value" : "D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1"
 		}
 	],
 	"kind" : "cache",

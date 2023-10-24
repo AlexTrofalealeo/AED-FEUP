@@ -1,0 +1,7 @@
+# ninja log v5
+38	1168	7198512724459579	CMakeFiles/Projeto1.dir/src/class_schedule.cpp.obj	557222ab8ac8a957
+0	1508	7198512727899496	CMakeFiles/Projeto1.dir/src/main.cpp.obj	ab05bfafbce25d96
+30	1875	7198512731554414	CMakeFiles/Projeto1.dir/src/data_management.cpp.obj	d973b4ba6e16923e
+5	478	7198513245285703	CMakeFiles/Projeto1.dir/src/class.cpp.obj	ed8ad4d2e29dc89d
+28	509	7198513245561922	CMakeFiles/Projeto1.dir/src/schedule.cpp.obj	67f03d1c8049b332
+17	873	7198513249237724	CMakeFiles/Projeto1.dir/src/menu.cpp.obj	8d239805ab10f30e

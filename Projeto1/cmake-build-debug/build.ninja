@@ -39,7 +39,7 @@ include CMakeFiles/rules.ninja
 #############################################
 # Logical path to working directory; prefix for absolute paths.
 
-cmake_ninja_workdir = D$:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/cmake-build-debug/
+cmake_ninja_workdir = D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/cmake-build-debug/
 # =============================================================================
 # Object build statements for EXECUTABLE target Projeto1
 
@@ -49,26 +49,44 @@ cmake_ninja_workdir = D$:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/cmake-build-debu
 
 build cmake_object_order_depends_target_Projeto1: phony || CMakeFiles/Projeto1.dir
 
-build CMakeFiles/Projeto1.dir/src/main.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/src/main.cpp || cmake_object_order_depends_target_Projeto1
+build CMakeFiles/Projeto1.dir/src/main.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/main.cpp || cmake_object_order_depends_target_Projeto1
   DEP_FILE = CMakeFiles\Projeto1.dir\src\main.cpp.obj.d
   FLAGS = -g -std=gnu++14
   OBJECT_DIR = CMakeFiles\Projeto1.dir
   OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
 
-build CMakeFiles/Projeto1.dir/src/student.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/src/student.cpp || cmake_object_order_depends_target_Projeto1
+build CMakeFiles/Projeto1.dir/src/student.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/student.cpp || cmake_object_order_depends_target_Projeto1
   DEP_FILE = CMakeFiles\Projeto1.dir\src\student.cpp.obj.d
   FLAGS = -g -std=gnu++14
   OBJECT_DIR = CMakeFiles\Projeto1.dir
   OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
 
-build CMakeFiles/Projeto1.dir/src/classes.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/src/classes.cpp || cmake_object_order_depends_target_Projeto1
-  DEP_FILE = CMakeFiles\Projeto1.dir\src\classes.cpp.obj.d
+build CMakeFiles/Projeto1.dir/src/class.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/class.cpp || cmake_object_order_depends_target_Projeto1
+  DEP_FILE = CMakeFiles\Projeto1.dir\src\class.cpp.obj.d
   FLAGS = -g -std=gnu++14
   OBJECT_DIR = CMakeFiles\Projeto1.dir
   OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
 
-build CMakeFiles/Projeto1.dir/src/class_schedules.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/src/class_schedules.cpp || cmake_object_order_depends_target_Projeto1
-  DEP_FILE = CMakeFiles\Projeto1.dir\src\class_schedules.cpp.obj.d
+build CMakeFiles/Projeto1.dir/src/class_schedule.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/class_schedule.cpp || cmake_object_order_depends_target_Projeto1
+  DEP_FILE = CMakeFiles\Projeto1.dir\src\class_schedule.cpp.obj.d
+  FLAGS = -g -std=gnu++14
+  OBJECT_DIR = CMakeFiles\Projeto1.dir
+  OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
+
+build CMakeFiles/Projeto1.dir/src/schedule.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/schedule.cpp || cmake_object_order_depends_target_Projeto1
+  DEP_FILE = CMakeFiles\Projeto1.dir\src\schedule.cpp.obj.d
+  FLAGS = -g -std=gnu++14
+  OBJECT_DIR = CMakeFiles\Projeto1.dir
+  OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
+
+build CMakeFiles/Projeto1.dir/src/data_management.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/data_management.cpp || cmake_object_order_depends_target_Projeto1
+  DEP_FILE = CMakeFiles\Projeto1.dir\src\data_management.cpp.obj.d
+  FLAGS = -g -std=gnu++14
+  OBJECT_DIR = CMakeFiles\Projeto1.dir
+  OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
+
+build CMakeFiles/Projeto1.dir/src/menu.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/menu.cpp || cmake_object_order_depends_target_Projeto1
+  DEP_FILE = CMakeFiles\Projeto1.dir\src\menu.cpp.obj.d
   FLAGS = -g -std=gnu++14
   OBJECT_DIR = CMakeFiles\Projeto1.dir
   OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
@@ -81,7 +99,7 @@ build CMakeFiles/Projeto1.dir/src/class_schedules.cpp.obj: CXX_COMPILER__Projeto
 #############################################
 # Link the executable Projeto1.exe
 
-build Projeto1.exe: CXX_EXECUTABLE_LINKER__Projeto1_Debug CMakeFiles/Projeto1.dir/src/main.cpp.obj CMakeFiles/Projeto1.dir/src/student.cpp.obj CMakeFiles/Projeto1.dir/src/classes.cpp.obj CMakeFiles/Projeto1.dir/src/class_schedules.cpp.obj
+build Projeto1.exe: CXX_EXECUTABLE_LINKER__Projeto1_Debug CMakeFiles/Projeto1.dir/src/main.cpp.obj CMakeFiles/Projeto1.dir/src/student.cpp.obj CMakeFiles/Projeto1.dir/src/class.cpp.obj CMakeFiles/Projeto1.dir/src/class_schedule.cpp.obj CMakeFiles/Projeto1.dir/src/schedule.cpp.obj CMakeFiles/Projeto1.dir/src/data_management.cpp.obj CMakeFiles/Projeto1.dir/src/menu.cpp.obj
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\Projeto1.dir
@@ -96,7 +114,7 @@ build Projeto1.exe: CXX_EXECUTABLE_LINKER__Projeto1_Debug CMakeFiles/Projeto1.di
 # Utility command for edit_cache
 
 build CMakeFiles/edit_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\Alex\FEUP\3ano\1Semestre\AED\Projeto1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2022.2.4\bin\cmake\win\bin\cmake.exe" -E echo "No interactive CMake dialog available.""
+  COMMAND = cmd.exe /C "cd /D D:\Alex\FEUP\3ano\1Semestre\AED\AEDprojects\Projeto1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2022.2.4\bin\cmake\win\bin\cmake.exe" -E echo "No interactive CMake dialog available.""
   DESC = No interactive CMake dialog available...
   restat = 1
 
@@ -107,7 +125,7 @@ build edit_cache: phony CMakeFiles/edit_cache.util
 # Utility command for rebuild_cache
 
 build CMakeFiles/rebuild_cache.util: CUSTOM_COMMAND
-  COMMAND = cmd.exe /C "cd /D D:\Alex\FEUP\3ano\1Semestre\AED\Projeto1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2022.2.4\bin\cmake\win\bin\cmake.exe" --regenerate-during-build -SD:\Alex\FEUP\3ano\1Semestre\AED\Projeto1 -BD:\Alex\FEUP\3ano\1Semestre\AED\Projeto1\cmake-build-debug"
+  COMMAND = cmd.exe /C "cd /D D:\Alex\FEUP\3ano\1Semestre\AED\AEDprojects\Projeto1\cmake-build-debug && "C:\Program Files\JetBrains\CLion 2022.2.4\bin\cmake\win\bin\cmake.exe" --regenerate-during-build -SD:\Alex\FEUP\3ano\1Semestre\AED\AEDprojects\Projeto1 -BD:\Alex\FEUP\3ano\1Semestre\AED\AEDprojects\Projeto1\cmake-build-debug"
   DESC = Running CMake to regenerate build system...
   pool = console
   restat = 1
@@ -125,7 +143,7 @@ build Projeto1: phony Projeto1.exe
 # =============================================================================
 
 #############################################
-# Folder: D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/cmake-build-debug
+# Folder: D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/cmake-build-debug
 
 build all: phony Projeto1.exe
 
