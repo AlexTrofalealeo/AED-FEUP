@@ -34,8 +34,11 @@ void Student::addClass(const Class class_){
 }
 
 void Student::removeClass(const Class &class_){
-    auto itt = std::find(this->classes.begin(), this->classes.end(),class_);
-    this->classes.erase(itt);
+    for(auto i=this->classes.begin();i!= this->classes.end(); i++){
+        if(i->operator==(class_)){
+            this->classes.erase(i);
+        }
+    }
 }
 
 bool Student::operator==(const Student student) const{
