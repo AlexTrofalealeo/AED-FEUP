@@ -21,15 +21,62 @@ void Menu::menu(){
     cin >> input;
 
     if(input=='1'){
-        set<Student> students = dataManagement.students;
-        for(auto i=students.begin(); i!=students.end(); i++){
-            cout <<"Up: " << i->getUp() << "    Name: " << i->getName() << endl;
-            cout<<"Classes:" << endl;
-            list<Class> classes = i->getClasses();
-            for(auto j=classes.begin(); j!=classes.end(); j++){
-                cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode()<<endl;
+        cout << "|========================================|" << endl;
+        cout << "|               SORT BY                  |" << endl;
+        cout << "|========================================|" << endl;
+        cout << "| 1. UP                                  |" << endl;
+        cout << "| 2. Name                                |" << endl;
+        cout << "| 0. quit                                |" << endl;
+        cout << "|========================================|" << endl;
+        cin >> input;
+
+        if (input=='1') {
+            set<Student> students = dataManagement.students;
+            auto cmp = [](const Student& a, const Student& b) {
+                return a.getUp() > b.getUp();  // function to sort by up
+            };
+
+            std::priority_queue<Student, std::vector<Student>, decltype(cmp)> studentQueue(cmp);
+
+            // Insert students into the priority_queue
+            for (const Student& student : students) {
+                studentQueue.push(student);
             }
-            cout << "------------------------------------------" << endl;
+            while (!studentQueue.empty()) {
+                Student topStudent = studentQueue.top();
+                cout <<"UP: " << topStudent.getUp() << "    Name: " << topStudent.getName() << endl;
+                cout<<"Classes:" << endl;
+                list<Class> classes = topStudent.getClasses();
+                for(auto j=classes.begin(); j!=classes.end(); j++){
+                    cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode()<<endl;
+                }
+                cout << "------------------------------------------" << endl;
+                studentQueue.pop();
+            }
+        }
+        if (input=='2') {
+            set<Student> students = dataManagement.students;
+            auto cmp = [](const Student& a, const Student& b) {
+                return a.getName() > b.getName();  // function to sort by name
+            };
+
+            std::priority_queue<Student, std::vector<Student>, decltype(cmp)> studentQueue(cmp);
+
+            // Insert students into the priority_queue
+            for (const Student& student : students) {
+                studentQueue.push(student);
+            }
+            while (!studentQueue.empty()) {
+                Student topStudent = studentQueue.top();
+                cout <<"Name: " << topStudent.getName() << "    UP: " << topStudent.getUp() << endl;
+                cout<<"Classes:" << endl;
+                list<Class> classes = topStudent.getClasses();
+                for(auto j=classes.begin(); j!=classes.end(); j++){
+                    cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode()<<endl;
+                }
+                cout << "------------------------------------------" << endl;
+                studentQueue.pop();
+            }
         }
     }
     else if(input=='2'){
