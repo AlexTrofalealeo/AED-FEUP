@@ -10,6 +10,7 @@ void Menu::menu(){
     dataManagement.createClasses();
     dataManagement.createSchedules();
     dataManagement.createStudents();
+    start:
     cout << "|========================================|" << endl;
     cout << "|                  MENU                  |" << endl;
     cout << "|========================================|" << endl;
@@ -26,7 +27,7 @@ void Menu::menu(){
         cout << "|========================================|" << endl;
         cout << "| 1. UP                                  |" << endl;
         cout << "| 2. Name                                |" << endl;
-        cout << "| 0. quit                                |" << endl;
+        cout << "| 0. Go Home                             |" << endl;
         cout << "|========================================|" << endl;
         cin >> input;
 
@@ -77,6 +78,9 @@ void Menu::menu(){
                 cout << "------------------------------------------" << endl;
                 studentQueue.pop();
             }
+        }
+        else if (input == '0') {
+            goto start;
         }
     }
     else if(input=='2'){
