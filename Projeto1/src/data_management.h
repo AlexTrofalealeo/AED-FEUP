@@ -29,6 +29,16 @@ public:
 
     void createClasses();
 
+    vector<Student> orderStudentsName();
+
+    vector<Student> orderStudentsUp();
+
+    void printStudents(vector<Student> students);
+
+    Student findName(string name);
+
+    Student findUp(int up);
+
 };
 
 

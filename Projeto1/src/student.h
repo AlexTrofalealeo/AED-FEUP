@@ -37,6 +37,8 @@ class Student {
     bool operator<(const Student& other) const;
 
     Student(int up, std::string name, std::list<Class> classes);
+
+    void print();
 };
 
 

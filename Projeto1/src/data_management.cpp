@@ -87,3 +87,93 @@ void Data_management::createStudents(){
         }
     }
 }
+
+vector<Student> Data_management::orderStudentsName() {
+    vector<Student> res;
+    auto cmp = [](const Student &a, const Student &b) {
+        return a.getName() > b.getName();  // function to sort by name
+    };
+
+    std::priority_queue<Student, std::vector<Student>, decltype(cmp)> studentQueue(cmp);
+
+    // Insert students into the priority_queue
+    for (const Student &student: students) {
+        studentQueue.push(student);
+    }
+    while (!studentQueue.empty()) {
+        Student topStudent = studentQueue.top();
+        res.push_back(topStudent);
+        studentQueue.pop();
+    }
+    return res;
+}
+
+vector<Student> Data_management::orderStudentsUp() {
+    vector<Student> res;
+    auto cmp = [](const Student &a, const Student &b) {
+        return a.getUp() > b.getUp();  // function to sort by name
+    };
+
+    std::priority_queue<Student, std::vector<Student>, decltype(cmp)> studentQueue(cmp);
+
+    // Insert students into the priority_queue
+    for (const Student &student: students) {
+        studentQueue.push(student);
+    }
+    while (!studentQueue.empty()) {
+        Student topStudent = studentQueue.top();
+        res.push_back(topStudent);
+        studentQueue.pop();
+    }
+    return res;
+}
+
+void Data_management::printStudents(vector<Student> students) {
+    for (Student student : students) {
+        cout << "Name: " << student.getName() << "    UP: " << student.getUp() << endl;
+        cout << "Classes:" << endl;
+        list <Class> classes = student.getClasses();
+        for (auto j = classes.begin(); j != classes.end(); j++) {
+            cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << endl;
+        }
+        cout << "------------------------------------------" << endl;
+    }
+}
+
+Student Data_management::findName(string name) {
+    vector<Student> students = orderStudentsName();
+    int min = 0;
+    int max = students.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (students[mid].getName() == name) {
+            return students[mid];
+        }
+
+        else if (students[mid].getName() < name) {
+            max = mid + 1;
+        }
+        else {
+            min = mid - 1;
+        }
+    }
+}
+
+Student Data_management::findUp(int up) {
+    vector<Student> students = orderStudentsUp();
+    int min = 0;
+    int max = students.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (students[mid].getUp() == up) {
+            return students[mid];
+        }
+
+        else if (students[mid].getUp() < up) {
+            max = mid + 1;
+        }
+        else {
+            min = mid - 1;
+        }
+    }
+}

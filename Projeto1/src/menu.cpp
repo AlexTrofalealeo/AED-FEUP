@@ -8,6 +8,7 @@
 
 void Menu::menu(){
     char inputChar;
+    std::string line;
     Data_management dataManagement;
     dataManagement.createClasses();
     dataManagement.createSchedules();
@@ -21,8 +22,8 @@ void Menu::menu(){
     cout << "| 3. See schedules                       |" << endl;
     cout << "| 0. quit                                |" << endl;
     cout << "|========================================|" << endl;
-    cin >> inputChar;
-
+    getline(std::cin, line);
+    inputChar = line[0];
     if (inputChar == '1') {
         vector<Student> students = dataManagement.students;
         seeStudents:
@@ -34,64 +35,25 @@ void Menu::menu(){
         cout << "| 3. Order and Filter                    |" << endl;
         cout << "| 0. Go Home                             |" << endl;
         cout << "|========================================|" << endl;
-        cin >> inputChar;
+        getline(std::cin, line);
+        inputChar = line[0];
         if (inputChar == '1') {
-            string inputString;
             cout << "|========================================|" << endl;
             cout << "|              ENTER NAME                |" << endl;
             cout << "|========================================|" << endl;
-            cin.clear();  // Clear the error flags
-            cin.sync();   // Synchronize the stream
-
-            getline(cin, inputString);
-            int min = 0;
-            int max = students.size() - 1;
-            while (min <= max) {
-                int mid = min + (max - min) / 2;
-                if (students[mid].getName() == inputString) {
-                    cout << "UP: " << students[mid].getUp() << "    Name: " << students[mid].getName() << endl;
-                    cout << "Classes:" << endl;
-                    list <Class> classes = students[mid].getClasses();
-                    for (auto j = classes.begin(); j != classes.end(); j++) {
-                        cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << endl;
-                    }
-                    break;
-                }
-                else if (students[mid].getName() < inputString) {
-                    max = mid + 1;
-                }
-                else {
-                    min = mid - 1;
-                }
-            }
-        }// search by name
+            string inputString;
+            getline(cin >> ws, inputString);
+            dataManagement.findName(inputString).print();
+        } // search by name
         else if (inputChar == '2') {
-            int inputInt;
             cout << "|========================================|" << endl;
             cout << "|                ENTER UP                |" << endl;
             cout << "|========================================|" << endl;
+            int inputInt;
             cin >> inputInt;
-            int min = 0;
-            int max = students.size() - 1;
-            while (min <= max) {
-                int mid = min + (max - min) / 2;
-                if (students[mid].getUp() == inputInt) {
-                    cout << "UP: " << students[mid].getUp() << "    Name: " << students[mid].getName() << endl;
-                    cout << "Classes:" << endl;
-                    list <Class> classes = students[mid].getClasses();
-                    for (auto j = classes.begin(); j != classes.end(); j++) {
-                        cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << endl;
-                    }
-                    break;
-                }
-                else if (students[mid].getUp() < inputInt) {
-                    max = mid + 1;
-                }
-                else {
-                    min = mid - 1;
-                }
-            }
-        }// search by name
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            dataManagement.findUp(inputInt).print();
+        } // search by up
         else if (inputChar == '3') {
             cout << "|========================================|" << endl;
             cout << "|               SORT BY                  |" << endl;
@@ -100,59 +62,20 @@ void Menu::menu(){
             cout << "| 2. Name                                |" << endl;
             cout << "| 0. Go Back                             |" << endl;
             cout << "|========================================|" << endl;
-            cin >> inputChar;
+            getline(std::cin, line);
+            inputChar = line[0];
 
             if (inputChar == '1') {
-                auto cmp = [](const Student &a, const Student &b) {
-                    return a.getUp() > b.getUp();  // function to sort by up
-                };
-
-                std::priority_queue<Student, std::vector<Student>, decltype(cmp)> studentQueue(cmp);
-
-                // Insert students into the priority_queue
-                for (const Student &student: students) {
-                    studentQueue.push(student);
-                }
-                while (!studentQueue.empty()) {
-                    Student topStudent = studentQueue.top();
-                    cout << "UP: " << topStudent.getUp() << "    Name: " << topStudent.getName() << endl;
-                    cout << "Classes:" << endl;
-                    list <Class> classes = topStudent.getClasses();
-                    for (auto j = classes.begin(); j != classes.end(); j++) {
-                        cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << endl;
-                    }
-                    cout << "------------------------------------------" << endl;
-                    studentQueue.pop();
-                }
+                dataManagement.printStudents(dataManagement.orderStudentsUp());
             }
             if (inputChar == '2') {
-                auto cmp = [](const Student &a, const Student &b) {
-                    return a.getName() > b.getName();  // function to sort by name
-                };
-
-                std::priority_queue<Student, std::vector<Student>, decltype(cmp)> studentQueue(cmp);
-
-                // Insert students into the priority_queue
-                for (const Student &student: students) {
-                    studentQueue.push(student);
-                }
-                while (!studentQueue.empty()) {
-                    Student topStudent = studentQueue.top();
-                    cout << "Name: " << topStudent.getName() << "    UP: " << topStudent.getUp() << endl;
-                    cout << "Classes:" << endl;
-                    list <Class> classes = topStudent.getClasses();
-                    for (auto j = classes.begin(); j != classes.end(); j++) {
-                        cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << endl;
-                    }
-                    cout << "------------------------------------------" << endl;
-                    studentQueue.pop();
-                }
+                dataManagement.printStudents(dataManagement.orderStudentsName());
             }
             else if (inputChar == '0') {goto seeStudents;}
-        } // sort by options
-        else if (inputChar == '0') {goto start;}
+            } // order and filter
+        else if (inputChar == '0') {goto start;} // go home
     }
-    else if(inputChar == '2'){
+    else if (inputChar == '2'){
         vector<Class> classes = dataManagement.classes;
         for(int i=0; i<classes.size();i++){
             cout << "UcCode: " << classes[i].getUcCode() << "    ClassCode: " << classes[i].getClassCode()<<endl;
@@ -169,9 +92,6 @@ void Menu::menu(){
             cout << "--------------------------------------" << endl;
         }
     }
-    else if(inputChar == '0'){}
-    else{
-        cout << "Wrong input" << endl;
-    }
-
+    else if(inputChar == '0'){goto start;}
+    else{cout << "Wrong input" << endl; goto start;}
 }
