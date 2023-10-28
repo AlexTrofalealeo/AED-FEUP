@@ -20,7 +20,7 @@ using namespace std;
 class Data_management {
 public:
     std::vector<Schedule> schedules;
-    std::set<Student> students;
+    std::vector<Student> students;
     std::vector<Class> classes;
 
     void createStudents();

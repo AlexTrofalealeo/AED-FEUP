@@ -55,7 +55,7 @@ void Data_management::createStudents(){
     std::vector<std::string> lineV(4);
     std::string name, ucCode, classCode;
     int up;
-    int last_up=0;
+
     std::string line_r, word;
 
     std::getline(in, line_r); // skip header
@@ -65,33 +65,25 @@ void Data_management::createStudents(){
         while(std::getline(iss, word, ',')) {
             lineV.push_back(word);
         }
-        up = stoi(lineV[0]);
+        up = std::stoi(lineV[0]);
         name = lineV[1];
         ucCode = lineV[2];
         classCode = lineV[3];
 
-        if(up==last_up){
-            auto pos=students.find(Student(up,name));
-            if(pos!=students.end()){
-                Student student=*pos;
-                student.addClass(Class(ucCode,classCode));
-                students.erase(pos);
-                students.insert(student);
+        bool found = false;
+
+        for (auto& student : students) {
+            if (student.getUp() == up && student.getName() == name) {
+                student.addClass(Class(ucCode, classCode));
+                found = true;
+                break;
             }
-            else{
-                Student student(up, name);
-                student.addClass(Class(ucCode,classCode));
-                students.insert(student);
-            }
-        }
-        else{
-            Student student(up, name);
-            student.addClass(Class(ucCode,classCode));
-            students.insert(student);
         }
 
-        last_up=up;
+        if (!found) {
+            Student student(up, name);
+            student.addClass(Class(ucCode, classCode));
+            students.push_back(student);
+        }
     }
 }
-
-
