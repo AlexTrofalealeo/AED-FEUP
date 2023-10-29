@@ -34,18 +34,16 @@ std::list<Class> Student::getClasses() const{
     return this->classes;
 }
 
-void Student::addClass(Class class_){
+void Student::addClass(Class& class_){
     this->classes.push_back(class_);
-    class_.addNumOfStudents(1);
 }
 
-void Student::removeClass(Class class_){
+void Student::removeClass(Class& class_){
     for(auto i=this->classes.begin();i!= this->classes.end(); i++){
         if(i->operator==(class_)){
             this->classes.erase(i);
         }
     }
-    class_.addNumOfStudents(-1);
 }
 
 Class Student::searchByUc(std::string uc) const {

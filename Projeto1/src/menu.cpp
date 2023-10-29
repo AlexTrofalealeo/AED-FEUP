@@ -87,10 +87,10 @@ void Menu::menu(){
         else if (input == '0') {goto start;} // go home
     }
     else if(input=='2'){
-        vector<Class> classes = data.classes;
+        vector<Class> classes = data.orderClasses();
         for(int i=0; i<classes.size();i++){
-            cout << "UcCode: " << classes[i].getUcCode() << "    ClassCode: " << classes[i].getClassCode()<<endl;
-            cout << "--------------------------------------" << endl;
+            cout << "UcCode: " << classes[i].getUcCode() << "    ClassCode: " << classes[i].getClassCode() << "    Number of students: " << classes[i].getNumOfStudents()<<endl;
+            cout << "----------------------------------------------------------------" << endl;
         }
     }
     else if(input=='3'){
@@ -109,8 +109,10 @@ void Menu::menu(){
     else if(input=='5'){
         requests();
     }
-    else if(input == '0'){}
-    else{cout << "Wrong input" << endl; goto start;}
+    else if(input == '0'){goto end;}
+    else{cout << "Wrong input" << endl;}
+    goto start;
+    end:;
 }
 
 void Menu::consult(){
@@ -188,23 +190,23 @@ void Menu::requests() {
     cin >> input;
 
     if(input=='1'){
-        set<Student> students = data.students;
+        vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
         cin >> up;
-        auto it = students.find(Student(up,""));
-        if(it!=students.end()){
-            if(it->getClasses().size()<7){
+        Student student = data.findUp(up);
+        if(student.operator==(Student(0,""))){
+            cout << "Student not found." << endl;
+        }
+        else{
+            if(student.getClasses().size()<7){
                 cout << "Enter a UC: (ex.: L.EIC001)" << endl;
                 cin >> uc1;
-                auto c = it->searchByUc(uc1);
+                Class c = student.searchByUc(uc1);
                 if(c.operator==(Class("",""))){
-                    auto student = *it;
-                    auto pos=students.find(student);
-                    if(pos!=students.end()) {
-                        student.addClass(Class(uc1, ""));
-                        students.erase(pos);
-                        students.insert(student);
-                    }
+                    c=Class(uc1,"");
+                    student.addClass(c);
+                    data.update(student);
+                    data.update(c,1);
                 }
                 else{
                     cout << "Cannot register in a UC already registered." << endl;
@@ -214,34 +216,27 @@ void Menu::requests() {
                 cout << "Cannot register in more than 7 UCs." << endl;
             }
         }
-        else{
-            cout << "Student not found." << endl;
-        }
     }
     else if(input=='2'){
-        set<Student> students = data.students;
+        vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
         cin >> up;
-        auto it = students.find(Student(up,""));
-        if(it!=students.end()){
+        Student student = data.findUp(up);
+        if(student.operator==(Student(0,""))){
+            cout << "Student not found." << endl;
+        }
+        else{
             cout << "Enter a UC: (ex.: L.EIC001)" << endl;
             cin >> uc1;
-            auto c = it->searchByUc(uc1);
+            Class c = student.searchByUc(uc1);
             if(c.operator==(Class("",""))){
                 cout << "UC not found." << endl;
             }
             else{
-                auto student = *it;
-                auto pos=students.find(student);
-                if(pos!=students.end()) {
-                    student.removeClass(c);
-                    students.erase(pos);
-                    students.insert(student);
-                }
+                student.removeClass(c);
+                data.update(student);
+                data.update(c,-1);
             }
-        }
-        else{
-            cout << "Student not found." << endl;
         }
     }
     else if(input=='3'){

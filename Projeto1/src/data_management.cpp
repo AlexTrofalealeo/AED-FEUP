@@ -69,12 +69,12 @@ void Data_management::createStudents(){
         name = lineV[1];
         ucCode = lineV[2];
         classCode = lineV[3];
-
+        Class aClass=Class(ucCode,classCode);
         bool found = false;
 
         for (auto& student : students) {
             if (student.getUp() == up && student.getName() == name) {
-                student.addClass(Class(ucCode, classCode));
+                student.addClass(aClass);
                 found = true;
                 break;
             }
@@ -82,9 +82,10 @@ void Data_management::createStudents(){
 
         if (!found) {
             Student student(up, name);
-            student.addClass(Class(ucCode, classCode));
+            student.addClass(aClass);
             students.push_back(student);
         }
+        this->update(aClass,1);
     }
 }
 
@@ -128,6 +129,30 @@ vector<Student> Data_management::orderStudentsUp() {
     return res;
 }
 
+vector<Class> Data_management::orderClasses() {
+    vector<Class> res;
+    auto cmp = [](const Class &a, const Class &b) {
+        if(a.getUcCode() > b.getUcCode()) return true;
+        else if(a.getUcCode() == b.getUcCode()){
+            if(a.getClassCode() > b.getClassCode()) return true;
+        }
+        return false;
+    };
+
+    std::priority_queue<Class, std::vector<Class>, decltype(cmp)> classQueue(cmp);
+
+    // Insert students into the priority_queue
+    for (const Class &class_: classes) {
+        classQueue.push(class_);
+    }
+    while (!classQueue.empty()) {
+        Class topStudent = classQueue.top();
+        res.push_back(topStudent);
+        classQueue.pop();
+    }
+    return res;
+}
+
 void Data_management::printStudents(vector<Student> students) {
     for (Student student : students) {
         cout << "Name: " << student.getName() << "    UP: " << student.getUp() << endl;
@@ -143,7 +168,7 @@ void Data_management::printStudents(vector<Student> students) {
 Student Data_management::findName(string name) {
     vector<Student> students = orderStudentsName();
     int min = 0;
-    int max = students.size() - 1;
+    int max = (int)students.size() - 1;
     while (min <= max) {
         int mid = min + (max - min) / 2;
         if (students[mid].getName() == name) {
@@ -151,18 +176,19 @@ Student Data_management::findName(string name) {
         }
 
         else if (students[mid].getName() < name) {
-            max = mid + 1;
+            min = mid + 1;
         }
         else {
-            min = mid - 1;
+            max = mid - 1;
         }
     }
+    return Student(0,"");
 }
 
 Student Data_management::findUp(int up) {
     vector<Student> students = orderStudentsUp();
     int min = 0;
-    int max = students.size() - 1;
+    int max = (int)students.size() - 1;
     while (min <= max) {
         int mid = min + (max - min) / 2;
         if (students[mid].getUp() == up) {
@@ -170,10 +196,74 @@ Student Data_management::findUp(int up) {
         }
 
         else if (students[mid].getUp() < up) {
-            max = mid + 1;
+            min = mid + 1;
         }
         else {
-            min = mid - 1;
+            max = mid - 1;
         }
+    }
+    return Student(0,"");
+}
+
+int Data_management::findPos(Student student) {
+    vector<Student> students = orderStudentsUp();
+    int min = 0;
+    int max = (int)students.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (students[mid].getUp() == student.getUp()) {
+            return mid;
+        }
+
+        else if (students[mid].getUp() < student.getUp()) {
+            min = mid + 1;
+        }
+        else {
+            max = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int Data_management::findPos(Class class_) {
+    vector<Class> classes = orderClasses();
+    int min = 0;
+    int max = (int)classes.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (classes[mid].getUcCode() == class_.getUcCode()) {
+            if (classes[mid].getClassCode() == class_.getClassCode()) {
+                return mid;
+            }
+
+            else if (classes[mid].getClassCode() < class_.getClassCode()) {
+                min = mid + 1;
+            }
+            else {
+                max = mid - 1;
+            }
+        }
+
+        else if (classes[mid].getUcCode() < class_.getUcCode()) {
+            min = mid + 1;
+        }
+        else {
+            max = mid - 1;
+        }
+    }
+    return -1;
+}
+
+void Data_management::update(Student student){
+    int i = findPos(student);
+    if(i>=0) {
+        this->students[i] = student;
+    }
+}
+
+void Data_management::update(Class class_,int n){
+    int i = findPos(class_);
+    if(i>=0){
+        this->classes[i].addNumOfStudents(n);
     }
 }

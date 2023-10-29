@@ -28,9 +28,9 @@ class Student {
 
     std::list<Class> getClasses() const;
 
-    void addClass(Class class_);
+    void addClass(Class& class_);
 
-    void removeClass(Class class_);
+    void removeClass(Class& class_);
 
     Class searchByUc(std::string uc) const;
 
