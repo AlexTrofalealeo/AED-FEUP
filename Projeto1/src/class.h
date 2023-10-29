@@ -11,6 +11,7 @@ class Class {
 private:
     std::string ucCode;
     std::string classCode;
+    int numOfStudents=0;
 public:
 
     std::string getUcCode() const;
@@ -20,6 +21,10 @@ public:
     std::string getClassCode() const;
 
     void setClassCode(std::string classCode);
+
+    void addNumOfStudents(int num);
+
+    bool checkVacancy(Class class_) const;
 
     Class(std::string ucCode, std::string classCode);
 

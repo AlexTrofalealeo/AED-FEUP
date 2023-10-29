@@ -7,25 +7,39 @@
 #include "menu.h"
 
 void Menu::menu(){
-    char inputChar;
-    std::string line;
-    Data_management dataManagement;
-    dataManagement.createClasses();
-    dataManagement.createSchedules();
-    dataManagement.createStudents();
+
+    char input;
+    data.createClasses();
+    data.createSchedules();
+    data.createStudents();
     start:
+
     cout << "|========================================|" << endl;
     cout << "|                  MENU                  |" << endl;
     cout << "|========================================|" << endl;
     cout << "| 1. See students                        |" << endl;
     cout << "| 2. See classes                         |" << endl;
     cout << "| 3. See schedules                       |" << endl;
-    cout << "| 0. quit                                |" << endl;
+    //---------------------------To be removed---------------------------//
+    cout << "| 4. Consult                             |" << endl;
+    cout << "| 5. Requests                            |" << endl;
+    cout << "| 0. Quit                                |" << endl;
     cout << "|========================================|" << endl;
-    getline(std::cin, line);
-    inputChar = line[0];
-    if (inputChar == '1') {
-        vector<Student> students = dataManagement.students;
+    cin >> input;
+    /*if(input=='1'){
+        sset<Student> students = data.students;
+        for(auto i=students.begin(); i!=students.end(); i++){
+            cout <<"Up: " << i->getUp() << "    Name: " << i->getName() << endl;
+            cout<<"Classes:" << endl;
+            list<Class> classes = i->getClasses();
+            for(auto j=classes.begin(); j!=classes.end(); j++){
+                cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode()<<endl;
+            }
+            cout << "------------------------------------------" << endl;
+        }
+    } */
+    if (input == '1') {
+        vector<Student> students = data.students; //SET
         seeStudents:
         cout << "|========================================|" << endl;
         cout << "|              SEE STUDENTS              |" << endl;
@@ -35,26 +49,25 @@ void Menu::menu(){
         cout << "| 3. Order and Filter                    |" << endl;
         cout << "| 0. Go Home                             |" << endl;
         cout << "|========================================|" << endl;
-        getline(std::cin, line);
-        inputChar = line[0];
-        if (inputChar == '1') {
+        cin >> input;
+        if (input == '1') {
             cout << "|========================================|" << endl;
             cout << "|              ENTER NAME                |" << endl;
             cout << "|========================================|" << endl;
             string inputString;
             getline(cin >> ws, inputString);
-            dataManagement.findName(inputString).print();
+            data.findName(inputString).print();
         } // search by name
-        else if (inputChar == '2') {
+        else if (input == '2') {
             cout << "|========================================|" << endl;
             cout << "|                ENTER UP                |" << endl;
             cout << "|========================================|" << endl;
             int inputInt;
             cin >> inputInt;
             cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            dataManagement.findUp(inputInt).print();
+            data.findUp(inputInt).print();
         } // search by up
-        else if (inputChar == '3') {
+        else if (input == '3') {
             cout << "|========================================|" << endl;
             cout << "|               SORT BY                  |" << endl;
             cout << "|========================================|" << endl;
@@ -62,28 +75,26 @@ void Menu::menu(){
             cout << "| 2. Name                                |" << endl;
             cout << "| 0. Go Back                             |" << endl;
             cout << "|========================================|" << endl;
-            getline(std::cin, line);
-            inputChar = line[0];
-
-            if (inputChar == '1') {
-                dataManagement.printStudents(dataManagement.orderStudentsUp());
+            cin >> input;
+            if (input == '1') {
+                data.printStudents(data.orderStudentsUp());
             }
-            if (inputChar == '2') {
-                dataManagement.printStudents(dataManagement.orderStudentsName());
+            if (input == '2') {
+                data.printStudents(data.orderStudentsName());
             }
-            else if (inputChar == '0') {goto seeStudents;}
+            else if (input == '0') {goto seeStudents;}
             } // order and filter
-        else if (inputChar == '0') {goto start;} // go home
+        else if (input == '0') {goto start;} // go home
     }
-    else if (inputChar == '2'){
-        vector<Class> classes = dataManagement.classes;
+    else if(input=='2'){
+        vector<Class> classes = data.classes;
         for(int i=0; i<classes.size();i++){
             cout << "UcCode: " << classes[i].getUcCode() << "    ClassCode: " << classes[i].getClassCode()<<endl;
             cout << "--------------------------------------" << endl;
         }
     }
-    else if(inputChar == '3'){
-        vector<Schedule> schedules = dataManagement.schedules;
+    else if(input=='3'){
+        vector<Schedule> schedules = data.schedules;
         for(int i=0; i<schedules.size();i++){
             cout << "UcCode: " << schedules[i].getClass().getUcCode() << "    ClassCode: " << schedules[i].getClass().getClassCode() <<endl;
             cout << "Weekday: " << schedules[i].getWeekday() << endl;
@@ -92,6 +103,156 @@ void Menu::menu(){
             cout << "--------------------------------------" << endl;
         }
     }
-    else if(inputChar == '0'){goto start;}
+    else if(input=='4'){
+        consult();
+    }
+    else if(input=='5'){
+        requests();
+    }
+    else if(input == '0'){}
     else{cout << "Wrong input" << endl; goto start;}
+}
+
+void Menu::consult(){
+    char input;
+    cout << "|=====================================================|" << endl;
+    cout << "|                       CONSULT                       |" << endl;
+    cout << "|=====================================================|" << endl;
+    cout << "| 1. Schedule of student                              |" << endl;
+    cout << "| 2. Schedule of class                                |" << endl;
+    cout << "| 3. Students of class                                |" << endl;
+    cout << "| 4. Students of uc                                   |" << endl;
+    cout << "| 5. Students of year                                 |" << endl;
+    cout << "| 6. Number of students registered in at least n UCs  |" << endl;
+    cout << "| 7. Class occupation                                 |" << endl;//(sorting by UC, ascending or descending order, …)
+    cout << "| 8. UC occupation                                    |" << endl;
+    cout << "| 9. Year occupation                                  |" << endl;
+    cout << "| a. UCs with the greatest number of students         |" << endl;
+    cout << "| 0. Go back                                          |" << endl;
+    cout << "|=====================================================|" << endl;
+    cin >> input;
+
+    if(input=='1'){
+
+    }
+    else if(input=='2'){
+
+    }
+    else if(input=='3'){
+
+    }
+    else if(input=='4'){
+
+    }
+    else if(input=='5'){
+
+    }
+    else if(input=='6'){
+
+    }
+    else if(input=='7'){
+
+    }
+    else if(input=='8'){
+
+    }
+    else if(input=='9'){
+
+    }
+    else if(input=='a'){
+
+    }
+    else if(input=='0'){}
+    else{
+        cout << "Wrong input" << endl;
+    }
+}
+
+void Menu::requests() {
+    char input;
+    int up;
+    string uc1;
+    string uc2;
+    string class1;
+    string class2;
+    cout << "|========================================|" << endl;
+    cout << "|                REQUESTS                |" << endl;
+    cout << "|========================================|" << endl;
+    cout << "| 1. Add UC                              |" << endl;
+    cout << "| 2. Remove UC                           |" << endl;
+    cout << "| 3. Switch UC                           |" << endl;
+    cout << "| 4. Add class                           |" << endl;
+    cout << "| 5. Switch class                        |" << endl;
+    cout << "| 0. Go back                             |" << endl;
+    cout << "|========================================|" << endl;
+    cin >> input;
+
+    if(input=='1'){
+        set<Student> students = data.students;
+        cout << "Enter the student number: (ex.: 202059487)" << endl;
+        cin >> up;
+        auto it = students.find(Student(up,""));
+        if(it!=students.end()){
+            if(it->getClasses().size()<7){
+                cout << "Enter a UC: (ex.: L.EIC001)" << endl;
+                cin >> uc1;
+                auto c = it->searchByUc(uc1);
+                if(c.operator==(Class("",""))){
+                    auto student = *it;
+                    auto pos=students.find(student);
+                    if(pos!=students.end()) {
+                        student.addClass(Class(uc1, ""));
+                        students.erase(pos);
+                        students.insert(student);
+                    }
+                }
+                else{
+                    cout << "Cannot register in a UC already registered." << endl;
+                }
+            }
+            else{
+                cout << "Cannot register in more than 7 UCs." << endl;
+            }
+        }
+        else{
+            cout << "Student not found." << endl;
+        }
+    }
+    else if(input=='2'){
+        set<Student> students = data.students;
+        cout << "Enter the student number: (ex.: 202059487)" << endl;
+        cin >> up;
+        auto it = students.find(Student(up,""));
+        if(it!=students.end()){
+            cout << "Enter a UC: (ex.: L.EIC001)" << endl;
+            cin >> uc1;
+            auto c = it->searchByUc(uc1);
+            if(c.operator==(Class("",""))){
+                cout << "UC not found." << endl;
+            }
+            else{
+                auto student = *it;
+                auto pos=students.find(student);
+                if(pos!=students.end()) {
+                    student.removeClass(c);
+                    students.erase(pos);
+                    students.insert(student);
+                }
+            }
+        }
+        else{
+            cout << "Student not found." << endl;
+        }
+    }
+    else if(input=='3'){
+
+    }
+    else if(input=='4'){
+
+    }
+    else if(input=='5'){
+
+    }
+    else if(input == '0'){}
+    else{cout << "Wrong input" << endl;}
 }

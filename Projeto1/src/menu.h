@@ -8,8 +8,14 @@
 
 
 class Menu {
+private:
+    Data_management data;
 public:
     void menu();
+
+    void consult();
+
+    void requests();
 };
 
 
