@@ -2,13 +2,18 @@
 // Created by alex_ on 24/10/2023.
 //
 
+#include <iostream>
+#include <limits>
 #include "menu.h"
 
 void Menu::menu(){
+
     char input;
     data.createClasses();
     data.createSchedules();
     data.createStudents();
+    start:
+
     cout << "|========================================|" << endl;
     cout << "|                  MENU                  |" << endl;
     cout << "|========================================|" << endl;
@@ -21,9 +26,8 @@ void Menu::menu(){
     cout << "| 0. Quit                                |" << endl;
     cout << "|========================================|" << endl;
     cin >> input;
-
-    if(input=='1'){
-        set<Student> students = data.students;
+    /*if(input=='1'){
+        sset<Student> students = data.students;
         for(auto i=students.begin(); i!=students.end(); i++){
             cout <<"Up: " << i->getUp() << "    Name: " << i->getName() << endl;
             cout<<"Classes:" << endl;
@@ -33,6 +37,54 @@ void Menu::menu(){
             }
             cout << "------------------------------------------" << endl;
         }
+    } */
+    if (input == '1') {
+        vector<Student> students = data.students; //SET
+        seeStudents:
+        cout << "|========================================|" << endl;
+        cout << "|              SEE STUDENTS              |" << endl;
+        cout << "|========================================|" << endl;
+        cout << "| 1. Search by Name                      |" << endl;
+        cout << "| 2. Search by UP                        |" << endl;
+        cout << "| 3. Order and Filter                    |" << endl;
+        cout << "| 0. Go Home                             |" << endl;
+        cout << "|========================================|" << endl;
+        cin >> input;
+        if (input == '1') {
+            cout << "|========================================|" << endl;
+            cout << "|              ENTER NAME                |" << endl;
+            cout << "|========================================|" << endl;
+            string inputString;
+            getline(cin >> ws, inputString);
+            data.findName(inputString).print();
+        } // search by name
+        else if (input == '2') {
+            cout << "|========================================|" << endl;
+            cout << "|                ENTER UP                |" << endl;
+            cout << "|========================================|" << endl;
+            int inputInt;
+            cin >> inputInt;
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            data.findUp(inputInt).print();
+        } // search by up
+        else if (input == '3') {
+            cout << "|========================================|" << endl;
+            cout << "|               SORT BY                  |" << endl;
+            cout << "|========================================|" << endl;
+            cout << "| 1. UP                                  |" << endl;
+            cout << "| 2. Name                                |" << endl;
+            cout << "| 0. Go Back                             |" << endl;
+            cout << "|========================================|" << endl;
+            cin >> input;
+            if (input == '1') {
+                data.printStudents(data.orderStudentsUp());
+            }
+            if (input == '2') {
+                data.printStudents(data.orderStudentsName());
+            }
+            else if (input == '0') {goto seeStudents;}
+            } // order and filter
+        else if (input == '0') {goto start;} // go home
     }
     else if(input=='2'){
         vector<Class> classes = data.classes;
@@ -57,10 +109,8 @@ void Menu::menu(){
     else if(input=='5'){
         requests();
     }
-    else if(input=='0'){}
-    else{
-        cout << "Wrong input" << endl;
-    }
+    else if(input == '0'){}
+    else{cout << "Wrong input" << endl; goto start;}
 }
 
 void Menu::consult(){
@@ -203,8 +253,6 @@ void Menu::requests() {
     else if(input=='5'){
 
     }
-    else if(input=='0'){}
-    else{
-        cout << "Wrong input" << endl;
-    }
+    else if(input == '0'){}
+    else{cout << "Wrong input" << endl;}
 }

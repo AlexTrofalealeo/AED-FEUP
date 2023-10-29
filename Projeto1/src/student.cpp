@@ -3,6 +3,11 @@
 //
 
 #include "student.h"
+#include "class.h"
+#include "data_management.h"
+#include <iostream>
+#include <ostream>
+#include <list>
 
 Student::Student(int up, std::string name){
     this->up=up;
@@ -65,4 +70,14 @@ Student::Student(int up, std::string name, std::list<Class> classes) {
     this->up=up;
     this->name=name;
     this->classes=classes;
+}
+
+void Student::print() {
+    std::cout << "Name: " << getName() << "    UP: " << getUp() << std::endl;
+    std::cout << "Classes:" << std::endl;
+    list <Class> classes = getClasses();
+    for (auto j = classes.begin(); j != classes.end(); j++) {
+        std::cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << std::endl;
+    }
+    std::cout << "------------------------------------------" << std::endl;
 }
