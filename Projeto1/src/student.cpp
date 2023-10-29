@@ -29,16 +29,28 @@ std::list<Class> Student::getClasses() const{
     return this->classes;
 }
 
-void Student::addClass(const Class class_){
+void Student::addClass(Class class_){
     this->classes.push_back(class_);
+    class_.addNumOfStudents(1);
 }
 
-void Student::removeClass(const Class &class_){
+void Student::removeClass(Class class_){
     for(auto i=this->classes.begin();i!= this->classes.end(); i++){
         if(i->operator==(class_)){
             this->classes.erase(i);
         }
     }
+    class_.addNumOfStudents(-1);
+}
+
+Class Student::searchByUc(std::string uc) const {
+    std::list<Class> classes = this->classes;
+    for(auto i=classes.begin();i!= classes.end(); i++){
+        if(i->getUcCode()==uc){
+            return *i;
+        }
+    }
+    return Class("","");
 }
 
 bool Student::operator==(const Student student) const{

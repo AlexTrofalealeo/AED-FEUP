@@ -19,6 +19,13 @@ std::string Class::getClassCode() const{
 void Class::setClassCode(std::string classCode){
     this->classCode=classCode;
 }
+void Class::addNumOfStudents(int num){
+    this->numOfStudents++;
+}
+
+bool Class::checkVacancy(Class class_) const{
+    return this->numOfStudents<30;
+}
 
 Class::Class(std::string ucCode, std::string classCode) : ucCode(ucCode), classCode(classCode){}
 
