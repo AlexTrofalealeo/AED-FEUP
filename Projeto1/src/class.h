@@ -11,6 +11,7 @@ class Class {
 private:
     std::string ucCode;
     std::string classCode;
+    int numOfStudents;
 public:
 
     std::string getUcCode() const;
@@ -21,9 +22,17 @@ public:
 
     void setClassCode(std::string classCode);
 
+    void addNumOfStudents(int num);
+
+    bool checkVacancy() const;
+
+    int getNumOfStudents() const;
+
     Class(std::string ucCode, std::string classCode);
 
     bool operator==(const Class class_) const;
+
+    bool operator<(const Class class_) const;
 
 };
 

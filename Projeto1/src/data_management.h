@@ -33,12 +33,29 @@ public:
 
     vector<Student> orderStudentsUp();
 
+    vector<Class> orderClasses();
+
     void printStudents(vector<Student> students);
 
     Student findName(string name);
 
     Student findUp(int up);
 
+    int findPos(Student student);
+
+    int findPos(Class class_);
+
+    void update(Student student);
+
+    void update(Class class_,int n);
+
+    vector<Class> getAvailableClasses(string uc);
+
+    vector<Schedule> orderSchedule(vector<Schedule> schedule);
+
+    vector<Schedule> findClassSchedule(Class class_);
+
+    vector<vector<Schedule>> studentSchedule(Student student);
 };
 
 

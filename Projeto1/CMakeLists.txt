@@ -12,8 +12,6 @@ add_executable(Projeto1
         src/student.h
         src/class.cpp
         src/class.h
-        src/class_schedule.cpp
-        src/class_schedule.h
         src/schedule.cpp
         src/schedule.h
         src/data_management.cpp
