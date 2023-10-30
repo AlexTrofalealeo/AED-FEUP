@@ -23,7 +23,7 @@ void Class::addNumOfStudents(int num){
         this->numOfStudents+=num;
 }
 
-bool Class::checkVacancy(Class class_) const{
+bool Class::checkVacancy() const{
     return this->numOfStudents<30;
 }
 
@@ -35,4 +35,12 @@ Class::Class(std::string ucCode, std::string classCode) : ucCode(ucCode), classC
 
 bool Class::operator==(const Class class_) const{
     return (ucCode == class_.ucCode) && (classCode == class_.classCode);
+}
+
+bool Class::operator<(const Class class_) const{
+    if(class_.getUcCode() > this->getUcCode()) return true;
+    else if(class_.getUcCode() == this->getUcCode()){
+        if(class_.getClassCode() > this->getClassCode()) return true;
+    }
+    return false;
 }

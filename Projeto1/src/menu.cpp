@@ -132,6 +132,7 @@ void Menu::consult(){
     cout << "| a. UCs with the greatest number of students         |" << endl;
     cout << "| 0. Go back                                          |" << endl;
     cout << "|=====================================================|" << endl;
+    start:
     cin >> input;
 
     if(input=='1'){
@@ -164,10 +165,12 @@ void Menu::consult(){
     else if(input=='a'){
 
     }
-    else if(input=='0'){}
+    else if(input=='0'){goto end;}
     else{
         cout << "Wrong input" << endl;
+        goto start;
     }
+    end:;
 }
 
 void Menu::requests() {
@@ -187,6 +190,7 @@ void Menu::requests() {
     cout << "| 5. Switch class                        |" << endl;
     cout << "| 0. Go back                             |" << endl;
     cout << "|========================================|" << endl;
+    start:
     cin >> input;
 
     if(input=='1'){
@@ -203,10 +207,33 @@ void Menu::requests() {
                 cin >> uc1;
                 Class c = student.searchByUc(uc1);
                 if(c.operator==(Class("",""))){
-                    c=Class(uc1,"");
-                    student.addClass(c);
-                    data.update(student);
-                    data.update(c,1);
+                    vector<Class> available = data.getAvailableClasses(uc1);
+                    if(available.empty()){
+                        cout << "Cannot register in the UC due to lack of places or incompatible schedules." << endl;
+                    }
+                    else{
+                        bool done = false;
+                        while(!done){
+                            cout << "Select one of the following classes:";
+                            for(auto x:available){
+                                cout << "  " << x.getClassCode();
+                            }
+                            cout << endl;
+                            cin >> class1;
+                            for(auto x:available){
+                                if(x.getClassCode()==class1){
+                                    done=true;
+                                    break;
+                                }
+                            }
+                            if(done)break;
+                            cout << "Class not found." <<endl;
+                        }
+                        c=Class(uc1,class1);
+                        student.addClass(c);
+                        data.update(student);
+                        data.update(c,1);
+                    }
                 }
                 else{
                     cout << "Cannot register in a UC already registered." << endl;
@@ -226,7 +253,7 @@ void Menu::requests() {
             cout << "Student not found." << endl;
         }
         else{
-            cout << "Enter a UC: (ex.: L.EIC001)" << endl;
+            cout << "Enter a UC: (ex.: L.EIC013)" << endl;
             cin >> uc1;
             Class c = student.searchByUc(uc1);
             if(c.operator==(Class("",""))){
@@ -248,6 +275,10 @@ void Menu::requests() {
     else if(input=='5'){
 
     }
-    else if(input == '0'){}
-    else{cout << "Wrong input" << endl;}
+    else if(input=='0'){goto end;}
+    else{
+        cout << "Wrong input" << endl;
+        goto start;
+    }
+    end:;
 }

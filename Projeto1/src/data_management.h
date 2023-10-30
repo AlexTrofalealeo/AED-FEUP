@@ -49,6 +49,13 @@ public:
 
     void update(Class class_,int n);
 
+    vector<Class> getAvailableClasses(string uc);
+
+    vector<Schedule> orderSchedule(vector<Schedule> schedule);
+
+    vector<Schedule> findClassSchedule(Class class_);
+
+    vector<vector<Schedule>> studentSchedule(Student student);
 };
 
 

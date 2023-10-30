@@ -48,6 +48,31 @@ void Data_management::createSchedules(){
 
         schedules.push_back(Schedule(weekday, startHour, endHour, type, duration, Class(ucCode, classCode)));
     }
+
+    //-------------------order schedules by class-----------------//
+    vector<Schedule> res;
+    auto cmp = [](const Schedule &a_, const Schedule &b_) {
+        Class a = a_.getClass();
+        Class b = b_.getClass();
+        if(a.getUcCode() > b.getUcCode()) return true;
+        else if(a.getUcCode() == b.getUcCode()){
+            if(a.getClassCode() > b.getClassCode()) return true;
+        }
+        return false;
+    };
+
+    std::priority_queue<Schedule, std::vector<Schedule>, decltype(cmp)> scheduleQueue(cmp);
+
+    // Insert schedules into the priority_queue
+    for (const Schedule &schedule: schedules) {
+        scheduleQueue.push(schedule);
+    }
+    while (!scheduleQueue.empty()) {
+        Schedule topSchedule = scheduleQueue.top();
+        res.push_back(topSchedule);
+        scheduleQueue.pop();
+    }
+    schedules=res;
 }
 
 void Data_management::createStudents(){
@@ -141,13 +166,13 @@ vector<Class> Data_management::orderClasses() {
 
     std::priority_queue<Class, std::vector<Class>, decltype(cmp)> classQueue(cmp);
 
-    // Insert students into the priority_queue
+    // Insert classes into the priority_queue
     for (const Class &class_: classes) {
         classQueue.push(class_);
     }
     while (!classQueue.empty()) {
-        Class topStudent = classQueue.top();
-        res.push_back(topStudent);
+        Class topClass = classQueue.top();
+        res.push_back(topClass);
         classQueue.pop();
     }
     return res;
@@ -266,4 +291,81 @@ void Data_management::update(Class class_,int n){
     if(i>=0){
         this->classes[i].addNumOfStudents(n);
     }
+}
+
+vector<Class> Data_management::getAvailableClasses(std::string uc) {
+    vector<Class> classes = orderClasses();
+    vector<Class> res;
+    for(auto c:classes){
+        if(c.getUcCode()==uc){
+            if(c.checkVacancy()){
+                //if(Verificar com horário) <-- TODO
+                res.push_back(c);
+            }
+        }
+        else{
+            if(c.getUcCode()>uc) break;
+        }
+    }
+    return res;
+}
+
+vector<Schedule> Data_management::orderSchedule(vector<Schedule> schedules) {
+    vector<Schedule> res;
+    auto cmp = [](const Schedule &a, const Schedule &b) {
+        return a.getStartHour() > b.getStartHour();
+    };
+
+    std::priority_queue<Schedule, std::vector<Schedule>, decltype(cmp)> scheduleQueue(cmp);
+
+    // Insert students into the priority_queue
+    for (const Schedule &schedule: schedules) {
+        scheduleQueue.push(schedule);
+    }
+    while (!scheduleQueue.empty()) {
+        Schedule topSchedule = scheduleQueue.top();
+        res.push_back(topSchedule);
+        scheduleQueue.pop();
+    }
+    return res;
+}
+
+vector<Schedule> Data_management::findClassSchedule(Class class_){
+    vector<Schedule> classSchedule;
+    for(auto schedule: schedules){
+        if(schedule.getClass().operator==(class_)){
+            classSchedule.push_back(schedule);
+        }
+        else if(class_.operator<(schedule.getClass())) break;
+    }
+}
+
+
+vector<vector<Schedule>> Data_management::studentSchedule(Student student){
+    vector<vector<Schedule>> res;
+    vector<Schedule> schedule;
+    for(auto x:student.getClasses()){
+        for(auto y: findClassSchedule(x)){
+            schedule.push_back(y);
+        }
+    }
+    schedule=orderSchedule(schedule);
+    for(auto x:schedule){
+        if(x.getWeekday()=="Monday"){
+            res[0].push_back(x);
+        }
+        else if(x.getWeekday()=="Tuesday"){
+            res[1].push_back(x);
+        }
+        else if(x.getWeekday()=="Wednesday"){
+            res[2].push_back(x);
+        }
+        else if(x.getWeekday()=="Thursday"){
+            res[3].push_back(x);
+        }
+        else if(x.getWeekday()=="Friday"){
+            res[4].push_back(x);
+        }
+    }
+    return res;
 }

@@ -24,13 +24,15 @@ public:
 
     void addNumOfStudents(int num);
 
-    bool checkVacancy(Class class_) const;
+    bool checkVacancy() const;
 
     int getNumOfStudents() const;
 
     Class(std::string ucCode, std::string classCode);
 
     bool operator==(const Class class_) const;
+
+    bool operator<(const Class class_) const;
 
 };
 

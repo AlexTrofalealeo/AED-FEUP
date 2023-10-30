@@ -67,12 +67,6 @@ build CMakeFiles/Projeto1.dir/src/class.cpp.obj: CXX_COMPILER__Projeto1_Debug D$
   OBJECT_DIR = CMakeFiles\Projeto1.dir
   OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
 
-build CMakeFiles/Projeto1.dir/src/class_schedule.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/class_schedule.cpp || cmake_object_order_depends_target_Projeto1
-  DEP_FILE = CMakeFiles\Projeto1.dir\src\class_schedule.cpp.obj.d
-  FLAGS = -g -std=gnu++14
-  OBJECT_DIR = CMakeFiles\Projeto1.dir
-  OBJECT_FILE_DIR = CMakeFiles\Projeto1.dir\src
-
 build CMakeFiles/Projeto1.dir/src/schedule.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto1/src/schedule.cpp || cmake_object_order_depends_target_Projeto1
   DEP_FILE = CMakeFiles\Projeto1.dir\src\schedule.cpp.obj.d
   FLAGS = -g -std=gnu++14
@@ -99,7 +93,7 @@ build CMakeFiles/Projeto1.dir/src/menu.cpp.obj: CXX_COMPILER__Projeto1_Debug D$:
 #############################################
 # Link the executable Projeto1.exe
 
-build Projeto1.exe: CXX_EXECUTABLE_LINKER__Projeto1_Debug CMakeFiles/Projeto1.dir/src/main.cpp.obj CMakeFiles/Projeto1.dir/src/student.cpp.obj CMakeFiles/Projeto1.dir/src/class.cpp.obj CMakeFiles/Projeto1.dir/src/class_schedule.cpp.obj CMakeFiles/Projeto1.dir/src/schedule.cpp.obj CMakeFiles/Projeto1.dir/src/data_management.cpp.obj CMakeFiles/Projeto1.dir/src/menu.cpp.obj
+build Projeto1.exe: CXX_EXECUTABLE_LINKER__Projeto1_Debug CMakeFiles/Projeto1.dir/src/main.cpp.obj CMakeFiles/Projeto1.dir/src/student.cpp.obj CMakeFiles/Projeto1.dir/src/class.cpp.obj CMakeFiles/Projeto1.dir/src/schedule.cpp.obj CMakeFiles/Projeto1.dir/src/data_management.cpp.obj CMakeFiles/Projeto1.dir/src/menu.cpp.obj
   FLAGS = -g
   LINK_LIBRARIES = -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\Projeto1.dir
