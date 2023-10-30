@@ -87,7 +87,7 @@ void Menu::menu(){
         for(int i=0; i<schedules.size();i++){
             cout << "UcCode: " << schedules[i].getClass().getUcCode() << "    ClassCode: " << schedules[i].getClass().getClassCode() <<endl;
             cout << "Weekday: " << schedules[i].getWeekday() << endl;
-            cout << "Time: " << schedules[i].getStartHour() << "-" << schedules[i].getEndHour() << " (" << schedules[i].getDuration() << ")" << endl;
+            cout << "Time: " << schedules[i].getStartHour() << "h - " << schedules[i].getEndHour() << "h (" << schedules[i].getDuration() << "h)" << endl;
             cout << "Type: " << schedules[i].getType() << endl;
             cout << "--------------------------------------" << endl;
         }
