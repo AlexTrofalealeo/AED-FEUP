@@ -56,6 +56,12 @@ public:
     vector<Schedule> findClassSchedule(Class class_);
 
     vector<vector<Schedule>> studentSchedule(Student student);
+
+    void printClasses(vector<Class> classes);
+
+    void printSchedules(vector<Schedule>  schedules);
+
+    void printSchedule(vector<vector<Schedule>> schedule);
 };
 
 

@@ -83,40 +83,30 @@ void Menu::menu(){
                 data.printStudents(data.orderStudentsName());
             }
             else if (input == '0') {goto seeStudents;}
-            } // order and filter
+        } // order and filter
         else if (input == '0') {goto start;} // go home
-    }
+    } // see students
     else if(input=='2'){
-        vector<Class> classes = data.orderClasses();
-        for(int i=0; i<classes.size();i++){
-            cout << "UcCode: " << classes[i].getUcCode() << "    ClassCode: " << classes[i].getClassCode() << "    Number of students: " << classes[i].getNumOfStudents()<<endl;
-            cout << "----------------------------------------------------------------" << endl;
-        }
-    }
+        data.printClasses(data.orderClasses());
+    } // see classes
     else if(input=='3'){
-        vector<Schedule> schedules = data.schedules;
-        for(int i=0; i<schedules.size();i++){
-            cout << "UcCode: " << schedules[i].getClass().getUcCode() << "    ClassCode: " << schedules[i].getClass().getClassCode() <<endl;
-            cout << "Weekday: " << schedules[i].getWeekday() << endl;
-            cout << "Time: " << schedules[i].getStartHour() << "h - " << schedules[i].getEndHour() << "h (" << schedules[i].getDuration() << "h)" << endl;
-            cout << "Type: " << schedules[i].getType() << endl;
-            cout << "--------------------------------------" << endl;
-        }
-    }
+        data.printSchedules(data.schedules);
+    } // see schedules
     else if(input=='4'){
         consult();
-    }
+    } // consult
     else if(input=='5'){
-        requests();
-    }
-    else if(input == '0'){goto end;}
+       // requests();
+    } // requests
+    else if(input == '0') {goto end;}
     else{cout << "Wrong input" << endl;}
     goto start;
     end:;
 }
 
-void Menu::consult(){
+void Menu::consult() {
     char input;
+    consult:
     cout << "|=====================================================|" << endl;
     cout << "|                       CONSULT                       |" << endl;
     cout << "|=====================================================|" << endl;
@@ -132,48 +122,74 @@ void Menu::consult(){
     cout << "| a. UCs with the greatest number of students         |" << endl;
     cout << "| 0. Go back                                          |" << endl;
     cout << "|=====================================================|" << endl;
-    start:
     cin >> input;
 
-    if(input=='1'){
+    if (input == '1') {
+        cout << "|========================================|" << endl;
+        cout << "|               SEARCH BY                |" << endl;
+        cout << "|========================================|" << endl;
+        cout << "| 1. Search by Name                      |" << endl;
+        cout << "| 2. Search by UP                        |" << endl;
+        cout << "| 0. Go Back                             |" << endl;
+        cout << "|========================================|" << endl;
+        cin >> input;
+        if (input == '1') {
+            cout << "|========================================|" << endl;
+            cout << "|              ENTER NAME                |" << endl;
+            cout << "|========================================|" << endl;
+            string inputString;
+            getline(cin >> ws, inputString);
+            vector<vector<Schedule>> schedule = data.studentSchedule(data.findName(inputString));
+            data.printSchedule(schedule);
+        }
+        else if (input == '2') {
+            cout << "|========================================|" << endl;
+            cout << "|                ENTER UP                |" << endl;
+            cout << "|========================================|" << endl;
+            int inputInt;
+            cin >> inputInt;
+            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+            vector<vector<Schedule>> schedule = data.studentSchedule(data.findUp(inputInt));
+            data.printSchedule(schedule);
+        }
+        else if (input == '0') {goto consult;}
+    else if (input == '2') {
 
     }
-    else if(input=='2'){
+    else if (input == '3') {
 
     }
-    else if(input=='3'){
+    else if (input == '4') {
 
     }
-    else if(input=='4'){
+    else if (input == '5') {
 
     }
-    else if(input=='5'){
+    else if (input == '6') {
 
     }
-    else if(input=='6'){
+    else if (input == '7') {
 
     }
-    else if(input=='7'){
+    else if (input == '8') {
 
     }
-    else if(input=='8'){
+    else if (input == '9') {
 
     }
-    else if(input=='9'){
+    else if (input == 'a') {
 
     }
-    else if(input=='a'){
-
-    }
-    else if(input=='0'){goto end;}
-    else{
+    else if (input == '0') { goto end; }
+    else {
         cout << "Wrong input" << endl;
-        goto start;
+        goto consult;
     }
     end:;
+    }
 }
 
-void Menu::requests() {
+/*void requests() {
     char input;
     int up;
     string uc1;
@@ -282,3 +298,4 @@ void Menu::requests() {
     }
     end:;
 }
+*/

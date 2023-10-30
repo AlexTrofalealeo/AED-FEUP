@@ -190,6 +190,13 @@ void Data_management::printStudents(vector<Student> students) {
     }
 }
 
+void Data_management::printClasses(vector<Class> classes) {
+    for (Class clas : classes) {
+        cout << "UcCode: " << clas.getUcCode() << "    ClassCode: " << clas.getClassCode() << "    Number of students: " << clas.getNumOfStudents()<<endl;
+        cout << "----------------------------------------------------------------" << endl;
+    }
+}
+
 Student Data_management::findName(string name) {
     vector<Student> students = orderStudentsName();
     int min = 0;
@@ -338,34 +345,62 @@ vector<Schedule> Data_management::findClassSchedule(Class class_){
         }
         else if(class_.operator<(schedule.getClass())) break;
     }
+    return classSchedule;
 }
 
 
 vector<vector<Schedule>> Data_management::studentSchedule(Student student){
-    vector<vector<Schedule>> res;
-    vector<Schedule> schedule;
-    for(auto x:student.getClasses()){
-        for(auto y: findClassSchedule(x)){
-            schedule.push_back(y);
-        }
+    vector<vector<Schedule>> temp;
+    for (Class clas : student.getClasses()) {
+        temp.push_back(findClassSchedule(clas));
     }
-    schedule=orderSchedule(schedule);
-    for(auto x:schedule){
-        if(x.getWeekday()=="Monday"){
-            res[0].push_back(x);
-        }
-        else if(x.getWeekday()=="Tuesday"){
-            res[1].push_back(x);
-        }
-        else if(x.getWeekday()=="Wednesday"){
-            res[2].push_back(x);
-        }
-        else if(x.getWeekday()=="Thursday"){
-            res[3].push_back(x);
-        }
-        else if(x.getWeekday()=="Friday"){
-            res[4].push_back(x);
+    vector<vector<Schedule>> res(5);
+    for(auto y:temp){
+        for (auto x : y) {
+            if(x.getWeekday()=="Monday"){
+                res[0].push_back(x);
+            }
+            else if(x.getWeekday()=="Tuesday"){
+                res[1].push_back(x);
+            }
+            else if(x.getWeekday()=="Wednesday"){
+                res[2].push_back(x);
+            }
+            else if(x.getWeekday()=="Thursday"){
+                res[3].push_back(x);
+            }
+            else if(x.getWeekday()=="Friday"){
+                res[4].push_back(x);
+            }
         }
     }
     return res;
+}
+
+void Data_management::printSchedules(vector<Schedule> schedules) {
+    for(int i=0; i<schedules.size();i++){
+        cout << "UcCode: " << schedules[i].getClass().getUcCode() << "    ClassCode: " << schedules[i].getClass().getClassCode() <<endl;
+        cout << "Weekday: " << schedules[i].getWeekday() << endl;
+        cout << "Time: " << schedules[i].getStartHour() << "h - " << schedules[i].getEndHour() << "h (" << schedules[i].getDuration() << "h)" << endl;
+        cout << "Type: " << schedules[i].getType() << endl;
+        cout << "--------------------------------------" << endl;
+    }
+}
+
+void Data_management::printSchedule(vector<vector<Schedule>> schedule) {
+    for (vector<Schedule> day : schedule) {
+        if (day.size() == 0) {
+            continue;
+        }
+        else {
+            vector<Schedule> orderedDay = orderSchedule(day);
+            cout << "Weekday: " << orderedDay[0].getWeekday() << endl;
+            for (Schedule clas : orderedDay) {
+                cout << "UcCode: " << clas.getClass().getUcCode() << "    ClassCode: " << clas.getClass().getClassCode() <<endl;
+                cout << "Time: " << clas.getStartHour() << "h - " << clas.getEndHour() << "h (" << clas.getDuration() << "h)" << endl;
+                cout << "Type: " << clas.getType() << endl;
+            }
+            cout << "--------------------------------------" << endl;
+        }
+    }
 }
