@@ -217,6 +217,26 @@ Student Data_management::findName(string name) {
     return Student(0,"");
 }
 
+Class Data_management::findClass(string classCode) {
+    vector<Class> classes = orderClasses();
+    int min = 0;
+    int max = (int)classes.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (classes[mid].getClassCode() == classCode) {
+            return classes[mid];
+        }
+
+        else if (classes[mid].getClassCode() < classCode) {
+            min = mid + 1;
+        }
+        else {
+            max = mid - 1;
+        }
+    }
+    return Class(0,"");
+}
+
 Student Data_management::findUp(int up) {
     vector<Student> students = orderStudentsUp();
     int min = 0;
@@ -318,34 +338,26 @@ vector<Class> Data_management::getAvailableClasses(std::string uc) {
 }
 
 vector<Schedule> Data_management::orderSchedule(vector<Schedule> schedules) {
-    vector<Schedule> res;
     auto cmp = [](const Schedule &a, const Schedule &b) {
-        return a.getStartHour() > b.getStartHour();
+        if (a.getWeekday() != b.getWeekday()) {
+            return a.getWeekdayValue() < b.getWeekdayValue();
+        }
+        return a.getStartHour() < b.getStartHour();
     };
 
-    std::priority_queue<Schedule, std::vector<Schedule>, decltype(cmp)> scheduleQueue(cmp);
+    sort(schedules.begin(), schedules.end(), cmp);
 
-    // Insert students into the priority_queue
-    for (const Schedule &schedule: schedules) {
-        scheduleQueue.push(schedule);
-    }
-    while (!scheduleQueue.empty()) {
-        Schedule topSchedule = scheduleQueue.top();
-        res.push_back(topSchedule);
-        scheduleQueue.pop();
-    }
-    return res;
+    return schedules;
 }
 
 vector<Schedule> Data_management::findClassSchedule(Class class_){
     vector<Schedule> classSchedule;
     for(auto schedule: schedules){
-        if(schedule.getClass().operator==(class_)){
+        if(schedule.getClass().getClassCode() == class_.getClassCode()){
             classSchedule.push_back(schedule);
         }
-        else if(class_.operator<(schedule.getClass())) break;
     }
-    return classSchedule;
+    return orderSchedule(classSchedule);
 }
 
 
@@ -402,5 +414,19 @@ void Data_management::printSchedule(vector<vector<Schedule>> schedule) {
             }
             cout << "--------------------------------------" << endl;
         }
+    }
+}
+
+void Data_management::printSchedule(vector<Schedule> schedule) {
+    string lastWeekday = "";
+    for (Schedule clas: schedule) {
+        if (lastWeekday != clas.getWeekday()) {
+            cout << "--------------------------------------" << endl;
+            cout << "Weekday: " << clas.getWeekday() << endl;
+            lastWeekday = clas.getWeekday();
+        }
+        cout << "UcCode: " << clas.getClass().getUcCode() << "    ClassCode: " << clas.getClass().getClassCode() << endl;
+        cout << "Time: " << clas.getStartHour() << "h - " << clas.getEndHour() << "h (" << clas.getDuration() << "h)" << endl;
+        cout << "Type: " << clas.getType() << endl;
     }
 }

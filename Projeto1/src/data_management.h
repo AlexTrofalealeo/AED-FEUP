@@ -7,6 +7,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <algorithm>
 #include <iomanip>
 #include "class.h"
 #include "student.h"
@@ -62,6 +63,10 @@ public:
     void printSchedules(vector<Schedule>  schedules);
 
     void printSchedule(vector<vector<Schedule>> schedule);
+
+    Class findClass(string classCode);
+
+    void printSchedule(vector<Schedule> schedule);
 };
 
 

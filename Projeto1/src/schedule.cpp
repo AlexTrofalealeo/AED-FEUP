@@ -54,3 +54,21 @@ void Schedule::setType(std::string type){
 
 Schedule::Schedule(std::string weekday, float startHour, float endHour, std::string type, float duration, Class class_) : weekday(weekday), startHour(startHour), endHour(endHour), type(type), duration(duration),
                                                                                                                           class_(class_){}
+
+int Schedule::getWeekdayValue() const {
+    if (this->weekday == "Monday") {
+        return 1;
+    }
+    if (this->weekday == "Tuesday") {
+        return 2;
+    }
+    if (this->weekday == "Wednesday") {
+        return 3;
+    }
+    if (this->weekday == "Thursday") {
+        return 4;
+    }
+    if (this->weekday == "Friday") {
+        return 5;
+    }
+}

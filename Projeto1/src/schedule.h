@@ -19,6 +19,8 @@ public:
 
     std::string getWeekday() const;
 
+    int getWeekdayValue() const;
+
     void setWeekday(std::string weekday);
 
     float getStartHour() const;

@@ -94,9 +94,11 @@ void Menu::menu(){
     } // see schedules
     else if(input=='4'){
         consult();
+        goto start;
     } // consult
     else if(input=='5'){
        // requests();
+       goto start;
     } // requests
     else if(input == '0') {goto end;}
     else{cout << "Wrong input" << endl;}
@@ -123,7 +125,6 @@ void Menu::consult() {
     cout << "| 0. Go back                                          |" << endl;
     cout << "|=====================================================|" << endl;
     cin >> input;
-
     if (input == '1') {
         cout << "|========================================|" << endl;
         cout << "|               SEARCH BY                |" << endl;
@@ -141,8 +142,7 @@ void Menu::consult() {
             getline(cin >> ws, inputString);
             vector<vector<Schedule>> schedule = data.studentSchedule(data.findName(inputString));
             data.printSchedule(schedule);
-        }
-        else if (input == '2') {
+        } else if (input == '2') {
             cout << "|========================================|" << endl;
             cout << "|                ENTER UP                |" << endl;
             cout << "|========================================|" << endl;
@@ -151,10 +151,16 @@ void Menu::consult() {
             cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             vector<vector<Schedule>> schedule = data.studentSchedule(data.findUp(inputInt));
             data.printSchedule(schedule);
-        }
-        else if (input == '0') {goto consult;}
+        } else if (input == '0') { goto consult; }
+    } //schedule of student
     else if (input == '2') {
-
+        cout << "|========================================|" << endl;
+        cout << "|            ENTER CLASS CODE            |" << endl;
+        cout << "|========================================|" << endl;
+        string inputString;
+        getline(cin >> ws, inputString);
+        vector<Schedule> schedule = data.findClassSchedule(data.findClass(inputString));
+        data.printSchedule(schedule);
     }
     else if (input == '3') {
 
@@ -186,7 +192,6 @@ void Menu::consult() {
         goto consult;
     }
     end:;
-    }
 }
 
 /*void requests() {
