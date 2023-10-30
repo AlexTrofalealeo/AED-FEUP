@@ -3,6 +3,7 @@
 //
 
 #include <iostream>
+#include <algorithm>
 #include <limits>
 #include "menu.h"
 
@@ -125,7 +126,7 @@ void Menu::consult(){
     cout << "| 5. Students of year                                 |" << endl;
     cout << "| 6. Number of students registered in at least n UCs  |" << endl;
     cout << "| 7. Class occupation                                 |" << endl;//(sorting by UC, ascending or descending order, …)
-    cout << "| 8. UC occupation                                    |" << endl;
+    cout << "| 8. UC occupation                                    |" << endl;//ADDED; TODO:Ascending or descending order, regular order
     cout << "| 9. Year occupation                                  |" << endl;
     cout << "| a. UCs with the greatest number of students         |" << endl;
     cout << "| 0. Go back                                          |" << endl;
@@ -154,7 +155,30 @@ void Menu::consult(){
 
     }
     else if(input=='8'){
+        //ADDED: shows nº of students in each uc, cannot be swapped between uc and class for now, because of name repetition - Rals
+        vector<Student> students = data.students;
+        vector<std::string> ucs;
+        vector<int> studentsInUc;
+        for(auto i=students.begin(); i!=students.end(); i++) {
+            list<Class> temp = i->getClasses();
+            for (auto j = temp.begin(); j != temp.end(); j++) {
+                std::string code = j->getUcCode();
+                if(std::find(ucs.begin(), ucs.end(), code) == ucs.end()) {
+                    ucs.push_back(code);
+                    studentsInUc.push_back(1);
+                } else{
+                    auto it = find(ucs.begin(), ucs.end(), code);
+                    int index = it - ucs.begin();
+                    studentsInUc[index] += 1;
+                }
 
+            }
+        }
+        //To do: add a way for both vectors to be linked, probably easier to sort, don't know...
+        for(int i = 0; i < ucs.size(); i++){
+            cout << ucs[i] << ":" << studentsInUc[i] << '\n';
+            cout << "--------------------------------------" << endl;
+        }
     }
     else if(input=='9'){
 
@@ -188,7 +212,7 @@ void Menu::requests() {
     cin >> input;
 
     if(input=='1'){
-        set<Student> students = data.students;
+        /*set<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
         cin >> up;
         auto it = students.find(Student(up,""));
@@ -216,10 +240,10 @@ void Menu::requests() {
         }
         else{
             cout << "Student not found." << endl;
-        }
+        }*/
     }
     else if(input=='2'){
-        set<Student> students = data.students;
+        /*set<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
         cin >> up;
         auto it = students.find(Student(up,""));
@@ -242,7 +266,7 @@ void Menu::requests() {
         }
         else{
             cout << "Student not found." << endl;
-        }
+        }*/
     }
     else if(input=='3'){
 
