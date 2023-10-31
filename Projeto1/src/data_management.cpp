@@ -430,3 +430,27 @@ void Data_management::printSchedule(vector<Schedule> schedule) {
         cout << "Type: " << clas.getType() << endl;
     }
 }
+
+vector<Student> Data_management::studentsInClass(string className) {
+    vector<Student> students = orderStudentsName();
+    vector<Student> uniqueStudents;
+    for (Student student : students) {
+        bool found = false;
+        for (Student uniqueStudent : uniqueStudents) {
+            if (uniqueStudent.getUp() == student.getUp() && uniqueStudent.getName() == student.getName()) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            list<Class> classes = student.getClasses();
+            for (Class clas : classes) {
+                if (clas.getClassCode() == className) {
+                    uniqueStudents.push_back(student);
+                    break;
+                }
+            }
+        }
+    }
+    return uniqueStudents;
+}

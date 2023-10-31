@@ -161,13 +161,21 @@ void Menu::consult() {
         getline(cin >> ws, inputString);
         vector<Schedule> schedule = data.findClassSchedule(data.findClass(inputString));
         data.printSchedule(schedule);
-    }
+    } // schedule of class
     else if (input == '3') {
-
-    }
+        cout << "|========================================|" << endl;
+        cout << "|            ENTER CLASS CODE            |" << endl;
+        cout << "|========================================|" << endl;
+        string inputString;
+        getline(cin >> ws, inputString);
+        cout << "     Students:" << endl;
+        for (Student student : data.studentsInClass(inputString)) {
+            cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
+        }
+    } // students of class
     else if (input == '4') {
 
-    }
+    } // students of uc
     else if (input == '5') {
 
     }

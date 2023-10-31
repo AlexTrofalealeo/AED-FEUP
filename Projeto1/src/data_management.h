@@ -67,6 +67,8 @@ public:
     Class findClass(string classCode);
 
     void printSchedule(vector<Schedule> schedule);
+
+    vector<Student> studentsInClass(string className);
 };
 
 
