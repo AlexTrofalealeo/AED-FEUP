@@ -174,7 +174,15 @@ void Menu::consult() {
         }
     } // students of class
     else if (input == '4') {
-
+        cout << "|========================================|" << endl;
+        cout << "|              ENTER UC CODE             |" << endl;
+        cout << "|========================================|" << endl;
+        string inputString;
+        getline(cin >> ws, inputString);
+        cout << "     Students:" << endl;
+        for (Student student : data.studentsInUc(inputString)) {
+            cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
+        }
     } // students of uc
     else if (input == '5') {
 

@@ -69,6 +69,8 @@ public:
     void printSchedule(vector<Schedule> schedule);
 
     vector<Student> studentsInClass(string className);
+
+    vector<Student> studentsInUc(string ucName);
 };
 
 
