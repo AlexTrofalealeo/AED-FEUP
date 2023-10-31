@@ -41,6 +41,8 @@ class Student {
     Student(int up, std::string name, std::list<Class> classes);
 
     void print();
+
+    int numberUcs();
 };
 
 

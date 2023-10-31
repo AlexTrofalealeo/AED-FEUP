@@ -196,7 +196,24 @@ void Menu::consult() {
         }
     } // students of year
     else if (input == '6') {
-
+        int inputInt;
+        cout << "|========================================|" << endl;
+        cout << "|             ENTER UC AMOUNT            |" << endl;
+        cout << "|========================================|" << endl;
+        cin >> inputInt;
+        vector<Student> res;
+        for (Student student : data.students) {
+            if (student.numberUcs() >= inputInt) {
+                res.push_back(student);
+            }
+        }
+        cout << "   Number of Students:" << res.size() << endl;
+        if (res.size() != 0) {
+            cout << "     Students:" << endl;
+        }
+        for (Student student : res) {
+            cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
+        }
     }
     else if (input == '7') {
 

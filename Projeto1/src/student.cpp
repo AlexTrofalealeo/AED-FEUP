@@ -79,3 +79,7 @@ void Student::print() {
     }
     std::cout << "------------------------------------------" << std::endl;
 }
+
+int Student::numberUcs() {
+    return classes.size();
+}
