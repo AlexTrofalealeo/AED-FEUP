@@ -320,19 +320,46 @@ void Data_management::update(Class class_,int n){
     }
 }
 
-vector<Class> Data_management::getAvailableClasses(std::string uc) {
+bool Data_management::checkScheduleCompatibility(Class class_, Student student){
+    vector<vector<Schedule>> studentS = studentSchedule(student);
+    vector<Schedule> classS = findUcClassSchedule(class_);
+    for(auto c: classS){
+        for(auto s:studentS[c.getWeekdayValue()-1]){
+            if(c.getType()=="T"||s.getType()=="T") break;
+            else{
+                if(c.getStartHour()==s.getStartHour()) return false;
+                else if(c.getStartHour()>s.getStartHour() && c.getStartHour()<s.getEndHour()) return false;
+                else if(c.getStartHour()<s.getStartHour() && c.getEndHour()>s.getStartHour()) return false;
+            }
+        }
+    }
+    return true;
+}
+
+bool Data_management::checkClassBalance(Class class_) {
+    for(auto c:classes){
+        if(c.getUcCode()==class_.getUcCode()){
+            if((class_.getNumOfStudents()-c.getNumOfStudents())>3 || (c.getNumOfStudents()-class_.getNumOfStudents())>3) return false;
+        }
+        else if(c.getUcCode()>class_.getUcCode()) break;
+    }
+    return true;
+}
+
+vector<Class> Data_management::getAvailableClasses(std::string uc,Student student) {
     vector<Class> classes = orderClasses();
     vector<Class> res;
     for(auto c:classes){
         if(c.getUcCode()==uc){
             if(c.checkVacancy()){
-                //if(Verificar com horário) <-- TODO
-                res.push_back(c);
+                if(checkClassBalance(c)) {
+                    if (checkScheduleCompatibility(c, student)) {
+                        res.push_back(c);
+                    }
+                }
             }
         }
-        else{
-            if(c.getUcCode()>uc) break;
-        }
+        else if(c.getUcCode()>uc) break;
     }
     return res;
 }
@@ -360,31 +387,29 @@ vector<Schedule> Data_management::findClassSchedule(Class class_){
     return orderSchedule(classSchedule);
 }
 
+vector<Schedule> Data_management::findUcClassSchedule(Class class_){
+    vector<Schedule> classSchedule;
+    for(auto schedule: schedules){
+        if(schedule.getClass().operator==(class_)){
+            classSchedule.push_back(schedule);
+        }
+        else if(class_.operator<(schedule.getClass())) break;
+    }
+    return classSchedule;
+}
+
 
 vector<vector<Schedule>> Data_management::studentSchedule(Student student){
-    vector<vector<Schedule>> temp;
+    vector<Schedule> temp;
     for (Class clas : student.getClasses()) {
-        temp.push_back(findClassSchedule(clas));
-    }
-    vector<vector<Schedule>> res(5);
-    for(auto y:temp){
-        for (auto x : y) {
-            if(x.getWeekday()=="Monday"){
-                res[0].push_back(x);
-            }
-            else if(x.getWeekday()=="Tuesday"){
-                res[1].push_back(x);
-            }
-            else if(x.getWeekday()=="Wednesday"){
-                res[2].push_back(x);
-            }
-            else if(x.getWeekday()=="Thursday"){
-                res[3].push_back(x);
-            }
-            else if(x.getWeekday()=="Friday"){
-                res[4].push_back(x);
-            }
+        for(auto x: findUcClassSchedule(clas)){
+            temp.push_back(x);
         }
+    }
+    temp=orderSchedule(temp);
+    vector<vector<Schedule>> res(5);
+    for(auto x:temp){
+                res[x.getWeekdayValue()-1].push_back(x);
     }
     return res;
 }

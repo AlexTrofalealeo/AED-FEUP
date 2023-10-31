@@ -97,7 +97,7 @@ void Menu::menu(){
         goto start;
     } // consult
     else if(input=='5'){
-       // requests();
+       requests();
        goto start;
     } // requests
     else if(input == '0') {goto end;}
@@ -235,7 +235,7 @@ void Menu::consult() {
     end:;
 }
 
-/*void requests() {
+void Menu::requests() {
     char input;
     int up;
     string uc1;
@@ -269,7 +269,7 @@ void Menu::consult() {
                 cin >> uc1;
                 Class c = student.searchByUc(uc1);
                 if(c.operator==(Class("",""))){
-                    vector<Class> available = data.getAvailableClasses(uc1);
+                    vector<Class> available = data.getAvailableClasses(uc1, student);
                     if(available.empty()){
                         cout << "Cannot register in the UC due to lack of places or incompatible schedules." << endl;
                     }
@@ -344,4 +344,3 @@ void Menu::consult() {
     }
     end:;
 }
-*/

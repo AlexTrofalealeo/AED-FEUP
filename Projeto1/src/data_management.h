@@ -50,11 +50,17 @@ public:
 
     void update(Class class_,int n);
 
-    vector<Class> getAvailableClasses(string uc);
+    bool checkScheduleCompatibility(Class class_, Student student);
+
+    bool checkClassBalance(Class class_);
+
+    vector<Class> getAvailableClasses(string uc, Student student);
 
     vector<Schedule> orderSchedule(vector<Schedule> schedule);
 
     vector<Schedule> findClassSchedule(Class class_);
+
+    vector<Schedule> findUcClassSchedule(Class class_);
 
     vector<vector<Schedule>> studentSchedule(Student student);
 
