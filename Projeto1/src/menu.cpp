@@ -185,8 +185,16 @@ void Menu::consult() {
         }
     } // students of uc
     else if (input == '5') {
-
-    }
+        cout << "|========================================|" << endl;
+        cout << "|               ENTER YEAR               |" << endl;
+        cout << "|========================================|" << endl;
+        string inputString;
+        getline(cin >> ws, inputString);
+        cout << "     Students:" << endl;
+        for (Student student : data.studentsInYear(inputString[0])) {
+            cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
+        }
+    } // students of year
     else if (input == '6') {
 
     }

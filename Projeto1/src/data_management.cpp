@@ -478,3 +478,27 @@ vector<Student> Data_management::studentsInUc(string ucName) {
     }
     return uniqueStudents;
 }
+
+vector<Student> Data_management::studentsInYear(char year) {
+    vector<Student> students = orderStudentsName();
+    vector<Student> uniqueStudents;
+    for (Student student : students) {
+        bool found = false;
+        for (Student uniqueStudent : uniqueStudents) {
+            if (uniqueStudent.getUp() == student.getUp() && uniqueStudent.getName() == student.getName()) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            list<Class> classes = student.getClasses();
+            for (Class clas : classes) {
+                if (clas.getClassCode()[0] == year) {
+                    uniqueStudents.push_back(student);
+                    break;
+                }
+            }
+        }
+    }
+    return uniqueStudents;
+}

@@ -71,6 +71,8 @@ public:
     vector<Student> studentsInClass(string className);
 
     vector<Student> studentsInUc(string ucName);
+
+    vector<Student> studentsInYear(char year);
 };
 
 
