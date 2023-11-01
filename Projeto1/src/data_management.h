@@ -7,6 +7,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <algorithm>
 #include <iomanip>
 #include "class.h"
 #include "student.h"
@@ -33,12 +34,51 @@ public:
 
     vector<Student> orderStudentsUp();
 
+    vector<Class> orderClasses();
+
     void printStudents(vector<Student> students);
 
     Student findName(string name);
 
     Student findUp(int up);
 
+    int findPos(Student student);
+
+    int findPos(Class class_);
+
+    void update(Student student);
+
+    void update(Class class_,int n);
+
+    bool checkScheduleCompatibility(Class class_, Student student);
+
+    bool checkClassBalance(Class class_);
+
+    vector<Class> getAvailableClasses(string uc, Student student);
+
+    vector<Schedule> orderSchedule(vector<Schedule> schedule);
+
+    vector<Schedule> findClassSchedule(Class class_);
+
+    vector<Schedule> findUcClassSchedule(Class class_);
+
+    vector<vector<Schedule>> studentSchedule(Student student);
+
+    void printClasses(vector<Class> classes);
+
+    void printSchedules(vector<Schedule>  schedules);
+
+    void printSchedule(vector<vector<Schedule>> schedule);
+
+    Class findClass(string classCode);
+
+    void printSchedule(vector<Schedule> schedule);
+
+    vector<Student> studentsInClass(string className);
+
+    vector<Student> studentsInUc(string ucName);
+
+    vector<Student> studentsInYear(char year);
 };
 
 

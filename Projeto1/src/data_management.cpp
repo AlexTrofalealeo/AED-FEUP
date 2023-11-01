@@ -48,6 +48,31 @@ void Data_management::createSchedules(){
 
         schedules.push_back(Schedule(weekday, startHour, endHour, type, duration, Class(ucCode, classCode)));
     }
+
+    //-------------------order schedules by class-----------------//
+    vector<Schedule> res;
+    auto cmp = [](const Schedule &a_, const Schedule &b_) {
+        Class a = a_.getClass();
+        Class b = b_.getClass();
+        if(a.getUcCode() > b.getUcCode()) return true;
+        else if(a.getUcCode() == b.getUcCode()){
+            if(a.getClassCode() > b.getClassCode()) return true;
+        }
+        return false;
+    };
+
+    std::priority_queue<Schedule, std::vector<Schedule>, decltype(cmp)> scheduleQueue(cmp);
+
+    // Insert schedules into the priority_queue
+    for (const Schedule &schedule: schedules) {
+        scheduleQueue.push(schedule);
+    }
+    while (!scheduleQueue.empty()) {
+        Schedule topSchedule = scheduleQueue.top();
+        res.push_back(topSchedule);
+        scheduleQueue.pop();
+    }
+    schedules=res;
 }
 
 void Data_management::createStudents(){
@@ -69,12 +94,12 @@ void Data_management::createStudents(){
         name = lineV[1];
         ucCode = lineV[2];
         classCode = lineV[3];
-
+        Class aClass=Class(ucCode,classCode);
         bool found = false;
 
         for (auto& student : students) {
             if (student.getUp() == up && student.getName() == name) {
-                student.addClass(Class(ucCode, classCode));
+                student.addClass(aClass);
                 found = true;
                 break;
             }
@@ -82,9 +107,10 @@ void Data_management::createStudents(){
 
         if (!found) {
             Student student(up, name);
-            student.addClass(Class(ucCode, classCode));
+            student.addClass(aClass);
             students.push_back(student);
         }
+        this->update(aClass,1);
     }
 }
 
@@ -128,6 +154,30 @@ vector<Student> Data_management::orderStudentsUp() {
     return res;
 }
 
+vector<Class> Data_management::orderClasses() {
+    vector<Class> res;
+    auto cmp = [](const Class &a, const Class &b) {
+        if(a.getUcCode() > b.getUcCode()) return true;
+        else if(a.getUcCode() == b.getUcCode()){
+            if(a.getClassCode() > b.getClassCode()) return true;
+        }
+        return false;
+    };
+
+    std::priority_queue<Class, std::vector<Class>, decltype(cmp)> classQueue(cmp);
+
+    // Insert classes into the priority_queue
+    for (const Class &class_: classes) {
+        classQueue.push(class_);
+    }
+    while (!classQueue.empty()) {
+        Class topClass = classQueue.top();
+        res.push_back(topClass);
+        classQueue.pop();
+    }
+    return res;
+}
+
 void Data_management::printStudents(vector<Student> students) {
     for (Student student : students) {
         cout << "Name: " << student.getName() << "    UP: " << student.getUp() << endl;
@@ -140,10 +190,17 @@ void Data_management::printStudents(vector<Student> students) {
     }
 }
 
+void Data_management::printClasses(vector<Class> classes) {
+    for (Class clas : classes) {
+        cout << "UcCode: " << clas.getUcCode() << "    ClassCode: " << clas.getClassCode() << "    Number of students: " << clas.getNumOfStudents()<<endl;
+        cout << "----------------------------------------------------------------" << endl;
+    }
+}
+
 Student Data_management::findName(string name) {
     vector<Student> students = orderStudentsName();
     int min = 0;
-    int max = students.size() - 1;
+    int max = (int)students.size() - 1;
     while (min <= max) {
         int mid = min + (max - min) / 2;
         if (students[mid].getName() == name) {
@@ -151,18 +208,39 @@ Student Data_management::findName(string name) {
         }
 
         else if (students[mid].getName() < name) {
-            max = mid + 1;
+            min = mid + 1;
         }
         else {
-            min = mid - 1;
+            max = mid - 1;
         }
     }
+    return Student(0,"");
+}
+
+Class Data_management::findClass(string classCode) {
+    vector<Class> classes = orderClasses();
+    int min = 0;
+    int max = (int)classes.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (classes[mid].getClassCode() == classCode) {
+            return classes[mid];
+        }
+
+        else if (classes[mid].getClassCode() < classCode) {
+            min = mid + 1;
+        }
+        else {
+            max = mid - 1;
+        }
+    }
+    return Class(0,"");
 }
 
 Student Data_management::findUp(int up) {
     vector<Student> students = orderStudentsUp();
     int min = 0;
-    int max = students.size() - 1;
+    int max = (int)students.size() - 1;
     while (min <= max) {
         int mid = min + (max - min) / 2;
         if (students[mid].getUp() == up) {
@@ -170,10 +248,282 @@ Student Data_management::findUp(int up) {
         }
 
         else if (students[mid].getUp() < up) {
-            max = mid + 1;
+            min = mid + 1;
         }
         else {
-            min = mid - 1;
+            max = mid - 1;
         }
     }
+    return Student(0,"");
+}
+
+int Data_management::findPos(Student student) {
+    vector<Student> students = orderStudentsUp();
+    int min = 0;
+    int max = (int)students.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (students[mid].getUp() == student.getUp()) {
+            return mid;
+        }
+
+        else if (students[mid].getUp() < student.getUp()) {
+            min = mid + 1;
+        }
+        else {
+            max = mid - 1;
+        }
+    }
+    return -1;
+}
+
+int Data_management::findPos(Class class_) {
+    vector<Class> classes = orderClasses();
+    int min = 0;
+    int max = (int)classes.size() - 1;
+    while (min <= max) {
+        int mid = min + (max - min) / 2;
+        if (classes[mid].getUcCode() == class_.getUcCode()) {
+            if (classes[mid].getClassCode() == class_.getClassCode()) {
+                return mid;
+            }
+
+            else if (classes[mid].getClassCode() < class_.getClassCode()) {
+                min = mid + 1;
+            }
+            else {
+                max = mid - 1;
+            }
+        }
+
+        else if (classes[mid].getUcCode() < class_.getUcCode()) {
+            min = mid + 1;
+        }
+        else {
+            max = mid - 1;
+        }
+    }
+    return -1;
+}
+
+void Data_management::update(Student student){
+    int i = findPos(student);
+    if(i>=0) {
+        this->students[i] = student;
+    }
+}
+
+void Data_management::update(Class class_,int n){
+    int i = findPos(class_);
+    if(i>=0){
+        this->classes[i].addNumOfStudents(n);
+    }
+}
+
+bool Data_management::checkScheduleCompatibility(Class class_, Student student){
+    vector<vector<Schedule>> studentS = studentSchedule(student);
+    vector<Schedule> classS = findUcClassSchedule(class_);
+    for(auto c: classS){
+        for(auto s:studentS[c.getWeekdayValue()-1]){
+            if(c.getType()=="T"||s.getType()=="T") break;
+            else{
+                if(c.getStartHour()==s.getStartHour()) return false;
+                else if(c.getStartHour()>s.getStartHour() && c.getStartHour()<s.getEndHour()) return false;
+                else if(c.getStartHour()<s.getStartHour() && c.getEndHour()>s.getStartHour()) return false;
+            }
+        }
+    }
+    return true;
+}
+
+bool Data_management::checkClassBalance(Class class_) {
+    for(auto c:classes){
+        if(c.getUcCode()==class_.getUcCode()){
+            if((class_.getNumOfStudents()-c.getNumOfStudents())>3 || (c.getNumOfStudents()-class_.getNumOfStudents())>3) return false;
+        }
+        else if(c.getUcCode()>class_.getUcCode()) break;
+    }
+    return true;
+}
+
+vector<Class> Data_management::getAvailableClasses(std::string uc,Student student) {
+    vector<Class> classes = orderClasses();
+    vector<Class> res;
+    for(auto c:classes){
+        if(c.getUcCode()==uc){
+            if(c.checkVacancy()){
+                if(checkClassBalance(c)) {
+                    if (checkScheduleCompatibility(c, student)) {
+                        res.push_back(c);
+                    }
+                }
+            }
+        }
+        else if(c.getUcCode()>uc) break;
+    }
+    return res;
+}
+
+vector<Schedule> Data_management::orderSchedule(vector<Schedule> schedules) {
+    auto cmp = [](const Schedule &a, const Schedule &b) {
+        if (a.getWeekday() != b.getWeekday()) {
+            return a.getWeekdayValue() < b.getWeekdayValue();
+        }
+        return a.getStartHour() < b.getStartHour();
+    };
+
+    sort(schedules.begin(), schedules.end(), cmp);
+
+    return schedules;
+}
+
+vector<Schedule> Data_management::findClassSchedule(Class class_){
+    vector<Schedule> classSchedule;
+    for(auto schedule: schedules){
+        if(schedule.getClass().getClassCode() == class_.getClassCode()){
+            classSchedule.push_back(schedule);
+        }
+    }
+    return orderSchedule(classSchedule);
+}
+
+vector<Schedule> Data_management::findUcClassSchedule(Class class_){
+    vector<Schedule> classSchedule;
+    for(auto schedule: schedules){
+        if(schedule.getClass().operator==(class_)){
+            classSchedule.push_back(schedule);
+        }
+        else if(class_.operator<(schedule.getClass())) break;
+    }
+    return classSchedule;
+}
+
+
+vector<vector<Schedule>> Data_management::studentSchedule(Student student){
+    vector<Schedule> temp;
+    for (Class clas : student.getClasses()) {
+        for(auto x: findUcClassSchedule(clas)){
+            temp.push_back(x);
+        }
+    }
+    temp=orderSchedule(temp);
+    vector<vector<Schedule>> res(5);
+    for(auto x:temp){
+                res[x.getWeekdayValue()-1].push_back(x);
+    }
+    return res;
+}
+
+void Data_management::printSchedules(vector<Schedule> schedules) {
+    for(int i=0; i<schedules.size();i++){
+        cout << "UcCode: " << schedules[i].getClass().getUcCode() << "    ClassCode: " << schedules[i].getClass().getClassCode() <<endl;
+        cout << "Weekday: " << schedules[i].getWeekday() << endl;
+        cout << "Time: " << schedules[i].getStartHour() << "h - " << schedules[i].getEndHour() << "h (" << schedules[i].getDuration() << "h)" << endl;
+        cout << "Type: " << schedules[i].getType() << endl;
+        cout << "--------------------------------------" << endl;
+    }
+}
+
+void Data_management::printSchedule(vector<vector<Schedule>> schedule) {
+    for (vector<Schedule> day : schedule) {
+        if (day.size() == 0) {
+            continue;
+        }
+        else {
+            vector<Schedule> orderedDay = orderSchedule(day);
+            cout << "Weekday: " << orderedDay[0].getWeekday() << endl;
+            for (Schedule clas : orderedDay) {
+                cout << "UcCode: " << clas.getClass().getUcCode() << "    ClassCode: " << clas.getClass().getClassCode() <<endl;
+                cout << "Time: " << clas.getStartHour() << "h - " << clas.getEndHour() << "h (" << clas.getDuration() << "h)" << endl;
+                cout << "Type: " << clas.getType() << endl;
+            }
+            cout << "--------------------------------------" << endl;
+        }
+    }
+}
+
+void Data_management::printSchedule(vector<Schedule> schedule) {
+    string lastWeekday = "";
+    for (Schedule clas: schedule) {
+        if (lastWeekday != clas.getWeekday()) {
+            cout << "--------------------------------------" << endl;
+            cout << "Weekday: " << clas.getWeekday() << endl;
+            lastWeekday = clas.getWeekday();
+        }
+        cout << "UcCode: " << clas.getClass().getUcCode() << "    ClassCode: " << clas.getClass().getClassCode() << endl;
+        cout << "Time: " << clas.getStartHour() << "h - " << clas.getEndHour() << "h (" << clas.getDuration() << "h)" << endl;
+        cout << "Type: " << clas.getType() << endl;
+    }
+}
+
+vector<Student> Data_management::studentsInClass(string className) {
+    vector<Student> students = orderStudentsName();
+    vector<Student> uniqueStudents;
+    for (Student student : students) {
+        bool found = false;
+        for (Student uniqueStudent : uniqueStudents) {
+            if (uniqueStudent.getUp() == student.getUp() && uniqueStudent.getName() == student.getName()) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            list<Class> classes = student.getClasses();
+            for (Class clas : classes) {
+                if (clas.getClassCode() == className) {
+                    uniqueStudents.push_back(student);
+                    break;
+                }
+            }
+        }
+    }
+    return uniqueStudents;
+}
+
+vector<Student> Data_management::studentsInUc(string ucName) {
+    vector<Student> students = orderStudentsName();
+    vector<Student> uniqueStudents;
+    for (Student student : students) {
+        bool found = false;
+        for (Student uniqueStudent : uniqueStudents) {
+            if (uniqueStudent.getUp() == student.getUp() && uniqueStudent.getName() == student.getName()) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            list<Class> classes = student.getClasses();
+            for (Class clas : classes) {
+                if (clas.getUcCode() == ucName) {
+                    uniqueStudents.push_back(student);
+                    break;
+                }
+            }
+        }
+    }
+    return uniqueStudents;
+}
+
+vector<Student> Data_management::studentsInYear(char year) {
+    vector<Student> students = orderStudentsName();
+    vector<Student> uniqueStudents;
+    for (Student student : students) {
+        bool found = false;
+        for (Student uniqueStudent : uniqueStudents) {
+            if (uniqueStudent.getUp() == student.getUp() && uniqueStudent.getName() == student.getName()) {
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            list<Class> classes = student.getClasses();
+            for (Class clas : classes) {
+                if (clas.getClassCode()[0] == year) {
+                    uniqueStudents.push_back(student);
+                    break;
+                }
+            }
+        }
+    }
+    return uniqueStudents;
 }

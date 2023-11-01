@@ -9,56 +9,53 @@
 #include <ostream>
 #include <list>
 
-Student::Student(int up, std::string name){
-    this->up=up;
-    this->name=name;
+Student::Student(int up_, std::string name_){
+    this->up=up_;
+    this->name=name_;
 }
 
 int Student::getUp() const{
     return this->up;
 }
 
-void Student::setUp(int up){
-    this->up=up;
+void Student::setUp(int up_){
+    this->up=up_;
 }
 
 std::string Student::getName() const{
     return this->name;
 }
 
-void Student::setName(std::string name){
-    this->name=name;
+void Student::setName(std::string &name_){
+    this->name=name_;
 }
 
 std::list<Class> Student::getClasses() const{
     return this->classes;
 }
 
-void Student::addClass(Class class_){
+void Student::addClass(Class& class_){
     this->classes.push_back(class_);
-    class_.addNumOfStudents(1);
 }
 
-void Student::removeClass(Class class_){
+void Student::removeClass(Class& class_){
     for(auto i=this->classes.begin();i!= this->classes.end(); i++){
         if(i->operator==(class_)){
             this->classes.erase(i);
         }
     }
-    class_.addNumOfStudents(-1);
 }
 
-Class Student::searchByUc(std::string uc) const {
-    std::list<Class> classes = this->classes;
-    for(auto i=classes.begin();i!= classes.end(); i++){
-        if(i->getUcCode()==uc){
-            return *i;
+Class Student::searchByUc(const std::string& uc) const {
+    for (const Class& class_ : this->classes) {
+        if (class_.getUcCode() == uc) {
+            return class_;
         }
     }
-    return Class("","");
+    return {Class("","")};
 }
 
-bool Student::operator==(const Student student) const{
+bool Student::operator==(const Student& student) const{
     return up == student.up;
 }
 
@@ -66,18 +63,21 @@ bool Student::operator<(const Student& other) const {
     return up < other.up;
 }
 
-Student::Student(int up, std::string name, std::list<Class> classes) {
-    this->up=up;
-    this->name=name;
-    this->classes=classes;
+Student::Student(int up_, std::string &name_, std::list<Class> &classes_) {
+    this->up=up_;
+    this->name=name_;
+    this->classes=classes_;
 }
 
 void Student::print() {
     std::cout << "Name: " << getName() << "    UP: " << getUp() << std::endl;
     std::cout << "Classes:" << std::endl;
-    list <Class> classes = getClasses();
-    for (auto j = classes.begin(); j != classes.end(); j++) {
-        std::cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode() << std::endl;
+    for (const Class& class_ : this->getClasses()) {
+        std::cout << "    UcCode: " << class_.getUcCode() << "    ClassCode: " << class_.getClassCode() << std::endl;
     }
     std::cout << "------------------------------------------" << std::endl;
+}
+
+int Student::numberUcs() {
+    return static_cast<int>(classes.size());
 }
