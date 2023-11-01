@@ -21,7 +21,7 @@ class Student {
      * @param up The up code that the variable will have
      * @param name The name that the variable will have
     */
-    Student(int up, std::string &name);
+    Student(int up, std::string name);
     /**
      * @brief Getter for the student's up
      * @return The up of the student

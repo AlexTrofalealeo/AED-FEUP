@@ -52,7 +52,7 @@ void Schedule::setType(std::string &type_){
     this->type=type_;
 }
 
-Schedule::Schedule(std::string &weekday, float startHour, float endHour, std::string &type, float duration, Class &class_) : weekday(weekday), startHour(startHour), endHour(endHour), type(type), duration(duration),
+Schedule::Schedule(std::string weekday, float startHour, float endHour, std::string type, float duration, Class class_) : weekday(weekday), startHour(startHour), endHour(endHour), type(type), duration(duration),
                                                                                                                           class_(class_){}
 
 int Schedule::getWeekdayValue() const {

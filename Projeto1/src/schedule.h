@@ -25,7 +25,7 @@ public:
      * @param duration The duration of Schedule
      * @param class_ The class of Schedule
      */
-    Schedule(std::string &weekday, float startHour, float endHour, std::string &type, float duration, Class &class_);
+    Schedule(std::string weekday, float startHour, float endHour, std::string type, float duration, Class class_);
     /**
      * @brief Getter for the weekday of Schedule
      * @return The weekday of Schedule

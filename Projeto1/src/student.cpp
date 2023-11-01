@@ -9,7 +9,7 @@
 #include <ostream>
 #include <list>
 
-Student::Student(int up_, std::string &name_){
+Student::Student(int up_, std::string name_){
     this->up=up_;
     this->name=name_;
 }
