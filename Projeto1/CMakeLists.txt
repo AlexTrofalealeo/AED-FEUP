@@ -15,4 +15,5 @@ add_executable(Projeto1
         src/schedule.cpp
         src/schedule.h
         src/data_management.cpp
-        src/data_management.h src/menu.cpp src/menu.h)
+        src/data_management.h src/menu.cpp src/menu.h
+)
