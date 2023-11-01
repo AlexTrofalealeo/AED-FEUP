@@ -1,6 +1,8 @@
 //
 // Created by alex_ on 23/10/2023.
 //
+#include <utility>
+#include <algorithm>
 #include <string>
 #include "vector"
 #include "set"
@@ -182,6 +184,4 @@ public:
      */
     vector<Student> studentsInYear(char year);
 };
-
-
 #endif //PROJETO1_DATA_MANAGEMENT_H

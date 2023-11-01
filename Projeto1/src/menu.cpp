@@ -3,6 +3,7 @@
 //
 
 #include <iostream>
+#include <algorithm>
 #include <limits>
 #include "menu.h"
 
@@ -119,7 +120,7 @@ void Menu::consult() {
     cout << "| 5. Students of year                                 |" << endl;
     cout << "| 6. Number of students registered in at least n UCs  |" << endl;
     cout << "| 7. Class occupation                                 |" << endl;//(sorting by UC, ascending or descending order, …)
-    cout << "| 8. UC occupation                                    |" << endl;
+    cout << "| 8. UC occupation                                    |" << endl;//ADDED; TODO:Ascending or descending order, regular order
     cout << "| 9. Year occupation                                  |" << endl;
     cout << "| a. UCs with the greatest number of students         |" << endl;
     cout << "| 0. Go back                                          |" << endl;
@@ -216,13 +217,198 @@ void Menu::consult() {
         }
     }
     else if (input == '7') {
+        //ADDED: shows nº of students in each class, now with 3 possible sorting options - Rals
+        vector<Student> students = data.students;
+        vector<std::string> classes;
+        vector<int> studentsInClass;
+        for(auto i=students.begin(); i!=students.end(); i++) {
+            list<Class> temp = i->getClasses();
+            set<std::string> blacklist;
+            for (auto j = temp.begin(); j != temp.end(); j++) {
+                std::string code = j->getClassCode();
+                if(blacklist.find(code) == blacklist.end()) {
+                    if (std::find(classes.begin(), classes.end(), code) == classes.end()){
+                        classes.push_back(code);
+                        studentsInClass.push_back(1);
+                    } else {
+                        auto it = find(classes.begin(), classes.end(), code);
+                        int index = it - classes.begin();
+                        studentsInClass[index] += 1;
+                    }
+                    blacklist.insert(code);
+                }
 
+
+            }
+        }
+        cout << "|=====================================================|" << endl;
+        cout << "|                      SORT BY                        |" << endl;
+        cout << "|=====================================================|" << endl;
+        cout << "| 1. Class Code                                       |" << endl;
+        cout << "| 2. Ascending number of students                     |" << endl;
+        cout << "| 3. Descending number of students                    |" << endl;
+        cout << "| 0. Go back                                          |" << endl;
+        cout << "|=====================================================|" << endl;
+        cin >> input;
+        if (input == '1') {
+            std::vector<std::pair<std::string, int>> vPair;
+            for (int i = 0; i < classes.size(); ++i) vPair.push_back(make_pair(classes[i], studentsInClass[i]));
+            sort(vPair.begin(), vPair.end());
+            //Both vectors are linked, sort according to the first element of each pair(default)
+            cout << "--------------------------------------" << endl;
+            for (int i = 0; i < classes.size(); i++) {
+                cout << vPair[i].first << ":" << vPair[i].second << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+        } else if (input == '2') {
+            std::vector<std::pair<int, std::string>> vPair;
+            for (int i = 0; i < classes.size(); ++i) vPair.push_back(make_pair(studentsInClass[i], classes[i]));
+            sort(vPair.begin(), vPair.end());
+            cout << "--------------------------------------" << endl;
+            for (int i = 0; i < classes.size(); i++) {
+                cout << vPair[i].second << ":" << vPair[i].first << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+        } else if (input == '3'){
+            std::vector<std::pair<int, std::string>> vPair;
+            for (int i = 0; i < classes.size(); ++i) vPair.push_back(make_pair(studentsInClass[i], classes[i]));
+            sort(vPair.begin(), vPair.end());
+            reverse(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for (int i = 0; i < classes.size(); i++) {
+                cout << vPair[i].second << ":" << vPair[i].first << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+
+        } else if (input == '0') {}
+        else{cout << "Wrong input" << endl;}
     }
     else if (input == '8') {
+        //ADDED&UPDATED: shows nº of students in each uc, now with 3 possible sorting options - Rals
+        vector<Student> students = data.students;
+        vector<std::string> ucs;
+        vector<int> studentsInUc;
+        for(auto i=students.begin(); i!=students.end(); i++) {
+            list<Class> temp = i->getClasses();
+            for (auto j = temp.begin(); j != temp.end(); j++) {
+                std::string code = j->getUcCode();
+                if(std::find(ucs.begin(), ucs.end(), code) == ucs.end()) {
+                    ucs.push_back(code);
+                    studentsInUc.push_back(1);
+                } else{
+                    auto it = find(ucs.begin(), ucs.end(), code);
+                    int index = it - ucs.begin();
+                    studentsInUc[index] += 1;
+                }
 
+            }
+        }
+        cout << "|=====================================================|" << endl;
+        cout << "|                      SORT BY                        |" << endl;
+        cout << "|=====================================================|" << endl;
+        cout << "| 1. UC Code                                          |" << endl;
+        cout << "| 2. Ascending number of students                     |" << endl;
+        cout << "| 3. Descending number of students                    |" << endl;
+        cout << "| 0. Go back                                          |" << endl;
+        cout << "|=====================================================|" << endl;
+        cin >> input;
+        if (input == '1') {
+            std::vector<std::pair<std::string, int>> vPair;
+            for (int i = 0; i < ucs.size(); ++i) vPair.push_back(make_pair(ucs[i], studentsInUc[i]));
+            sort(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for(int i = 0; i < ucs.size(); i++){
+                cout << vPair[i].first << ":" << vPair[i].second << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+        } else if (input == '2') {
+            std::vector<std::pair<int, std::string>> vPair;
+            for (int i = 0; i < ucs.size(); ++i) vPair.push_back(make_pair(studentsInUc[i], ucs[i]));
+            sort(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for(int i = 0; i < ucs.size(); i++){
+                cout << vPair[i].second << ":" << vPair[i].first << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+        } else if (input == '3'){
+            std::vector<std::pair<int, std::string>> vPair;
+            for (int i = 0; i < ucs.size(); ++i) vPair.push_back(make_pair(studentsInUc[i], ucs[i]));
+            sort(vPair.begin(),vPair.end());
+            reverse(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for(int i = 0; i < ucs.size(); i++){
+                cout << vPair[i].second << ":" << vPair[i].first << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+
+        } else if (input == '0') {}
+        else{cout << "Wrong input" << endl;}
     }
     else if (input == '9') {
+        //ADDED: shows nº of students in each uc, with 3 possible sorting options - Rals
+        vector<Student> students = data.students;
+        vector<char> years;
+        vector<int> studentsInYear;
+        for(auto i=students.begin(); i!=students.end(); i++) {
+            list<Class> temp = i->getClasses();
+            set<char> blacklist;
+            for (auto j = temp.begin(); j != temp.end(); j++) {
+                std::string code = j->getClassCode();
+                if(blacklist.find(code[0]) == blacklist.end()) {
+                    if (std::find(years.begin(), years.end(), code[0]) == years.end()){
+                        years.push_back(code[0]);
+                        studentsInYear.push_back(0);
+                    } else {
+                        auto it = find(years.begin(), years.end(), code[0]);
+                        int index = it - years.begin();
+                        studentsInYear[index] += 1;
+                    }
+                    blacklist.insert(code[0]);
+                }
 
+
+            }
+        }
+        cout << "|=====================================================|" << endl;
+        cout << "|                      SORT BY                        |" << endl;
+        cout << "|=====================================================|" << endl;
+        cout << "| 1. Year                                             |" << endl;
+        cout << "| 2. Ascending number of students                     |" << endl;
+        cout << "| 3. Descending number of students                    |" << endl;
+        cout << "| 0. Go back                                          |" << endl;
+        cout << "|=====================================================|" << endl;
+        cin >> input;
+        if (input == '1') {
+            std::vector<std::pair<char, int>> vPair;
+            for (int i = 0; i < years.size(); ++i) vPair.push_back(make_pair(years[i], studentsInYear[i]));
+            sort(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for(int i = 0; i < years.size(); i++){
+                cout << vPair[i].first << ":" << vPair[i].second << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+        } else if (input == '2') {
+            std::vector<std::pair<int, char>> vPair;
+            for (int i = 0; i < years.size(); ++i) vPair.push_back(make_pair(studentsInYear[i], years[i]));
+            sort(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for(int i = 0; i < years.size(); i++){
+                cout << vPair[i].second << ":" << vPair[i].first << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+        } else if (input == '3'){
+            std::vector<std::pair<int, char>> vPair;
+            for (int i = 0; i < years.size(); ++i) vPair.push_back(make_pair(studentsInYear[i], years[i]));
+            sort(vPair.begin(),vPair.end());
+            reverse(vPair.begin(),vPair.end());
+            cout << "--------------------------------------" << endl;
+            for(int i = 0; i < years.size(); i++){
+                cout << vPair[i].second << ":" << vPair[i].first << '\n';
+                cout << "--------------------------------------" << endl;
+            }
+
+        } else if (input == '0') {}
+        else{cout << "Wrong input" << endl;}
     }
     else if (input == 'a') {
 

@@ -1,3 +1,65 @@
+<<<<<<<< HEAD:Projeto1/cmake-build-debug/.cmake/api/v1/reply/codemodel-v2-65ed6bfa9332b5eabbba.json
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"jsonFile" : "directory-.-Debug-d0094a50bb2071803777.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.23"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "Projeto1",
+					"targetIndexes" : 
+					[
+						0
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "Projeto1::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-Projeto1-Debug-f7e35a2c5b691bf6e2a2.json",
+					"name" : "Projeto1",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "C:/Users/rafae/FEUP/AED/Projects/1/AEDprojects/Projeto1/cmake-build-debug",
+		"source" : "C:/Users/rafae/FEUP/AED/Projects/1/AEDprojects/Projeto1"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 5
+	}
+}
+========
 {
 	"configurations" : 
 	[
@@ -58,3 +120,4 @@
 		"minor" : 4
 	}
 }
+>>>>>>>> main:Projeto1/cmake-build-debug/.cmake/api/v1/reply/codemodel-v2-b718ee9ede92fe1e84a4.json

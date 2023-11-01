@@ -1,3 +1,9 @@
+<<<<<<< HEAD
+C:/Users/rafae/FEUP/AED/Projects/1/AEDprojects/Projeto1/cmake-build-debug/CMakeFiles/Projeto1.dir
+C:/Users/rafae/FEUP/AED/Projects/1/AEDprojects/Projeto1/cmake-build-debug/CMakeFiles/edit_cache.dir
+C:/Users/rafae/FEUP/AED/Projects/1/AEDprojects/Projeto1/cmake-build-debug/CMakeFiles/rebuild_cache.dir
+=======
 D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/AEDprojects/Projeto1/cmake-build-debug/CMakeFiles/Projeto1.dir
 D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/AEDprojects/Projeto1/cmake-build-debug/CMakeFiles/edit_cache.dir
 D:/Alex/FEUP/3ano/1Semestre/AED/Projeto1/AEDprojects/Projeto1/cmake-build-debug/CMakeFiles/rebuild_cache.dir
+>>>>>>> main
