@@ -11,10 +11,17 @@ class Menu {
 private:
     Data_management data;
 public:
+    /**
+     * @brief Initializes the menu
+     */
     void menu();
-
+    /**
+     * @brief Initializes the consult menu
+     */
     void consult();
-
+    /**
+     * @brief Initializes the requests menu
+     */
     void requests();
 };
 
