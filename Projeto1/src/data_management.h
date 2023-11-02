@@ -11,6 +11,8 @@
 #include <sstream>
 #include <algorithm>
 #include <iomanip>
+#include <filesystem>
+#include <stack>
 #include "class.h"
 #include "student.h"
 #include "schedule.h"
@@ -25,6 +27,7 @@ public:
     std::vector<Schedule> schedules;
     std::vector<Student> students;
     std::vector<Class> classes;
+    stack<vector<string>> changes;
     /**
      * @brief Adds all students to the corresponding vector
      * @details Reads all the students from the input files and adds them to students
@@ -40,6 +43,16 @@ public:
      * @details Reads all the classes from the input files and adds them to classes
      */
     void createClasses();
+    /**
+     * @brief Loads all system changes
+     * @details Reads all the changes from a previously created file with all changes made to the system and stores in changes
+     */
+    void loadChanges();
+    /**
+     * @brief Writes all system changes
+     * @details Writes all the changes made to the system in files
+     */
+    void writeFiles();
     /**
      * @brief Sorts students in alphabetical order
      * @return Vector with students ordered by name

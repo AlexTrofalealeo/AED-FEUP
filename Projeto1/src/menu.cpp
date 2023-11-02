@@ -12,12 +12,14 @@ void Menu::menu(){
     data.createClasses();
     data.createSchedules();
     data.createStudents();
+    data.loadChanges();
     start:
     cout << "|========================================|" << endl;
     cout << "|                  MENU                  |" << endl;
     cout << "|========================================|" << endl;
     cout << "| 1. Consult                             |" << endl;
     cout << "| 2. Requests                            |" << endl;
+    cout << "| 3. System changes                      |" << endl;
     cout << "| 0. Quit                                |" << endl;
     cout << "|========================================|" << endl;
     cin >> input;
@@ -29,10 +31,27 @@ void Menu::menu(){
        requests();
        goto start;
     } // requests
+    else if (input=='3'){
+        systemChanges();
+        goto start;
+    } // system changes
     else if (input == '0') {goto end;} // quit
     else {error();} // error message
     goto start;
-    end:;
+    end:
+    if(!data.changes.empty()){
+        cout << "|===========================================|" << endl;
+        cout << "|  QUITTING - DO YOU WANT TO SAVE CHANGES?  |" << endl;
+        cout << "|===========================================|" << endl;
+        cout << "| 0. No                                     |" << endl;
+        cout << "| 1. Yes                                    |" << endl;
+        cout << "|===========================================|" << endl;
+        char inputChar;
+        cin >> inputChar;
+        if(inputChar){
+            data.writeFiles();
+        }
+    }
 }
 
 void Menu::consult() {
@@ -359,8 +378,7 @@ void Menu::requests() {
     cout << "| 1. Add UC                              |" << endl;
     cout << "| 2. Remove UC                           |" << endl;
     cout << "| 3. Switch UC                           |" << endl;
-    cout << "| 4. Add class                           |" << endl;
-    cout << "| 5. Switch class                        |" << endl;
+    cout << "| 4. Switch class                        |" << endl;
     cout << "| 0. Go back                             |" << endl;
     cout << "|========================================|" << endl;
     cin >> input;
@@ -404,6 +422,7 @@ void Menu::requests() {
                         student.addClass(c);
                         data.update(student);
                         data.update(c,1);
+                        data.changes.push({"add", to_string(up),uc1,class1});
                     }
                 }
                 else{
@@ -434,6 +453,7 @@ void Menu::requests() {
                 student.removeClass(c);
                 data.update(student);
                 data.update(c,-1);
+                data.changes.push({"remove", to_string(up),uc1,c.getClassCode()});
             }
         }
     } // remove uc
@@ -489,6 +509,7 @@ void Menu::requests() {
                         student.addClass(c2);
                         data.update(student);
                         data.update(c2,1);
+                        data.changes.push({"switch", to_string(up),uc1,c1.getClassCode(),uc2,class1});
                     }
                 }
                 else{
@@ -498,9 +519,6 @@ void Menu::requests() {
         }
     } // switch uc
     else if(input=='4'){
-
-    } // add class
-    else if(input=='5'){
         vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
         cin >> up;
@@ -549,10 +567,11 @@ void Menu::requests() {
                         if(done)break;
                         cout << "Class not found." <<endl;
                     }
-                    c1=Class(uc1,class1);
-                    student.addClass(c1);
+                    Class c2=Class(uc1,class1);
+                    student.addClass(c2);
                     data.update(student);
-                    data.update(c1,1);
+                    data.update(c2,1);
+                    data.changes.push({"switch", to_string(up),uc1,c1.getClassCode(),uc1,class1});
                 }
             }
         }
@@ -560,6 +579,88 @@ void Menu::requests() {
     else if(input=='0'){goto end;} // go back
     else{error(); goto start;} // error message
     end:;
+}
+
+void Menu::systemChanges() {
+    char input;
+    start:
+    cout << "|========================================|" << endl;
+    cout << "|             SYSTEM CHANGES             |" << endl;
+    cout << "|========================================|" << endl;
+    cout << "| 1. View changes                        |" << endl;
+    cout << "| 2. Undo last change                    |" << endl;
+    cout << "| 3. Undo all changes                    |" << endl;
+    cout << "| 0. Go back                             |" << endl;
+    cout << "|========================================|" << endl;
+    cin >> input;
+    if(input=='1'){
+        stack<vector<string>> temp = data.changes;
+        vector<vector<string>> mods;
+        while(!temp.empty()){
+            mods.push_back(temp.top());
+            temp.pop();
+        }
+        cout << "|==================================================================================================|" << endl;
+        cout << "|                                             CHANGES                                              |" << endl;
+        cout << "|==================================================================================================|" << endl;
+        if(mods.empty()){
+            cout << "| No changes made                                                                                  |" << endl;
+            cout << "|==================================================================================================|" << endl;
+        }
+        for(int i=mods.size()-1;i>=0;i--){
+            printChange(mods[i]);
+        }
+    } // print changes
+    else if(input=='2'){
+        vector<string> last = data.changes.top();
+        Student student = data.findUp(stoi(last[1]));
+        Class c1 = Class(last[2],last[3]);
+        if(last[0]=="add"){
+            student.removeClass(c1);
+            data.update(student);
+            data.update(c1,-1);
+        }
+        else if(last[0]=="remove"){
+            student.addClass(c1);
+            data.update(student);
+            data.update(c1,1);
+        }
+        else if(last[0]=="switch"){
+            Class c2 = Class(last[4],last[5]);
+            student.removeClass(c2);
+            student.addClass(c1);
+            data.update(student);
+            data.update(c2,-1);
+            data.update(c1,1);
+        }
+        data.changes.pop();
+    } // undo last change
+    else if(input=='3'){
+        stack<vector<string>> empty;
+        remove("../src/new_students_classes.csv");
+        remove("../src/changes.csv");
+        data.changes.swap(empty);
+        data.classes.clear();
+        data.students.clear();
+        data.createClasses();
+        data.createStudents();
+    } // undo all changes
+    else if(input=='0'){goto end;} // go back
+    else{error(); goto start;} // error message
+    end:;
+}
+
+void Menu::printChange(vector<std::string> change) {
+    if(change[0]=="add"){
+        cout << "Student up" << change[1] << " added to Uc: " << change[2] << " in Class: " << change[3] << endl;
+    }
+    else if(change[0]=="remove"){
+        cout << "Student up" << change[1] << " removed from Uc: " << change[2] << " in Class: " << change[3] << endl;
+    }
+    else if(change[0]=="switch"){
+        cout << "Student up" << change[1] << " switched from Uc: " << change[2] << " and Class: " << change[3] << " to Uc: " << change[4] << " and Class: " << change[5] << endl;
+    }
+    cout << "----------------------------------------------------------------------------------------------------" << endl;
 }
 
 void Menu::error() {

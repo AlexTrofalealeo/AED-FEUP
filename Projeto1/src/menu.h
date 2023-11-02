@@ -1,6 +1,7 @@
 //
 // Created by alex_ on 24/10/2023.
 //
+#include <stack>
 #include "data_management.h"
 
 #ifndef PROJETO1_MENU_H
@@ -23,6 +24,15 @@ public:
      * @brief Initializes the requests menu
      */
     void requests();
+    /**
+     * @brief Initializes the system changes menu
+     */
+    void systemChanges();
+    /**
+     * @brief Prints a system change
+     * @param change The change to print
+     */
+    void printChange(vector<string>);
     /**
      * @brief Prints the error screen
      */

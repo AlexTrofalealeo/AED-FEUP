@@ -76,7 +76,14 @@ void Data_management::createSchedules(){
 }
 
 void Data_management::createStudents(){
-    std::ifstream in("../data_set/students_classes.csv");
+    std::ifstream in("../src/new_students_classes.csv");
+    if(!in.good()){
+        in.open("../data_set/students_classes.csv");
+        cout<< "Reading from: students_classes.csv" << endl;
+    }
+    else{
+        cout<< "Reading from: new_students_classes.csv" << endl;
+    }
     std::vector<std::string> lineV(4);
     std::string name, ucCode, classCode;
     int up;
@@ -111,6 +118,74 @@ void Data_management::createStudents(){
             students.push_back(student);
         }
         this->update(aClass,1);
+    }
+    students=orderStudentsUp();
+}
+
+void Data_management::loadChanges(){
+    string file;
+    std::ifstream in("../src/changes.csv");
+    if(in.is_open()){
+        std::vector<std::string> lineV(6);
+        std::string type, up, uc1, class1, uc2, class2;
+
+        std::string line_r, word;
+
+        while(std::getline(in, line_r)) {
+            lineV.clear();
+            std::istringstream iss(line_r);
+            while(std::getline(iss, word, ',')) {
+                lineV.push_back(word);
+            }
+            type = lineV[0];
+            up = lineV[1];
+            uc1 = lineV[2];
+            class1 = lineV[3];
+            if(type=="switch"){
+                uc2=lineV[4];
+                class2=lineV[5];
+                changes.push({type,up,uc1,class1,uc2,class2});
+            }
+            else{
+                changes.push({type,up,uc1,class1});
+            }
+        }
+    }
+    in.close();
+}
+
+void Data_management::writeFiles() {
+    //------------------Students------------------//
+    std::ofstream out("../src/new_students_classes.csv", std::ios::out | std::ios::trunc); // Open the file
+    if (out.is_open()) {
+        out << "StudentCode,StudentName,UcCode,ClassCode\n";
+        for (auto student : students) {
+            for(auto c: student.getClasses()){
+                out << student.getUp() << "," << student.getName() << "," << c.getUcCode() << "," << c.getClassCode() << "\n";
+            }
+        }
+        out.close(); // Close the file
+    } else {
+        std::cout << "Unable to open file." << std::endl;
+    }
+
+    //------------------Changes----------------//
+    vector<vector<string>> mods;
+    out.open("../src/changes.csv", std::ios::out | std::ios::trunc); // Open the file
+    if (out.is_open()) {
+        while(!changes.empty()){
+            mods.push_back(changes.top());
+            changes.pop();
+        }
+        for(int i=mods.size()-1;i>=0;i--){
+            for(int j=0;j<mods[i].size()-1;j++){
+                out << mods[i][j] << ",";
+            }
+            out << mods[i][mods[i].size()-1] << "\n";
+        }
+        out.close(); // Close the file
+    } else {
+        std::cout << "Unable to open file." << std::endl;
     }
 }
 
