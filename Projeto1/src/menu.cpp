@@ -8,101 +8,29 @@
 #include "menu.h"
 
 void Menu::menu(){
-
     char input;
     data.createClasses();
     data.createSchedules();
     data.createStudents();
     start:
-
     cout << "|========================================|" << endl;
     cout << "|                  MENU                  |" << endl;
     cout << "|========================================|" << endl;
-    cout << "| 1. See students                        |" << endl;
-    cout << "| 2. See classes                         |" << endl;
-    cout << "| 3. See schedules                       |" << endl;
-    //---------------------------To be removed---------------------------//
-    cout << "| 4. Consult                             |" << endl;
-    cout << "| 5. Requests                            |" << endl;
+    cout << "| 1. Consult                             |" << endl;
+    cout << "| 2. Requests                            |" << endl;
     cout << "| 0. Quit                                |" << endl;
     cout << "|========================================|" << endl;
     cin >> input;
-    /*if(input=='1'){
-        sset<Student> students = data.students;
-        for(auto i=students.begin(); i!=students.end(); i++){
-            cout <<"Up: " << i->getUp() << "    Name: " << i->getName() << endl;
-            cout<<"Classes:" << endl;
-            list<Class> classes = i->getClasses();
-            for(auto j=classes.begin(); j!=classes.end(); j++){
-                cout << "    UcCode: " << j->getUcCode() << "    ClassCode: " << j->getClassCode()<<endl;
-            }
-            cout << "------------------------------------------" << endl;
-        }
-    } */
-    if (input == '1') {
-        vector<Student> students = data.students; //SET
-        seeStudents:
-        cout << "|========================================|" << endl;
-        cout << "|              SEE STUDENTS              |" << endl;
-        cout << "|========================================|" << endl;
-        cout << "| 1. Search by Name                      |" << endl;
-        cout << "| 2. Search by UP                        |" << endl;
-        cout << "| 3. Order and Filter                    |" << endl;
-        cout << "| 0. Go Home                             |" << endl;
-        cout << "|========================================|" << endl;
-        cin >> input;
-        if (input == '1') {
-            cout << "|========================================|" << endl;
-            cout << "|              ENTER NAME                |" << endl;
-            cout << "|========================================|" << endl;
-            string inputString;
-            getline(cin >> ws, inputString);
-            data.findName(inputString).print();
-        } // search by name
-        else if (input == '2') {
-            cout << "|========================================|" << endl;
-            cout << "|                ENTER UP                |" << endl;
-            cout << "|========================================|" << endl;
-            int inputInt;
-            cin >> inputInt;
-            cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
-            data.findUp(inputInt).print();
-        } // search by up
-        else if (input == '3') {
-            cout << "|========================================|" << endl;
-            cout << "|               SORT BY                  |" << endl;
-            cout << "|========================================|" << endl;
-            cout << "| 1. UP                                  |" << endl;
-            cout << "| 2. Name                                |" << endl;
-            cout << "| 0. Go Back                             |" << endl;
-            cout << "|========================================|" << endl;
-            cin >> input;
-            if (input == '1') {
-                data.printStudents(data.orderStudentsUp());
-            }
-            if (input == '2') {
-                data.printStudents(data.orderStudentsName());
-            }
-            else if (input == '0') {goto seeStudents;}
-        } // order and filter
-        else if (input == '0') {goto start;} // go home
-    } // see students
-    else if(input=='2'){
-        data.printClasses(data.orderClasses());
-    } // see classes
-    else if(input=='3'){
-        data.printSchedules(data.schedules);
-    } // see schedules
-    else if(input=='4'){
+    if (input=='1'){
         consult();
         goto start;
     } // consult
-    else if(input=='5'){
+    else if (input=='2'){
        requests();
        goto start;
     } // requests
-    else if(input == '0') {goto end;}
-    else{cout << "Wrong input" << endl;}
+    else if (input == '0') {goto end;} // quit
+    else {error();} // error message
     goto start;
     end:;
 }
@@ -122,11 +50,11 @@ void Menu::consult() {
     cout << "| 7. Class occupation                                 |" << endl;//(sorting by UC, ascending or descending order, …)
     cout << "| 8. UC occupation                                    |" << endl;//ADDED; TODO:Ascending or descending order, regular order
     cout << "| 9. Year occupation                                  |" << endl;
-    cout << "| a. UCs with the greatest number of students         |" << endl;
     cout << "| 0. Go back                                          |" << endl;
     cout << "|=====================================================|" << endl;
     cin >> input;
     if (input == '1') {
+        scheduleOfStudent:
         cout << "|========================================|" << endl;
         cout << "|               SEARCH BY                |" << endl;
         cout << "|========================================|" << endl;
@@ -153,6 +81,7 @@ void Menu::consult() {
             vector<vector<Schedule>> schedule = data.studentSchedule(data.findUp(inputInt));
             data.printSchedule(schedule);
         } else if (input == '0') { goto consult; }
+        else {error(); goto scheduleOfStudent;}
     } //schedule of student
     else if (input == '2') {
         cout << "|========================================|" << endl;
@@ -170,7 +99,7 @@ void Menu::consult() {
         string inputString;
         getline(cin >> ws, inputString);
         cout << "     Students:" << endl;
-        for (Student student : data.studentsInClass(inputString)) {
+        for (const Student &student : data.studentsInClass(inputString)) {
             cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
         }
     } // students of class
@@ -181,7 +110,7 @@ void Menu::consult() {
         string inputString;
         getline(cin >> ws, inputString);
         cout << "     Students:" << endl;
-        for (Student student : data.studentsInUc(inputString)) {
+        for (const Student &student : data.studentsInUc(inputString)) {
             cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
         }
     } // students of uc
@@ -192,7 +121,7 @@ void Menu::consult() {
         string inputString;
         getline(cin >> ws, inputString);
         cout << "     Students:" << endl;
-        for (Student student : data.studentsInYear(inputString[0])) {
+        for (const Student &student : data.studentsInYear(inputString[0])) {
             cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
         }
     } // students of year
@@ -209,13 +138,13 @@ void Menu::consult() {
             }
         }
         cout << "   Number of Students:" << res.size() << endl;
-        if (res.size() != 0) {
+        if (!res.empty()) {
             cout << "     Students:" << endl;
         }
-        for (Student student : res) {
+        for (const Student &student : res) {
             cout << "Name:  " << student.getName() << "     UP:   " << student.getUp() << endl;
         }
-    }
+    } // n of students in at least n ucs
     else if (input == '7') {
         //ADDED: shows nº of students in each class, now with 3 possible sorting options - Rals
         vector<Student> students = data.students;
@@ -237,10 +166,9 @@ void Menu::consult() {
                     }
                     blacklist.insert(code);
                 }
-
-
             }
         }
+        classOccupation:
         cout << "|=====================================================|" << endl;
         cout << "|                      SORT BY                        |" << endl;
         cout << "|=====================================================|" << endl;
@@ -280,9 +208,9 @@ void Menu::consult() {
                 cout << "--------------------------------------" << endl;
             }
 
-        } else if (input == '0') {}
-        else{cout << "Wrong input" << endl;}
-    }
+        } else if (input == '0') {goto consult;}
+        else{error(); goto classOccupation;}
+    } // class occupation
     else if (input == '8') {
         //ADDED&UPDATED: shows nº of students in each uc, now with 3 possible sorting options - Rals
         vector<Student> students = data.students;
@@ -303,6 +231,7 @@ void Menu::consult() {
 
             }
         }
+        ucOccupation:
         cout << "|=====================================================|" << endl;
         cout << "|                      SORT BY                        |" << endl;
         cout << "|=====================================================|" << endl;
@@ -341,9 +270,9 @@ void Menu::consult() {
                 cout << "--------------------------------------" << endl;
             }
 
-        } else if (input == '0') {}
-        else{cout << "Wrong input" << endl;}
-    }
+        } else if (input == '0') {goto consult;}
+        else{error(); goto ucOccupation;}
+    } // uc occupation
     else if (input == '9') {
         //ADDED: shows nº of students in each uc, with 3 possible sorting options - Rals
         vector<Student> students = data.students;
@@ -369,6 +298,7 @@ void Menu::consult() {
 
             }
         }
+        yearOccupation:
         cout << "|=====================================================|" << endl;
         cout << "|                      SORT BY                        |" << endl;
         cout << "|=====================================================|" << endl;
@@ -407,17 +337,11 @@ void Menu::consult() {
                 cout << "--------------------------------------" << endl;
             }
 
-        } else if (input == '0') {}
-        else{cout << "Wrong input" << endl;}
-    }
-    else if (input == 'a') {
-
-    }
-    else if (input == '0') { goto end; }
-    else {
-        cout << "Wrong input" << endl;
-        goto consult;
-    }
+        } else if (input == '0') {goto consult;}
+        else{error(); goto yearOccupation;}
+    } // year occupation
+    else if (input == '0') {goto end;} // go back
+    else {error(); goto consult;} // error message
     end:;
 }
 
@@ -428,6 +352,7 @@ void Menu::requests() {
     string uc2;
     string class1;
     string class2;
+    start:
     cout << "|========================================|" << endl;
     cout << "|                REQUESTS                |" << endl;
     cout << "|========================================|" << endl;
@@ -438,9 +363,7 @@ void Menu::requests() {
     cout << "| 5. Switch class                        |" << endl;
     cout << "| 0. Go back                             |" << endl;
     cout << "|========================================|" << endl;
-    start:
     cin >> input;
-
     if(input=='1'){
         vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
@@ -491,7 +414,7 @@ void Menu::requests() {
                 cout << "Cannot register in more than 7 UCs." << endl;
             }
         }
-    }
+    } // add uc
     else if(input=='2'){
         vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
@@ -513,7 +436,7 @@ void Menu::requests() {
                 data.update(c,-1);
             }
         }
-    }
+    } // remove uc
     else if(input=='3'){
         vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
@@ -573,10 +496,10 @@ void Menu::requests() {
                 }
             }
         }
-    }
+    } // switch uc
     else if(input=='4'){
 
-    }
+    } // add class
     else if(input=='5'){
         vector<Student> students = data.students;
         cout << "Enter the student number: (ex.: 202059487)" << endl;
@@ -633,11 +556,18 @@ void Menu::requests() {
                 }
             }
         }
-    }
-    else if(input=='0'){goto end;}
-    else{
-        cout << "Wrong input" << endl;
-        goto start;
-    }
+    } // switch class
+    else if(input=='0'){goto end;} // go back
+    else{error(); goto start;} // error message
     end:;
+}
+
+void Menu::error() {
+    cout << "|========================================|" << endl;
+    cout << "|          ERROR - INVALID INPUT         |" << endl;
+    cout << "|========================================|" << endl;
+    cout << "|             Press any key              |" << endl;
+    cout << "|========================================|" << endl;
+    char inputChar;
+    cin >> inputChar;
 }

@@ -23,6 +23,10 @@ public:
      * @brief Initializes the requests menu
      */
     void requests();
+    /**
+     * @brief Prints the error screen
+     */
+     static void error();
 };
 
 
