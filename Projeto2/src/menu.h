@@ -1,0 +1,26 @@
+//
+// Created by alex_ on 24/10/2023.
+//
+#ifndef PROJETO2_MENU_H
+#define PROJETO2_MENU_H
+
+#include <stack>
+#include "Graph.h"
+
+class Menu {
+private:
+    Graph<string> graph;
+public:
+    /**
+     * @brief Initializes the menu
+     */
+    void menu();
+
+    /**
+     * @brief Prints the error screen
+     */
+     static void error();
+};
+
+
+#endif //PROJETO2_MENU_H
