@@ -16,6 +16,8 @@ public:
      */
     void menu();
 
+    void statistics();
+
     /**
      * @brief Prints the error screen
      */

@@ -11,6 +11,8 @@
 #include <list>
 #include <fstream>
 #include <sstream>
+#include <iostream>
+#include <unordered_set>
 
 using namespace std;
 
@@ -140,7 +142,11 @@ public:
     void createAirports();
     void createAirlines();
     void createFlights();
-
+    vector<pair<T,T>> maxTrip(int &max);
+    void maxTrip_rec(Vertex<T> *v, int stops, int &max, vector<T> & res) const;
+    void topAirTraffic(int k);
+    void dfs_art(Vertex<T> *v, stack<T> &s, unordered_set<T> &res, int &i);
+    unordered_set<T> articulationPoints();
 };
 
 /****************** Provided constructors and functions ********************/
@@ -354,6 +360,7 @@ bool Graph<T>::addEdge(const T &sourc, const T &dest, const T &airline, double w
     auto a = findAirline(airline);
     if (v1 == NULL || v2 == NULL || a.code == "")
         return false;
+    v2->indegree++;
     v1->addEdge(v2,a,w);
     return true;
 }
@@ -719,6 +726,120 @@ void Graph<T>::createFlights(){
         addEdge(source, target, airline, dist);
 
     }
+}
+
+template<class T>
+vector<pair<T,T>> Graph<T>::maxTrip(int &max){
+    vector<pair<T,T>> maxTrips;
+    vector<T> res;
+    int aux_max=max;
+    for (auto v : vertexSet){
+        for (auto x : vertexSet) x->visited = false;
+        res.clear();
+        maxTrip_rec(v, 0, max, res);
+        if(max>aux_max){
+            maxTrips.clear();
+        }
+        aux_max=max;
+        for(auto w : res){
+            maxTrips.push_back({v->getInfo(),w});
+        }
+    }
+    return maxTrips;
+}
+
+template <class T>
+void Graph<T>::maxTrip_rec(Vertex<T> *v, int stops, int &max, vector<T> & res) const {
+    v->visited = true;
+    if(stops>max){
+        max=stops;
+        res.clear();
+        res.push_back(v->info);
+    }
+    else if(stops==max){
+        res.push_back(v->info);
+    }
+    for (auto & e : v->adj) {
+        auto w = e.dest;
+        if ( ! w->visited)
+            maxTrip_rec(w, stops+1, max, res);
+    }
+}
+
+template <class T>
+void Graph<T>::topAirTraffic(int k){
+
+    vector<Vertex<T> *> res;
+    auto cmp = [](Vertex<T>* a, Vertex<T>* b) {
+        if(a->getIndegree()+a->getAdj().size() < b->getIndegree()+b->getAdj().size()) return true;
+        return false;
+    };
+
+    std::priority_queue<Vertex<T> *, std::vector<Vertex<T> *>, decltype(cmp)> airportsQueue(cmp);
+
+    for (auto v: vertexSet) {
+        airportsQueue.push(v);
+    }
+    while (!airportsQueue.empty()) {
+        Vertex<T> * top = airportsQueue.top();
+        res.push_back(top);
+        airportsQueue.pop();
+    }
+
+    for(int i=0;i<min((int)res.size(),k);i++){
+        cout << i+1 << ". " << res[i]->getInfo() << ": " << res[i]->getAdj().size()+res[i]->getIndegree() << " flights" << endl;
+    }
+
+}
+
+template <class T>
+unordered_set<T> Graph<T>::articulationPoints() {
+    unordered_set<T> res;
+
+    stack<T> s;
+    int i = 1;
+    for (auto &v : vertexSet) {
+        v->setLow(999);
+        v->setNum(999);
+        v->setVisited(false);
+        v->setProcessing(false);
+    }
+
+    for (auto &v : vertexSet) {
+        if (!v->isVisited()) {
+            dfs_art( v, s, res, i);
+        }
+    }
+
+    return res;
+}
+
+template <class T>
+void Graph<T>::dfs_art(Vertex<T> *v, stack<T> &s, unordered_set<T> &l, int &i){
+    v->setLow(i);
+    v->setNum(i);
+    i++;
+    s.push(v->getInfo());
+    v->setProcessing(true);
+    v->setVisited(true);
+    int child=0;
+
+    for (auto &e : v->getAdj()) {
+        auto w = e.getDest();
+        child++;
+        if (!w->isVisited()) {
+            dfs_art(w, s, l, i);
+            v->setLow(min(v->getLow(), w->getLow()));
+            if(w->getLow()>=v->getNum()){
+                if(v->getNum()==1 && child>1) l.insert(v->getInfo());
+                else if(v->getNum()!=1) l.insert(v->getInfo());
+            }
+        } else if (w->isProcessing()) {
+            v->setLow(min(v->getLow(), w->getNum()));
+        }
+    }
+    s.pop();
+    v->setProcessing(false);
 }
 
 #endif /* GRAPH_H_ */
