@@ -74,6 +74,14 @@ public:
 
     void setLow(int low);
 
+    int differentAirlines();
+
+    void differentCountries(vector<string> &countries);
+
+    void differentCities(vector<string> &cities);
+
+    void differentAirports(vector<string> &airports);
+
     friend class Graph<T>;
 };
 
@@ -146,6 +154,7 @@ public:
     void maxTrip_rec(Vertex<T> *v, int stops, int &max, vector<T> & res) const;
     void topAirTraffic(int k);
     void dfs_art(Vertex<T> *v, stack<T> &s, unordered_set<T> &res, int &i);
+    void airportsAtDistance(Vertex<string> *vert, int k, vector<string> &airports, vector<string> &cities, vector<string> &countries);
     unordered_set<T> articulationPoints();
 };
 
@@ -841,5 +850,93 @@ void Graph<T>::dfs_art(Vertex<T> *v, stack<T> &s, unordered_set<T> &l, int &i){
     s.pop();
     v->setProcessing(false);
 }
+template <class T>
+int Vertex<T>::differentAirlines() {
+    bool check = false;
+    vector<string> airlines;
+    for (auto flight : getAdj()) {
+        check = false;
+        for (auto airline : airlines) {
+            if (airline == flight.getAirline().getCode()) {
+                check = true;
+                break;
+            }
+        }
+        if (!check) {
+            airlines.push_back(flight.getAirline().getCode());
+        }
+    }
+    return airlines.size();
+}
+template <class T>
+void Vertex<T>::differentCountries(vector<string> &countries) {
+    bool check = false;
+    for (Edge<T> flight : getAdj()) {
+        check = false;
+        for (auto country : countries) {
+            if (country == flight.getDest()->getCountry()) {
+                check = true;
+                break;
+            }
+        }
+        if (!check) {
+            countries.push_back(flight.getDest()->getCountry());
+        }
+    }
+}
 
+template <class T>
+void Vertex<T>::differentCities(vector<string> &cities) {
+    bool check = false;
+    for (Edge<T> flight : getAdj()) {
+        check = false;
+        for (auto city : cities) {
+            if (city == flight.getDest()->getCity()) {
+                check = true;
+                break;
+            }
+        }
+        if (!check) {
+            cities.push_back(flight.getDest()->getCity());
+        }
+    }
+}
+
+template <class T>
+void Vertex<T>::differentAirports(vector<std::string> &airports) {
+    bool check = false;
+    for (Edge<T> flight : getAdj()) {
+        check = false;
+        for (auto airport : airports) {
+            if (airport == flight.getDest()->getInfo()) {
+                check = true;
+                break;
+            }
+        }
+        if (!check) {
+            airports.push_back(flight.getDest()->getInfo());
+        }
+    }
+}
+
+template <class T>
+void Graph<T>::airportsAtDistance(Vertex<string> *vert, int k, vector<string> &airports, vector<string> &cities, vector<string> &countries) {
+    vert->setVisited(true);
+    if (k == 0) {
+        vert->differentAirports(airports);
+        vert->differentCities(cities);
+        vert->differentCountries(countries);
+        return;
+    }
+    else {
+        vert->differentAirports(airports);
+        vert->differentCities(cities);
+        vert->differentCountries(countries);
+        for (auto flight : vert->getAdj()) {
+            if (!flight.getDest()->isVisited()) {
+                airportsAtDistance(flight.getDest(), k - 1, airports, cities, countries);
+            }
+        }
+    }
+}
 #endif /* GRAPH_H_ */

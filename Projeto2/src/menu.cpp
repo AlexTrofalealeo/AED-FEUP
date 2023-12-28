@@ -37,7 +37,7 @@ void Menu::menu(){
             for(auto a: graph.getAirlines()){
                 cout << "Code: " << a.getCode();
                 cout << "   Name: " << a.getName();
-                cout << "   Callsign: " << a.getCallsign();
+                cout << "   Call Sign: " << a.getCallsign();
                 cout << "   Country: " << a.getCountry();
                 cout << endl;
             }
@@ -77,12 +77,172 @@ void Menu::statistics(){
         cout << "| 0. Back                                                                              |" << endl;
         cout << "|======================================================================================|" << endl;
         cin >> input;
-        if (input == '1') {}
-        else if (input == '2') {}
-        else if (input == '3') {}
-        else if (input == '4') {}
-        else if (input == '5') {}
-        else if (input == '6') {}
+        if (input == '1') {
+            int airports = 0;
+            int flights = 0;
+            for (auto airport : graph.getVertexSet()){
+                airports++;
+                for (auto flight : airport->getAdj()) {
+                    flights++;
+                }
+            }
+            cout << "Number of airports: " << airports << endl;
+            cout << "Number of flights: " << flights << endl;
+        } // nº flights/airports
+        else if (input == '2') {
+            string k;
+            cout << "Input the code or name of the airport." << endl;
+            cin.ignore();  // To clear the input buffer
+            getline(cin, k);
+            int count = 0, numA = 0;
+            string name;
+            if (k.length() == 3) {
+                for (auto airport : graph.getVertexSet()) {
+                    if (airport->getInfo() == k) {
+                        numA = airport->differentAirlines();
+                        name = airport->getName();
+                        for (auto flight : airport->getAdj()) {
+                            count++;
+                        }
+                    }
+                }
+            }
+            else {
+                k.erase(std::remove_if(k.begin(), k.end(), ::isspace), k.end());
+                transform(k.begin(), k.end(), k.begin(), ::tolower);
+                for (auto airport : graph.getVertexSet()) {
+                    string airportName = airport->getName();
+                    airportName.erase(std::remove_if(airportName.begin(), airportName.end(), ::isspace), airportName.end());
+                    transform(airportName.begin(), airportName.end(), airportName.begin(), ::tolower);
+                    if (airportName == k) {
+                        numA = airport->differentAirlines();
+                        name = airport->getName();
+                        for (auto flight : airport->getAdj()) {
+                            count++;
+                        }
+                    }
+                }
+            }
+            if (count != 0) {
+                cout << name << " has " << count << " outgoing flights from " << numA << " different airlines."<<  endl;
+            }
+            else {
+                error();
+            }
+        } // nº flights out of an airport
+        else if (input == '3') {
+            string k;
+            cout << "Input the name of the airline or city." << endl;
+            cin.ignore();  // To clear the input buffer
+            getline(cin, k);
+            int ci = 0, co = 0, ct = 0;
+            for (auto airport : graph.getVertexSet()) {
+                if (k == airport->getCity()) {
+                    ci += airport->getIndegree();
+                    co += airport->getAdj().size();
+                }
+                else {
+                    for (auto flight : airport->getAdj()) {
+                        if (k == flight.getAirline().getCode() || k == flight.getAirline().getCallsign() || k == flight.getAirline().getName()) {
+                            ct++;
+                        }
+                    }
+                }
+            }
+            if (ct == 0 && ci == 0 && co == 0) {
+                error();
+            }
+            else if (ct == 0) {
+                cout << k << " has " << ci << " ingoing flights and " << co << " outgoing flights (" << ci+co << " total)." << endl;
+            }
+            else if (ci == 0 && co == 0) {
+                cout << k << " has " << ct << " total flights" << endl;
+            }
+        } // nº flights of city/airline
+        else if (input == '4') {
+            string k;
+            cout << "Input the name of the airport or city." << endl;
+            cin.ignore();  // To clear the input buffer
+            getline(cin, k);
+            int ct = 0, at = 0;
+            vector<string> countries;
+            for (auto airport : graph.getVertexSet()) {
+                if (k == airport->getCity()) {
+                    airport->differentCountries(countries);
+                    ct = countries.size();
+                }
+                else if (k == airport->getName() || k == airport->getInfo()){
+                    airport->differentCountries(countries);
+                    at = countries.size();
+                }
+            }
+            if (ct == 0 && at == 0) {
+                error();
+            }
+            else if (at == 0) {
+                cout << k << " flies directly to " << ct << " different countries." << endl;
+            }
+            else if (ct == 0) {
+                cout << k << " flies directly to " << at << " different countries." << endl;
+            }
+        } // nº countries from an airport/city
+        else if (input == '5') {
+            string k;
+            cout << "Input the name or code of the airport." << endl;
+            cin.ignore();  // To clear the input buffer
+            getline(cin, k);
+            vector<string> countries, cities, airports;
+            string airName = "";
+            for (auto airport : graph.getVertexSet()) {
+                if (k == airport->getInfo() || k == airport->getName()) {
+                    airName = airport->getName();
+                    airport->differentCountries(countries);
+                    airport->differentCities(cities);
+                    airport->differentAirports(airports);
+                }
+            }
+            if (airName == "") {
+                error();
+            }
+            else {
+                cout << airName << " has direct flights to " << airports.size() << " airports, located in " << cities.size() << " cities from " << countries.size() << " different countries." << endl;
+            }
+        } // nº destinations from airport
+        else if (input == '6') {
+            string k;
+            cout << "Input the name or code of the airport." << endl;
+            cin.ignore();  // To clear the input buffer
+            getline(cin, k);
+            int x;
+            cout << "Input the maximum number of lay-overs." << endl;
+            cin >> x;
+            cin.ignore();  // To clear the input buffer
+            string name;
+            vector<string> airports, cities, countries;
+            for (auto airport : graph.getVertexSet()) {
+                airport->setVisited(false);
+            }
+            for (auto airport : graph.getVertexSet()) {
+                if (k == airport->getInfo() || k == airport->getName()) {
+                    name = airport->getName();
+                    if (x == 0) {
+                        airport->differentAirports(airports);
+                        airport->differentCities(cities);
+                        airport->differentCountries(countries);
+                    }
+                    else {
+                        graph.airportsAtDistance(airport, x, airports, cities, countries);
+                    }
+                    break;
+                }
+            }
+            if (airports.empty()) {
+                error();
+            }
+            else {
+                cout << "From " << name << " and with no more than " << x << " lay-overs you can reach " << airports.size() << " airports, " << cities.size() << " cities and " << countries.size() << " countries." << endl;
+            }
+        }
         else if (input == '7') {
             int max = 0;
             vector<pair<string, string>> maxTrips = graph.maxTrip(max);
