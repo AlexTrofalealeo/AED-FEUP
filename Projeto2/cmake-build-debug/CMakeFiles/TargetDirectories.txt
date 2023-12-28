@@ -1,3 +1,0 @@
-D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto2/cmake-build-debug/CMakeFiles/Projeto2.dir
-D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto2/cmake-build-debug/CMakeFiles/edit_cache.dir
-D:/Alex/FEUP/3ano/1Semestre/AED/AEDprojects/Projeto2/cmake-build-debug/CMakeFiles/rebuild_cache.dir
