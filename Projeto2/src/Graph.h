@@ -13,6 +13,7 @@
 #include <sstream>
 #include <iostream>
 #include <unordered_set>
+#include "cmath"
 
 using namespace std;
 
@@ -30,8 +31,8 @@ class Vertex {
     string name;
     string city;
     string country;
-    float latitude;
-    float longitude;
+    double latitude;
+    double longitude;
     vector<Edge<T> > adj;  // list of outgoing edges
     bool visited;          // auxiliary field
     bool processing;       // auxiliary field
@@ -156,7 +157,14 @@ public:
     void dfs_art(Vertex<T> *v, stack<T> &s, unordered_set<T> &res, int &i);
     void airportsAtDistance(Vertex<string> *vert, int k, vector<string> &airports, vector<string> &cities, vector<string> &countries);
     unordered_set<T> articulationPoints();
-};
+    vector<T> findAirportByName(T name);
+    vector<T> findAirportByCity(T city);
+    vector<T> findAirportByCoordinates(T latitude, T longitude);
+    double haversine(double src_lat, double src_long, double dest_lat, double dest_long);
+    vector<vector<vector<T>>> bestOption(vector<T> s, vector<T> d);
+    void dfsBestOption(Vertex<T> *v, Vertex<T> *dest, vector<vector<T>> &path, int stops, int &min, vector<vector<vector<T>>> &res);
+
+    };
 
 /****************** Provided constructors and functions ********************/
 
@@ -668,7 +676,7 @@ void Graph<T>::createAirports() {
     std::ifstream in("../data_set/airports.csv");
     std::vector<std::string> lineV(6);
     std::string code, name, city, country;
-    float latitude, longitude;
+    double latitude, longitude;
     std::string line_r, word;
 
     std::getline(in, line_r); // skip header
@@ -682,8 +690,8 @@ void Graph<T>::createAirports() {
         name = lineV[1];
         city = lineV[2];
         country = lineV[3];
-        latitude = stof(lineV[4]);
-        longitude = stof(lineV[5]);
+        latitude = stod(lineV[4]);
+        longitude = stod(lineV[5]);
 
         addVertex(code, name, city, country, latitude, longitude);
     }
@@ -871,9 +879,9 @@ int Vertex<T>::differentAirlines() {
 template <class T>
 void Vertex<T>::differentCountries(vector<string> &countries) {
     bool check = false;
-    for (Edge<T> flight : getAdj()) {
+    for (Edge<T> flight: getAdj()) {
         check = false;
-        for (auto country : countries) {
+        for (auto country: countries) {
             if (country == flight.getDest()->getCountry()) {
                 check = true;
                 break;
@@ -884,7 +892,114 @@ void Vertex<T>::differentCountries(vector<string> &countries) {
         }
     }
 }
+template <class T>
+vector<T> Graph<T>::findAirportByName(T name){
+    vector<T> res;
+    if(name.size()==3 && isupper(name[0]) && isupper(name[1]) && isupper(name[2])){
+        auto v = findVertex(name);
+        if(v!=NULL) res.push_back(v->getInfo());
+    }
+    else{
+        for(auto v: vertexSet){
+            if(v->name==name){
+                res.push_back(v->getInfo());
+                break;
+            }
+        }
+    }
+    return res;
+}
 
+template <class T>
+vector<T> Graph<T>::findAirportByCity(T city){
+    vector<T> res;
+    for(auto v:vertexSet){
+        if(v->city==city){
+            res.push_back(v->getInfo());
+        }
+    }
+    return res;
+}
+
+template <class T>
+vector<T> Graph<T>::findAirportByCoordinates(T latitude, T longitude){
+    vector<T> res;
+    double min = 999999999.9;
+    double lat=stod(latitude);
+    double lon=stod(longitude);
+    for(auto v:vertexSet){
+        double hvrsn = haversine(lat,lon,v->latitude,v->longitude);
+        if(hvrsn<min){
+            res.clear();
+            res.push_back(v->getInfo());
+            min = hvrsn;
+        }
+        else if(hvrsn==min){
+            res.push_back(v->getInfo());
+        }
+    }
+    return res;
+}
+
+template <class T>
+double Graph<T>::haversine(double src_lat, double src_long, double dest_lat, double dest_long) {
+    double lat1 = src_lat * M_PI / 180;
+    double lon1 = src_long * M_PI / 180;
+    double lat2 = dest_lat * M_PI / 180;
+    double lon2 = dest_long * M_PI / 180;
+
+    double delta_lat = lat2 - lat1;
+    double delta_lon = lon2 - lon1;
+    double aux = pow(sin(delta_lat/2), 2) + cos(lat1) * cos(lat2) * pow(sin(delta_lon/2), 2);
+    double c = 2.0 * atan2(sqrt(aux), sqrt(1.0 - aux));
+    double earth_radius = 6371.0;
+    return c * earth_radius;
+}
+
+template <class T>
+vector<vector<vector<T>>> Graph<T>::bestOption(vector<T> s, vector<T> d){
+    vector<vector<vector<T>>> res; // Result vector to store paths
+    for(auto &x :vertexSet) x->setVisited(false);
+    for (auto &source : s) {
+        Vertex<T>* src = findVertex(source);
+        for (auto &destination : d) {
+            Vertex<T>* dest= findVertex(destination);
+            vector<vector<T>> path;
+            int minStops = INT_MAX;
+
+            dfsBestOption(src, dest, path, 0, minStops, res);
+        }
+    }
+    return res;
+}
+
+template <class T>
+void Graph<T>::dfsBestOption(Vertex<T>* v, Vertex<T>* dest, vector<vector<T>> &path, int stops, int &min, vector<vector<vector<T>>> &res) {
+    v->setVisited(true);
+
+    if (v == dest) {
+        if (stops < min) {
+            res.clear();
+            res.push_back(path);
+            min = stops;
+        } else if (stops == min) {
+            res.push_back(path);
+        }
+    } else {
+        if (stops < min) {
+            for (auto &e: v->getAdj()) {
+                auto w = e.getDest();
+                if (!w->isVisited()) {
+                    path.push_back({v->getInfo(), w->getInfo(), e.getAirline().getName()});
+                    dfsBestOption(w, dest, path, stops + 1, min, res);
+                    path.pop_back();
+                }
+            }
+        }
+    }
+
+    v->setVisited(false);
+}
 template <class T>
 void Vertex<T>::differentCities(vector<string> &cities) {
     bool check = false;

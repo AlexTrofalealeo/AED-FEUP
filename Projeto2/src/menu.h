@@ -18,6 +18,10 @@ public:
 
     void statistics();
 
+    void bestFlightOptions();
+
+    void filter();
+
     /**
      * @brief Prints the error screen
      */
