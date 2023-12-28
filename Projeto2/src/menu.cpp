@@ -19,6 +19,7 @@ void Menu::menu(){
         cout << "| 2. Airlines                            |" << endl;
         cout << "| 3. Flights                             |" << endl;
         cout << "| 4. Statistics                          |" << endl;
+        cout << "| 5. Best Flight Options                 |" << endl;
         cout << "| 0. Quit                                |" << endl;
         cout << "|========================================|" << endl;
         cin >> input;
@@ -54,8 +55,9 @@ void Menu::menu(){
             }
         }
         else if(input == '4') {statistics();}
+        else if(input == '5') {bestFlightOptions();}
         else if (input == '0') {break;} // quit
-        else { error();break;} // error message
+        else { error();} // error message
     }
 }
 
@@ -106,7 +108,135 @@ void Menu::statistics(){
         else if (input == '0') { break; } // go back
         else {
             error();
-            break;
+        } // error message
+    }
+}
+
+void Menu::bestFlightOptions(){
+    char input=1;
+    string i1, i2;
+    vector<string> s, d;
+    while (input!=0) {
+        while (input != 0) {
+            cout << "|========================================|" << endl;
+            cout << "|           BEST FLIGHT OPTIONS          |" << endl;
+            cout << "|========================================|" << endl;
+            cout << "|                 SOURCE                 |" << endl;
+            cout << "|----------------------------------------|" << endl;
+            cout << "| 1. Airport code or name                |" << endl;
+            cout << "| 2. City                                |" << endl;
+            cout << "| 3. Geographical coordinates            |" << endl;
+            cout << "| 0. Back                                |" << endl;
+            cout << "|========================================|" << endl;
+            cin >> input;
+            cin.ignore();
+            if (input == '1') {
+                cout << "Source airport:" << endl;
+                getline(cin,i1);
+                s = graph.findAirportByName(i1);
+                if(!s.empty()) break;
+            }
+            else if (input == '2') {
+                cout << "Source city:" << endl;
+                getline(cin,i1);
+                s = graph.findAirportByCity(i1);
+                if(!s.empty()) break;
+            }
+            else if (input == '3') {
+                cout << "Source Latitude:" << endl;
+                getline(cin, i1);
+                cout << "Source Longitude:" << endl;
+                getline(cin, i2);
+                if(i1!="" && i2!="") {
+                    s = graph.findAirportByCoordinates(i1, i2);
+                    if (!s.empty()) break;
+                }
+            }
+            else if (input == '0') {break;}
+            else {
+                error();
+                continue;
+            } // error message
+            cout << "No source available!" << endl;
+        }
+        if (input == '0') {break;}
+        while (input != 0) {
+            cout << "|========================================|" << endl;
+            cout << "|           BEST FLIGHT OPTIONS          |" << endl;
+            cout << "|========================================|" << endl;
+            cout << "|              DESTINATION               |" << endl;
+            cout << "|----------------------------------------|" << endl;
+            cout << "| 1. Airport code or name                |" << endl;
+            cout << "| 2. City                                |" << endl;
+            cout << "| 3. Geographical coordinates            |" << endl;
+            cout << "| 0. Back                                |" << endl;
+            cout << "|========================================|" << endl;
+            cin >> input;
+            cin.ignore();
+            if (input == '1') {
+                cout << "Destination airport:" << endl;
+                getline(cin,i1);
+                d = graph.findAirportByName(i1);
+                if(!d.empty()) break;
+            }
+            else if (input == '2') {
+                cout << "Destination city:" << endl;
+                getline(cin,i1);
+                d = graph.findAirportByCity(i1);
+                if(!d.empty()) break;
+            }
+            else if (input == '3') {
+                cout << "Destination Latitude:" << endl;
+                getline(cin, i1);
+                cout << "Destination Longitude:" << endl;
+                getline(cin, i2);
+                if(i1!="" && i2!="") {
+                    d = graph.findAirportByCoordinates(i1, i2);
+                    if (!d.empty()) break;
+                }
+            }
+            else if (input == '0') {break;}
+            else {
+                error();
+                continue;
+            } // error message
+            cout << "No destination available!" << endl;
+        }
+        if (input == '0') {break;}
+        filter();
+        auto options = graph.bestOption(s,d);
+        if(options.empty()) cout << "Trip not possible." << endl;
+        else {
+            for (int i = 0;i<options.size();i++) {
+                cout << "Option " << i+1 << ": (" << options[i].size() << " stops)" << endl;
+                for (auto x: options[i]) {
+                    cout << x[0] << " -> " << x[1] << " (" << x[2] << ")\n";
+                }
+            }
+        }
+    }
+}
+
+void Menu::filter(){
+    char input=0;
+    cout << "|========================================|" << endl;
+    cout << "|                 FILTER                 |" << endl;
+    cout << "|========================================|" << endl;
+    cout << "| 1. Filter by airports                  |" << endl;
+    cout << "| 2. Filter by number of airports        |" << endl;
+    cout << "| 0. No filter                           |" << endl;
+    cout << "|========================================|" << endl;
+    while(input>=0 && input<=2) {
+        cin >> input;
+        if (input == '1') {
+            cout << "WORK IN PROGRESS" << endl;
+        }
+        else if (input == '2') {
+            cout << "WORK IN PROGRESS" << endl;
+        }
+        else if (input == '0') {}
+        else {
+            error();
         } // error message
     }
 }
