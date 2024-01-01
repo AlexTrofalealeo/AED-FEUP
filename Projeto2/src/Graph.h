@@ -423,17 +423,18 @@ public:
      */
     Airline<T> findAirline(const T &a) const;
     /**
-     * Function to read the information from the data set and creat the airports
+     * Function to read the information from the data set and create the airports
      */
     void createAirports();
     /**
-     * Function to read the information from the data set and creat the airlines
+     * Function to read the information from the data set and create the airlines
      */
     void createAirlines();
     /**
-     * Function to read the information from the data set and creat the flights
-     */
-    void createFlights();
+     * @brief Creates flights between airports
+     * @param airlines Airlines to be filtered
+    */
+    void createFlights(vector<T> airlines);
     /**
      * Function to discover the longest trip or trips if tied
      * @param max Auxiliary field to store the absolut max through the recursion
@@ -772,7 +773,7 @@ bool Graph<T>::removeEdge(const T &sourc, const T &dest, const T &airline) {
 template <class T>
 bool Vertex<T>::removeEdgeTo(Vertex<T> *d, Airline<T> a) {
     for (auto it = adj.begin(); it != adj.end(); it++)
-        if (it->dest  == d && it->airline==a) {
+        if (it->dest  == d && it->airline.getCode()==a.getCode()) {
             adj.erase(it);
             return true;
         }
@@ -804,7 +805,7 @@ Airline<T>::Airline(T code, std::string name, std::string callsign, std::string 
 template <class T>
 Airline<T> Graph<T>::findAirline(const T &a) const {
     for (auto v : airlines)
-        if (v.code == a)
+        if (v.code == a || v.name == a || v.callsign == a)
             return v;
     return Airline<T>("","","","");
 }
@@ -1076,8 +1077,15 @@ void Graph<T>::createAirlines() {
     }
 }
 
+
 template<class T>
-void Graph<T>::createFlights(){
+void Graph<T>::createFlights(vector<T> airlines){
+    vector<T> air__;
+    for(auto x: airlines){
+        Airline<T> air_ = findAirline(x);
+        if(air_.code!="") air__.push_back(air_.code);
+    }
+
     std::ifstream in("../data_set/flights.csv");
     std::vector<std::string> lineV(3);
     std::string source, target, airline;
@@ -1095,9 +1103,17 @@ void Graph<T>::createFlights(){
         airline = lineV[2];
 
         double dist = 0;
-
-        addEdge(source, target, airline, dist);
-
+        if(!air__.empty()){
+            if(find(air__.begin(), air__.end(),airline) != air__.end()) {
+                removeEdge(source,target,airline);
+                addEdge(source, target, airline, dist);
+            }
+            else removeEdge(source,target,airline);
+        }
+        else{
+            removeEdge(source,target,airline);
+            addEdge(source, target, airline, dist);
+        }
     }
 }
 
@@ -1172,8 +1188,8 @@ unordered_set<T> Graph<T>::articulationPoints() {
     stack<T> s;
     int i = 1;
     for (auto &v : vertexSet) {
-        v->setLow(999);
-        v->setNum(999);
+        v->setLow(9999);
+        v->setNum(9999);
         v->setVisited(false);
         v->setProcessing(false);
     }
@@ -1313,49 +1329,59 @@ double Graph<T>::haversine(double src_lat, double src_long, double dest_lat, dou
 }
 
 template <class T>
-vector<vector<vector<T>>> Graph<T>::bestOption(vector<T> s, vector<T> d){
-    vector<vector<vector<T>>> res; // Result vector to store paths
-    for(auto &x :vertexSet) x->setVisited(false);
+vector<vector<vector<T>>> Graph<T>::bestOption(vector<T> s, vector<T> d)
+{
+    vector<vector<vector<T>>> res;
+    int minStops = INT_MAX;
     for (auto &source : s) {
         Vertex<T>* src = findVertex(source);
         for (auto &destination : d) {
             Vertex<T>* dest= findVertex(destination);
-            vector<vector<T>> path;
-            int minStops = INT_MAX;
+            for(auto &x :vertexSet) x->setVisited(false);
+            vector<vector<T>> currentPath = {};
 
-            dfsBestOption(src, dest, path, 0, minStops, res);
+            std::queue<vector<vector<T>>> q;
+            q.push({{"",src->getInfo(),""}});
+
+            while (!q.empty()) {
+                currentPath=q.front();
+                q.pop();
+
+                Vertex<T>* currentVertex = findVertex(currentPath.back()[1]);
+                currentVertex->setVisited(true);
+
+                if (currentVertex == dest) {
+                    if (currentPath.size() < minStops) {
+                        minStops = currentPath.size();
+                        currentPath.erase(currentPath.begin());
+                        res.clear();
+                        res.push_back(currentPath);
+                        dest->setVisited(false);
+                    } else if (currentPath.size() == minStops) {
+                        currentPath.erase(currentPath.begin());
+                        res.push_back(currentPath);
+                        dest->setVisited(false);
+                    }
+                }
+                if (currentPath.size() < minStops) {
+                    for (auto &edge: currentVertex->getAdj()) {
+                        Vertex<T> *neighbor = edge.getDest();
+                        if (!neighbor->isVisited()) {
+                            vector<vector<T>> newPath = currentPath;
+                            newPath.push_back({currentVertex->getInfo(), neighbor->getInfo(), edge.getAirline().getName()});
+                            q.push(newPath);
+                        }
+                    }
+                }
+
+            }
+
+
         }
     }
     return res;
 }
 
-template <class T>
-void Graph<T>::dfsBestOption(Vertex<T>* v, Vertex<T>* dest, vector<vector<T>> &path, int stops, int &min, vector<vector<vector<T>>> &res) {
-    v->setVisited(true);
-
-    if (v == dest) {
-        if (stops < min) {
-            res.clear();
-            res.push_back(path);
-            min = stops;
-        } else if (stops == min) {
-            res.push_back(path);
-        }
-    } else {
-        if (stops < min) {
-            for (auto &e: v->getAdj()) {
-                auto w = e.getDest();
-                if (!w->isVisited()) {
-                    path.push_back({v->getInfo(), w->getInfo(), e.getAirline().getName()});
-                    dfsBestOption(w, dest, path, stops + 1, min, res);
-                    path.pop_back();
-                }
-            }
-        }
-    }
-
-    v->setVisited(false);
-}
 template <class T>
 void Vertex<T>::differentCities(vector<string> &cities) {
     bool check = false;

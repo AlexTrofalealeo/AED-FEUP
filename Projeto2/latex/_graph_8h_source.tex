@@ -1,0 +1,1071 @@
+\doxysection{Graph.\+h}
+\hypertarget{_graph_8h_source}{}\label{_graph_8h_source}\index{src/Graph.h@{src/Graph.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Graph.h}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#ifndef\ GRAPH\_H\_}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ GRAPH\_H\_}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <cstddef>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <queue>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <stack>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <list>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <fstream>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#include\ <unordered\_set>}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ "{}cmath"{}}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_edge}{Edge}};}
+\DoxyCodeLine{00021\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_graph}{Graph}};}
+\DoxyCodeLine{00022\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_vertex}{Vertex}};}
+\DoxyCodeLine{00023\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_airline}{Airline}};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{/******************\ Provided\ structures\ \ ********************/}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00029\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_vertex}{Vertex}}\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ T\ info;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ contents}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{string}\ name;}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{string}\ city;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{string}\ country;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{double}\ latitude;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{double}\ longitude;}
+\DoxyCodeLine{00036\ \ \ \ \ vector<Edge<T>\ >\ adj;\ \ \textcolor{comment}{//\ list\ of\ outgoing\ edges}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ visited;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ processing;\ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{int}\ indegree;\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{int}\ num;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{int}\ low;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ addEdge(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *dest,\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ airline,\ \textcolor{keywordtype}{double}\ w);}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ removeEdgeTo(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *d,\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ airline);}
+\DoxyCodeLine{00056\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00066\ \ \ \ \ \mbox{\hyperlink{class_vertex}{Vertex}}(T\ in,\ \textcolor{keywordtype}{string}\ name,\ \textcolor{keywordtype}{string}\ city,\ \textcolor{keywordtype}{string}\ country,\ \textcolor{keywordtype}{float}\ latitude,\ \textcolor{keywordtype}{float}\ longitude);}
+\DoxyCodeLine{00071\ \ \ \ \ T\ \mbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{getInfo}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a68c9c8792b2752b7540e2f8c14f686a4}{setInfo}}(T\ in);}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_vertex_a0c8391ea72196e5a0d05838a22f95e0d}{getName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aee1d15f2efc9c7baecff72265beb1acf}{setName}}(\textcolor{keywordtype}{string}\ name);}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_vertex_abc605c75dab3cd7df0eb5677421281ca}{getCity}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aade0e95992dbe7373c636ae2fefdfa4f}{setCity}}(\textcolor{keywordtype}{string}\ city);}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_vertex_a804f101c411097533426da1e28ed2017}{getCountry}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a21314fd0bc157860200583c9cd5d7600}{setCountry}}(\textcolor{keywordtype}{string}\ country);}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_vertex_a819861ea3d4c6e5d1f639d690b724f60}{getLatitude}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_acfa31f14d4c64ef5bef851c913522e05}{setLatitude}}(\textcolor{keywordtype}{float}\ latitude);}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_vertex_a40a65baaa8c420b0bb4409b45d7d0602}{getLongitude}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a199f80ea58e09f683fb2f6a16c1e9d9f}{setLongitude}}(\textcolor{keywordtype}{float}\ longitude);}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_vertex_aa2bb17f6ebd98a67f8da1f689b22fadc}{isVisited}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aa1a1921cded8cb209382407b5a9433f3}{setVisited}}(\textcolor{keywordtype}{bool}\ v);}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_vertex_aaa41dfa4ce1a19b4e529cc6cdc23b764}{isProcessing}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_ac7b2e53890abfbcd4d7ce3b7d34ee932}{setProcessing}}(\textcolor{keywordtype}{bool}\ p);}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keyword}{const}\ vector<Edge<T>>\ \&\mbox{\hyperlink{class_vertex_a0b0341340972782503ff5065f46673fe}{getAdj}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aacc5763deca4f0f308756b69f9598584}{setAdj}}(\textcolor{keyword}{const}\ vector<\mbox{\hyperlink{class_edge}{Edge<T>}}>\ \&adj);}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_ac78980191ea1f9d22e6617e9e511b755}{getIndegree}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_ad1602c48fedae2d3d5a3949594dc5ab8}{setIndegree}}(\textcolor{keywordtype}{int}\ indegree);}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_ab2916c006fa35b918910a2232095e785}{getNum}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a7eecd09188d8f959b1c0ac9332c14218}{setNum}}(\textcolor{keywordtype}{int}\ num);}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_a3b8e12b4d9805979321212dd6db05961}{getLow}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_ada7d878fff0c3d585fce0a51cffa6435}{setLow}}(\textcolor{keywordtype}{int}\ low);}
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_a66109a25093d91b20262c717fb7cdba2}{differentAirlines}}();}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a3c98bcb4186790c39becdf3b6dd0c856}{differentCountries}}(vector<string>\ \&countries);}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a54d3a34c3ba539e0752166bdff8c02a1}{differentCities}}(vector<string>\ \&cities);}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a3aabb3a752bf5e772fcf0aab45fdb8bf}{differentAirports}}(vector<string>\ \&airports);}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_graph}{Graph}}<T>;}
+\DoxyCodeLine{00209\ \};}
+\DoxyCodeLine{00210\ }
+\DoxyCodeLine{00211\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00212\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_airline}{Airline}}\ \{}
+\DoxyCodeLine{00213\ \ \ \ \ T\ code;}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordtype}{string}\ name;}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{string}\ callsign;}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{string}\ \ country;}
+\DoxyCodeLine{00217\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00225\ \ \ \ \ \mbox{\hyperlink{class_airline}{Airline}}(T\ code,\ \textcolor{keywordtype}{string}\ name,\ \textcolor{keywordtype}{string}\ callsign,\ \textcolor{keywordtype}{string}\ country);}
+\DoxyCodeLine{00230\ \ \ \ \ T\ \mbox{\hyperlink{class_airline_abff64c6f25e418dd11e93bb2953be9d8}{getCode}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_a0d70c9e41ccfaf0adc4c4d8d739abcc6}{setCode}}(T\ in);}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_airline_a479293d9ce5a0269a6bd200cffec0388}{getName}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_a3662378d7635babf4fbdc43532d036bb}{setName}}(\textcolor{keywordtype}{string}\ name);}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_airline_a19668bf0ae80063cd624592f179ac9f6}{getCallsign}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_a707585f623b4befcc2d382c089eea8cf}{setCallSign}}(\textcolor{keywordtype}{string}\ callsign);}
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_airline_ad6378cd4fc3d5a9b11ffd610bba40700}{getCountry}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_ab4bda0af77b1a5785f9600e838d264ca}{setCountry}}(\textcolor{keywordtype}{string}\ country);}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_graph}{Graph}}<T>;}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_edge}{Edge}}<T>;}
+\DoxyCodeLine{00268\ \};}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00271\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_edge}{Edge}}\ \{}
+\DoxyCodeLine{00272\ \ \ \ \ \mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *\ dest;\ \ \ \ \ \ \textcolor{comment}{//\ destination\ vertex}}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keywordtype}{double}\ weight;\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ edge\ weight}}
+\DoxyCodeLine{00274\ \ \ \ \ \mbox{\hyperlink{class_airline}{Airline<T>}}\ airline;}
+\DoxyCodeLine{00275\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00282\ \ \ \ \ \mbox{\hyperlink{class_edge}{Edge}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *d,\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ a,\ \textcolor{keywordtype}{double}\ w);}
+\DoxyCodeLine{00287\ \ \ \ \ \mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *\mbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{getDest}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_edge_a163ee9f75e35701e6a04ea1c987e4094}{setDest}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *dest);}
+\DoxyCodeLine{00297\ \ \ \ \ \mbox{\hyperlink{class_airline}{Airline<T>}}\ \mbox{\hyperlink{class_edge_aa87616ee79f0991fad17b218f468a39c}{getAirline}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_edge_a291ce4feef076504ebf9a140137325c5}{setAirline}}(\mbox{\hyperlink{class_airline}{Airline<T>}}\ airline);}
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8}{getWeight}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_edge_aff600b093dd6917feeeb35bb7947bdd4}{setWeight}}(\textcolor{keywordtype}{double}\ weight);}
+\DoxyCodeLine{00313\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_graph}{Graph}}<T>;}
+\DoxyCodeLine{00314\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_vertex}{Vertex}}<T>;}
+\DoxyCodeLine{00315\ \};}
+\DoxyCodeLine{00316\ }
+\DoxyCodeLine{00317\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00318\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_graph}{Graph}}\ \{}
+\DoxyCodeLine{00319\ \ \ \ \ vector<Vertex<T>\ *>\ vertexSet;\ \ \ \ \ \ \textcolor{comment}{//\ vertex\ set}}
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{keywordtype}{int}\ \_index\_;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00321\ \ \ \ \ stack<Vertex<T>>\ \_stack\_;\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00322\ \ \ \ \ list<list<T>>\ \_list\_sccs\_;\ \ \ \ \ \ \ \ \textcolor{comment}{//\ auxiliary\ field}}
+\DoxyCodeLine{00323\ \ \ \ \ vector<Airline<T>>\ airlines;}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{keywordtype}{void}\ dfsVisit(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v,\ vector<T>\ \&\ res)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{keywordtype}{bool}\ dfsIsDAG(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00336\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00342\ \ \ \ \ \mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *\mbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{findVertex}}(\textcolor{keyword}{const}\ T\ \&in)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00347\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}{getNumVertex}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00358\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_aa56852a8994d4d54a16a8e7bd06ac13d}{addVertex}}(\textcolor{keyword}{const}\ T\ \&in,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&city,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&country,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&latitude,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&longitude);}
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_af9c903104ad69a7782979fa9caedf163}{removeVertex}}(\textcolor{keyword}{const}\ T\ \&in);}
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_a6ee9e765e5dd1d56c42903dd500b712b}{addEdge}}(\textcolor{keyword}{const}\ T\ \&sourc,\ \textcolor{keyword}{const}\ T\ \&dest,\ \textcolor{keyword}{const}\ T\ \&airline,\ \textcolor{keywordtype}{double}\ w);}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_a1431a48241f8d79a8cd079d06ba3ceb1}{removeEdge}}(\textcolor{keyword}{const}\ T\ \&sourc,\ \textcolor{keyword}{const}\ T\ \&dest,\ \textcolor{keyword}{const}\ T\ \&airline);}
+\DoxyCodeLine{00386\ \ \ \ \ vector<Vertex<T>*>\ \mbox{\hyperlink{class_graph_a923b43995f81ad9319bbc81a1e433e64}{getVertexSet}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00391\ \ \ \ \ vector<Airline<T>>\ \mbox{\hyperlink{class_graph_ae854cf1e837ede15677fa6dd3fb14042}{getAirlines}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00396\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_a911798b1a89f8c4ae90ba3eee849cff8}{dfs}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00402\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_a510522c8221b321a82e687fe2f2cb484}{dfs}}(\textcolor{keyword}{const}\ T\ \&\ source)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00408\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_aa47a4130165550e208e7a063fce6983a}{bfs}}(\textcolor{keyword}{const}\ T\ \&source)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00413\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_af1d4affd1f886bf598d0f4cf4a0cb7cb}{topsort}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00418\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_a1ea1512afe5ab878301bc806c2eba9d2}{isDAG}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00424\ \ \ \ \ \mbox{\hyperlink{class_airline}{Airline<T>}}\ \mbox{\hyperlink{class_graph_a9a9c6224b7330cbf432db15ab90cfed7}{findAirline}}(\textcolor{keyword}{const}\ T\ \&a)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00428\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_aa8e0942c62d61658c8e42d278798fa6d}{createAirports}}();}
+\DoxyCodeLine{00432\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_a6e0ca2c1669ca08855d0cefa41ceb97f}{createAirlines}}();}
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_ae0db3beb911c8e3afbd1a2cb927886e8}{createFlights}}(vector<T>\ airlines);}
+\DoxyCodeLine{00443\ \ \ \ \ vector<pair<T,T>>\ \mbox{\hyperlink{class_graph_a2bd34a3e27c0800ae48d7faecd92f5a0}{maxTrip}}(\textcolor{keywordtype}{int}\ \&max);}
+\DoxyCodeLine{00451\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_ab5258be7d03a864d26a3039f8edc0654}{maxTrip\_rec}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v,\ \textcolor{keywordtype}{int}\ stops,\ \textcolor{keywordtype}{int}\ \&max,\ vector<T>\ \&\ res)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_aa4e5eb61d9dfd86840903bbd824f34f1}{topAirTraffic}}(\textcolor{keywordtype}{int}\ k);}
+\DoxyCodeLine{00464\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_afd28a7d32434118d30cd1ff1950a427d}{dfs\_art}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v,\ stack<T>\ \&s,\ unordered\_set<T>\ \&res,\ \textcolor{keywordtype}{int}\ \&i);}
+\DoxyCodeLine{00473\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_a7df70eaf971501b700e1c59c0dd60b13}{airportsAtDistance}}(\mbox{\hyperlink{class_vertex}{Vertex<string>}}\ *vert,\ \textcolor{keywordtype}{int}\ k,\ vector<string>\ \&airports,\ vector<string>\ \&cities,\ vector<string>\ \&countries);}
+\DoxyCodeLine{00478\ \ \ \ \ unordered\_set<T>\ \mbox{\hyperlink{class_graph_a3eb49f71491f80cd4b6ef86338274999}{articulationPoints}}();}
+\DoxyCodeLine{00484\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_acc40b34bee412f8f24b8e56844435c22}{findAirportByName}}(T\ name);}
+\DoxyCodeLine{00490\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_a51c72604df8508f4cdd9e05c13fc3096}{findAirportByCity}}(T\ city);}
+\DoxyCodeLine{00497\ \ \ \ \ vector<T>\ \mbox{\hyperlink{class_graph_a338b4dd28d2e851b63594210a4ac0e8c}{findAirportByCoordinates}}(T\ latitude,\ T\ longitude);}
+\DoxyCodeLine{00506\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_graph_a53015e8f5ce8a021f8446be54ca4e157}{haversine}}(\textcolor{keywordtype}{double}\ src\_lat,\ \textcolor{keywordtype}{double}\ src\_long,\ \textcolor{keywordtype}{double}\ dest\_lat,\ \textcolor{keywordtype}{double}\ dest\_long);}
+\DoxyCodeLine{00513\ \ \ \ \ vector<vector<vector<T>>>\ \mbox{\hyperlink{class_graph_a03bda79aca4a1976590275d8149ebe2e}{bestOption}}(vector<T>\ s,\ vector<T>\ d);}
+\DoxyCodeLine{00523\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_a02c0df248e3ed5d9b37f550783d36da8}{dfsBestOption}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *v,\ \mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *dest,\ vector<vector<T>>\ \&path,\ \textcolor{keywordtype}{int}\ stops,\ \textcolor{keywordtype}{int}\ \&min,\ vector<vector<vector<T>>>\ \&res);}
+\DoxyCodeLine{00524\ }
+\DoxyCodeLine{00525\ \ \ \ \ \};}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00527\ \textcolor{comment}{/******************\ Provided\ constructors\ and\ functions\ ********************/}}
+\DoxyCodeLine{00528\ }
+\DoxyCodeLine{00529\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00530\ \mbox{\hyperlink{class_vertex_a8f7ce79792c65017e52fbf82efc31118}{Vertex<T>::Vertex}}(T\ in,\ \textcolor{keywordtype}{string}\ name,\ \textcolor{keywordtype}{string}\ city,\ \textcolor{keywordtype}{string}\ country,\ \textcolor{keywordtype}{float}\ latitude,\ \textcolor{keywordtype}{float}\ longitude):\ info(in),\ name(name),\ city(city),\ country(country),\ latitude(latitude),\ longitude(longitude)\ \{\}}
+\DoxyCodeLine{00531\ }
+\DoxyCodeLine{00532\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00533\ \mbox{\hyperlink{class_edge_a64091ef5b2e0880832bd3d2a8da19041}{Edge<T>::Edge}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *d,\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ a,\ \textcolor{keywordtype}{double}\ w):\ dest(d),\ airline(a)\ ,\ weight(w)\ \{\}}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ }
+\DoxyCodeLine{00536\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00537\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}{Graph<T>::getNumVertex}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00538\ \ \ \ \ \textcolor{keywordflow}{return}\ vertexSet.size();}
+\DoxyCodeLine{00539\ \}}
+\DoxyCodeLine{00540\ }
+\DoxyCodeLine{00541\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00542\ vector<Vertex<T>\ *\ >\ \mbox{\hyperlink{class_graph_a923b43995f81ad9319bbc81a1e433e64}{Graph<T>::getVertexSet}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00543\ \ \ \ \ \textcolor{keywordflow}{return}\ vertexSet;}
+\DoxyCodeLine{00544\ \}}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00546\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00547\ vector<Airline<T>>\ \mbox{\hyperlink{class_graph_ae854cf1e837ede15677fa6dd3fb14042}{Graph<T>::getAirlines}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00548\ \ \ \ \ \textcolor{keywordflow}{return}\ airlines;}
+\DoxyCodeLine{00549\ \}}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00552\ T\ \mbox{\hyperlink{class_vertex_a48eae2f7af2362634adab02b7b2dbec6}{Vertex<T>::getInfo}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{keywordflow}{return}\ info;}
+\DoxyCodeLine{00554\ \}}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00557\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a68c9c8792b2752b7540e2f8c14f686a4}{Vertex<T>::setInfo}}(T\ in)\ \{}
+\DoxyCodeLine{00558\ \ \ \ \ Vertex::info\ =\ in;}
+\DoxyCodeLine{00559\ \}}
+\DoxyCodeLine{00560\ }
+\DoxyCodeLine{00561\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00562\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_vertex_a0c8391ea72196e5a0d05838a22f95e0d}{Vertex<T>::getName}}()\textcolor{keyword}{\ const}\{}
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{keywordflow}{return}\ name;}
+\DoxyCodeLine{00564\ \}}
+\DoxyCodeLine{00565\ }
+\DoxyCodeLine{00566\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00567\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aee1d15f2efc9c7baecff72265beb1acf}{Vertex<T>::setName}}(\textcolor{keywordtype}{string}\ name)\{}
+\DoxyCodeLine{00568\ \ \ \ \ this-\/>name=name;}
+\DoxyCodeLine{00569\ \}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00572\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_vertex_abc605c75dab3cd7df0eb5677421281ca}{Vertex<T>::getCity}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{keywordflow}{return}\ city;}
+\DoxyCodeLine{00574\ \}}
+\DoxyCodeLine{00575\ }
+\DoxyCodeLine{00576\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00577\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aade0e95992dbe7373c636ae2fefdfa4f}{Vertex<T>::setCity}}(std::string\ city)\ \{}
+\DoxyCodeLine{00578\ \ \ \ \ this-\/>city=city;}
+\DoxyCodeLine{00579\ \}}
+\DoxyCodeLine{00580\ }
+\DoxyCodeLine{00581\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00582\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_vertex_a804f101c411097533426da1e28ed2017}{Vertex<T>::getCountry}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{keywordflow}{return}\ country;}
+\DoxyCodeLine{00584\ \}}
+\DoxyCodeLine{00585\ }
+\DoxyCodeLine{00586\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00587\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a21314fd0bc157860200583c9cd5d7600}{Vertex<T>::setCountry}}(std::string\ country)\ \{}
+\DoxyCodeLine{00588\ \ \ \ \ this-\/>country=country;}
+\DoxyCodeLine{00589\ \}}
+\DoxyCodeLine{00590\ }
+\DoxyCodeLine{00591\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00592\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_vertex_a819861ea3d4c6e5d1f639d690b724f60}{Vertex<T>::getLatitude}}()\textcolor{keyword}{\ const}\{}
+\DoxyCodeLine{00593\ \ \ \ \ \textcolor{keywordflow}{return}\ latitude;}
+\DoxyCodeLine{00594\ \}}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00596\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00597\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_acfa31f14d4c64ef5bef851c913522e05}{Vertex<T>::setLatitude}}(\textcolor{keywordtype}{float}\ latitude)\{}
+\DoxyCodeLine{00598\ \ \ \ \ this-\/>latitude=latitude;}
+\DoxyCodeLine{00599\ \}}
+\DoxyCodeLine{00600\ }
+\DoxyCodeLine{00601\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00602\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_vertex_a40a65baaa8c420b0bb4409b45d7d0602}{Vertex<T>::getLongitude}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00603\ \ \ \ \ \textcolor{keywordflow}{return}\ longitude;}
+\DoxyCodeLine{00604\ \}}
+\DoxyCodeLine{00605\ }
+\DoxyCodeLine{00606\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00607\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a199f80ea58e09f683fb2f6a16c1e9d9f}{Vertex<T>::setLongitude}}(\textcolor{keywordtype}{float}\ longitude)\ \{}
+\DoxyCodeLine{00608\ \ \ \ \ this-\/>longitude=longitude;}
+\DoxyCodeLine{00609\ \}}
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00611\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00612\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_vertex_aaa41dfa4ce1a19b4e529cc6cdc23b764}{Vertex<T>::isProcessing}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00613\ \ \ \ \ \textcolor{keywordflow}{return}\ processing;}
+\DoxyCodeLine{00614\ \}}
+\DoxyCodeLine{00615\ }
+\DoxyCodeLine{00616\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00617\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_ac7b2e53890abfbcd4d7ce3b7d34ee932}{Vertex<T>::setProcessing}}(\textcolor{keywordtype}{bool}\ p)\ \{}
+\DoxyCodeLine{00618\ \ \ \ \ Vertex::processing\ =\ p;}
+\DoxyCodeLine{00619\ \}}
+\DoxyCodeLine{00620\ }
+\DoxyCodeLine{00621\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00622\ \mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *\mbox{\hyperlink{class_edge_a9a2de066dff8513dd788d553fc1d0c81}{Edge<T>::getDest}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00623\ \ \ \ \ \textcolor{keywordflow}{return}\ dest;}
+\DoxyCodeLine{00624\ \}}
+\DoxyCodeLine{00625\ }
+\DoxyCodeLine{00626\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00627\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_edge_a163ee9f75e35701e6a04ea1c987e4094}{Edge<T>::setDest}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *d)\ \{}
+\DoxyCodeLine{00628\ \ \ \ \ Edge::dest\ =\ d;}
+\DoxyCodeLine{00629\ \}}
+\DoxyCodeLine{00630\ }
+\DoxyCodeLine{00631\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00632\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ \mbox{\hyperlink{class_edge_aa87616ee79f0991fad17b218f468a39c}{Edge<T>::getAirline}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00633\ \ \ \ \ \textcolor{keywordflow}{return}\ airline;}
+\DoxyCodeLine{00634\ \}}
+\DoxyCodeLine{00635\ }
+\DoxyCodeLine{00636\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00637\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_edge_a291ce4feef076504ebf9a140137325c5}{Edge<T>::setAirline}}(\mbox{\hyperlink{class_airline}{Airline<T>}}\ airline)\ \{}
+\DoxyCodeLine{00638\ \ \ \ \ Edge::airline\ =\ airline;}
+\DoxyCodeLine{00639\ \}}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00641\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00642\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_edge_a3df378e283d6c8be5be4170ac8d7f4e8}{Edge<T>::getWeight}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00643\ \ \ \ \ \textcolor{keywordflow}{return}\ weight;}
+\DoxyCodeLine{00644\ \}}
+\DoxyCodeLine{00645\ }
+\DoxyCodeLine{00646\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00647\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_edge_aff600b093dd6917feeeb35bb7947bdd4}{Edge<T>::setWeight}}(\textcolor{keywordtype}{double}\ weight)\ \{}
+\DoxyCodeLine{00648\ \ \ \ \ Edge::weight\ =\ weight;}
+\DoxyCodeLine{00649\ \}}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00652\ \textcolor{comment}{\ *\ Auxiliary\ function\ to\ find\ a\ vertex\ with\ a\ given\ content.}}
+\DoxyCodeLine{00653\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00654\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00655\ \mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *\ \mbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{Graph<T>::findVertex}}(\textcolor{keyword}{const}\ T\ \&in)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00656\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ vertexSet)}
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v-\/>info\ ==\ in)}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ v;}
+\DoxyCodeLine{00659\ \ \ \ \ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00660\ \}}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00662\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00663\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_vertex_aa2bb17f6ebd98a67f8da1f689b22fadc}{Vertex<T>::isVisited}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00664\ \ \ \ \ \textcolor{keywordflow}{return}\ visited;}
+\DoxyCodeLine{00665\ \}}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00667\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00668\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_ac78980191ea1f9d22e6617e9e511b755}{Vertex<T>::getIndegree}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00669\ \ \ \ \ \textcolor{keywordflow}{return}\ indegree;}
+\DoxyCodeLine{00670\ \}}
+\DoxyCodeLine{00671\ }
+\DoxyCodeLine{00672\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00673\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_ad1602c48fedae2d3d5a3949594dc5ab8}{Vertex<T>::setIndegree}}(\textcolor{keywordtype}{int}\ indegree)\ \{}
+\DoxyCodeLine{00674\ \ \ \ \ Vertex::indegree\ =\ indegree;}
+\DoxyCodeLine{00675\ \}}
+\DoxyCodeLine{00676\ }
+\DoxyCodeLine{00677\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00678\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_ab2916c006fa35b918910a2232095e785}{Vertex<T>::getNum}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00679\ \ \ \ \ \textcolor{keywordflow}{return}\ num;}
+\DoxyCodeLine{00680\ \}}
+\DoxyCodeLine{00681\ }
+\DoxyCodeLine{00682\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00683\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a7eecd09188d8f959b1c0ac9332c14218}{Vertex<T>::setNum}}(\textcolor{keywordtype}{int}\ num)\ \{}
+\DoxyCodeLine{00684\ \ \ \ \ Vertex::num\ =\ num;}
+\DoxyCodeLine{00685\ \}}
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00687\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00688\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_a3b8e12b4d9805979321212dd6db05961}{Vertex<T>::getLow}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00689\ \ \ \ \ \textcolor{keywordflow}{return}\ low;}
+\DoxyCodeLine{00690\ \}}
+\DoxyCodeLine{00691\ }
+\DoxyCodeLine{00692\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00693\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_ada7d878fff0c3d585fce0a51cffa6435}{Vertex<T>::setLow}}(\textcolor{keywordtype}{int}\ low)\ \{}
+\DoxyCodeLine{00694\ \ \ \ \ Vertex::low\ =\ low;}
+\DoxyCodeLine{00695\ \}}
+\DoxyCodeLine{00696\ }
+\DoxyCodeLine{00697\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00698\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aa1a1921cded8cb209382407b5a9433f3}{Vertex<T>::setVisited}}(\textcolor{keywordtype}{bool}\ v)\ \{}
+\DoxyCodeLine{00699\ \ \ \ \ Vertex::visited\ =\ v;}
+\DoxyCodeLine{00700\ \}}
+\DoxyCodeLine{00701\ }
+\DoxyCodeLine{00702\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00703\ \textcolor{keyword}{const}\ vector<Edge<T>>\ \&\mbox{\hyperlink{class_vertex_a0b0341340972782503ff5065f46673fe}{Vertex<T>::getAdj}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00704\ \ \ \ \ \textcolor{keywordflow}{return}\ adj;}
+\DoxyCodeLine{00705\ \}}
+\DoxyCodeLine{00706\ }
+\DoxyCodeLine{00707\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00708\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_aacc5763deca4f0f308756b69f9598584}{Vertex<T>::setAdj}}(\textcolor{keyword}{const}\ vector<\mbox{\hyperlink{class_edge}{Edge<T>}}>\ \&adj)\ \{}
+\DoxyCodeLine{00709\ \ \ \ \ Vertex::adj\ =\ adj;}
+\DoxyCodeLine{00710\ \}}
+\DoxyCodeLine{00711\ }
+\DoxyCodeLine{00712\ }
+\DoxyCodeLine{00713\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00714\ \textcolor{comment}{\ *\ \ Adds\ a\ vertex\ with\ a\ given\ content\ or\ info\ (in)\ to\ a\ graph\ (this).}}
+\DoxyCodeLine{00715\ \textcolor{comment}{\ *\ \ Returns\ true\ if\ successful,\ and\ false\ if\ a\ vertex\ with\ that\ content\ already\ exists.}}
+\DoxyCodeLine{00716\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00717\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00718\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_aa56852a8994d4d54a16a8e7bd06ac13d}{Graph<T>::addVertex}}(\textcolor{keyword}{const}\ T\ \&in,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&name,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&city,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&country,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&latitude,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&longitude)\ \{}
+\DoxyCodeLine{00719\ \ \ \ \ \textcolor{keywordflow}{if}\ (\ findVertex(in)\ !=\ NULL)}
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00721\ \ \ \ \ vertexSet.push\_back(\textcolor{keyword}{new}\ \mbox{\hyperlink{class_vertex}{Vertex<T>}}(in,name,city,country,latitude,longitude));}
+\DoxyCodeLine{00722\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00723\ \}}
+\DoxyCodeLine{00724\ }
+\DoxyCodeLine{00725\ }
+\DoxyCodeLine{00726\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00727\ \textcolor{comment}{\ *\ Adds\ an\ edge\ to\ a\ graph\ (this),\ given\ the\ contents\ of\ the\ source\ and}}
+\DoxyCodeLine{00728\ \textcolor{comment}{\ *\ destination\ vertices\ and\ the\ edge\ weight\ (w).}}
+\DoxyCodeLine{00729\ \textcolor{comment}{\ *\ Returns\ true\ if\ successful,\ and\ false\ if\ the\ source\ or\ destination\ vertex\ does\ not\ exist.}}
+\DoxyCodeLine{00730\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00731\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00732\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_a6ee9e765e5dd1d56c42903dd500b712b}{Graph<T>::addEdge}}(\textcolor{keyword}{const}\ T\ \&sourc,\ \textcolor{keyword}{const}\ T\ \&dest,\ \textcolor{keyword}{const}\ T\ \&airline,\ \textcolor{keywordtype}{double}\ w)\ \{}
+\DoxyCodeLine{00733\ \ \ \ \ \textcolor{keyword}{auto}\ v1\ =\ findVertex(sourc);}
+\DoxyCodeLine{00734\ \ \ \ \ \textcolor{keyword}{auto}\ v2\ =\ findVertex(dest);}
+\DoxyCodeLine{00735\ \ \ \ \ \textcolor{keyword}{auto}\ a\ =\ findAirline(airline);}
+\DoxyCodeLine{00736\ \ \ \ \ \textcolor{keywordflow}{if}\ (v1\ ==\ NULL\ ||\ v2\ ==\ NULL\ ||\ a.code\ ==\ \textcolor{stringliteral}{"{}"{}})}
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00738\ \ \ \ \ v2-\/>indegree++;}
+\DoxyCodeLine{00739\ \ \ \ \ v1-\/>addEdge(v2,a,w);}
+\DoxyCodeLine{00740\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00741\ \}}
+\DoxyCodeLine{00742\ }
+\DoxyCodeLine{00743\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00744\ \textcolor{comment}{\ *\ Auxiliary\ function\ to\ add\ an\ outgoing\ edge\ to\ a\ vertex\ (this),}}
+\DoxyCodeLine{00745\ \textcolor{comment}{\ *\ with\ a\ given\ destination\ vertex\ (d)\ and\ edge\ weight\ (w).}}
+\DoxyCodeLine{00746\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00747\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00748\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex}{Vertex<T>::addEdge}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *d,\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ a,\textcolor{keywordtype}{double}\ w)\ \{}
+\DoxyCodeLine{00749\ \ \ \ \ adj.push\_back(\mbox{\hyperlink{class_edge}{Edge<T>}}(d,\ a,\ w));}
+\DoxyCodeLine{00750\ \}}
+\DoxyCodeLine{00751\ }
+\DoxyCodeLine{00752\ }
+\DoxyCodeLine{00753\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00754\ \textcolor{comment}{\ *\ Removes\ an\ edge\ from\ a\ graph\ (this).}}
+\DoxyCodeLine{00755\ \textcolor{comment}{\ *\ The\ edge\ is\ identified\ by\ the\ source\ (sourc)\ and\ destination\ (dest)\ contents.}}
+\DoxyCodeLine{00756\ \textcolor{comment}{\ *\ Returns\ true\ if\ successful,\ and\ false\ if\ such\ edge\ does\ not\ exist.}}
+\DoxyCodeLine{00757\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00758\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00759\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_a1431a48241f8d79a8cd079d06ba3ceb1}{Graph<T>::removeEdge}}(\textcolor{keyword}{const}\ T\ \&sourc,\ \textcolor{keyword}{const}\ T\ \&dest,\ \textcolor{keyword}{const}\ T\ \&airline)\ \{}
+\DoxyCodeLine{00760\ \ \ \ \ \textcolor{keyword}{auto}\ v1\ =\ findVertex(sourc);}
+\DoxyCodeLine{00761\ \ \ \ \ \textcolor{keyword}{auto}\ v2\ =\ findVertex(dest);}
+\DoxyCodeLine{00762\ \ \ \ \ \textcolor{keyword}{auto}\ a\ =\ findAirline(airline);}
+\DoxyCodeLine{00763\ \ \ \ \ \textcolor{keywordflow}{if}\ (v1\ ==\ NULL\ ||\ v2\ ==\ NULL\ ||\ a.code\ ==\ \textcolor{stringliteral}{"{}"{}})}
+\DoxyCodeLine{00764\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00765\ \ \ \ \ \textcolor{keywordflow}{return}\ v1-\/>removeEdgeTo(v2,\ a);}
+\DoxyCodeLine{00766\ \}}
+\DoxyCodeLine{00767\ }
+\DoxyCodeLine{00768\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00769\ \textcolor{comment}{\ *\ Auxiliary\ function\ to\ remove\ an\ outgoing\ edge\ (with\ a\ given\ destination\ (d))}}
+\DoxyCodeLine{00770\ \textcolor{comment}{\ *\ from\ a\ vertex\ (this).}}
+\DoxyCodeLine{00771\ \textcolor{comment}{\ *\ Returns\ true\ if\ successful,\ and\ false\ if\ such\ edge\ does\ not\ exist.}}
+\DoxyCodeLine{00772\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00773\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00774\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_vertex}{Vertex<T>::removeEdgeTo}}(\mbox{\hyperlink{class_vertex}{Vertex<T>}}\ *d,\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ a)\ \{}
+\DoxyCodeLine{00775\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ it\ =\ adj.begin();\ it\ !=\ adj.end();\ it++)}
+\DoxyCodeLine{00776\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (it-\/>dest\ \ ==\ d\ \&\&\ it-\/>airline.getCode()==a.\mbox{\hyperlink{class_airline_abff64c6f25e418dd11e93bb2953be9d8}{getCode}}())\ \{}
+\DoxyCodeLine{00777\ \ \ \ \ \ \ \ \ \ \ \ \ adj.erase(it);}
+\DoxyCodeLine{00778\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00779\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00780\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00781\ \}}
+\DoxyCodeLine{00782\ }
+\DoxyCodeLine{00783\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00784\ \textcolor{comment}{\ *\ \ Removes\ a\ vertex\ with\ a\ given\ content\ (in)\ from\ a\ graph\ (this),\ and}}
+\DoxyCodeLine{00785\ \textcolor{comment}{\ *\ \ all\ outgoing\ and\ incoming\ edges.}}
+\DoxyCodeLine{00786\ \textcolor{comment}{\ *\ \ Returns\ true\ if\ successful,\ and\ false\ if\ such\ vertex\ does\ not\ exist.}}
+\DoxyCodeLine{00787\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00788\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00789\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_af9c903104ad69a7782979fa9caedf163}{Graph<T>::removeVertex}}(\textcolor{keyword}{const}\ T\ \&in)\ \{}
+\DoxyCodeLine{00790\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ it\ =\ vertexSet.begin();\ it\ !=\ vertexSet.end();\ it++)}
+\DoxyCodeLine{00791\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ ((*it)-\/>info\ \ ==\ in)\ \{}
+\DoxyCodeLine{00792\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ v\ =\ *it;}
+\DoxyCodeLine{00793\ \ \ \ \ \ \ \ \ \ \ \ \ vertexSet.erase(it);}
+\DoxyCodeLine{00794\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ u\ :\ vertexSet)}
+\DoxyCodeLine{00795\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ u-\/>removeEdgeTo(v);}
+\DoxyCodeLine{00796\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ v;}
+\DoxyCodeLine{00797\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00798\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00799\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00800\ \}}
+\DoxyCodeLine{00801\ }
+\DoxyCodeLine{00802\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00803\ \mbox{\hyperlink{class_airline_a05fe661e7e67a33e593a384551156771}{Airline<T>::Airline}}(T\ code,\ std::string\ name,\ std::string\ callsign,\ std::string\ country)\ :\ code(code),\ name(name),\ callsign(callsign),\ country(country)\ \{\}}
+\DoxyCodeLine{00804\ }
+\DoxyCodeLine{00805\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00806\ \mbox{\hyperlink{class_airline}{Airline<T>}}\ \mbox{\hyperlink{class_graph_a9a9c6224b7330cbf432db15ab90cfed7}{Graph<T>::findAirline}}(\textcolor{keyword}{const}\ T\ \&a)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00807\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ v\ :\ airlines)}
+\DoxyCodeLine{00808\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (v.code\ ==\ a\ ||\ v.name\ ==\ a\ ||\ v.callsign\ ==\ a)}
+\DoxyCodeLine{00809\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ v;}
+\DoxyCodeLine{00810\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{Airline<T>}}(\textcolor{stringliteral}{"{}"{}},\textcolor{stringliteral}{"{}"{}},\textcolor{stringliteral}{"{}"{}},\textcolor{stringliteral}{"{}"{}});}
+\DoxyCodeLine{00811\ \}}
+\DoxyCodeLine{00812\ }
+\DoxyCodeLine{00813\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00814\ \mbox{\hyperlink{class_airline}{T}}\ \mbox{\hyperlink{class_airline_abff64c6f25e418dd11e93bb2953be9d8}{Airline<T>::getCode}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00815\ \ \ \ \ \textcolor{keywordflow}{return}\ code;}
+\DoxyCodeLine{00816\ \}}
+\DoxyCodeLine{00817\ }
+\DoxyCodeLine{00818\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00819\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_a0d70c9e41ccfaf0adc4c4d8d739abcc6}{Airline<T>::setCode}}(\mbox{\hyperlink{class_airline}{T}}\ code)\ \{}
+\DoxyCodeLine{00820\ \ \ \ \ this-\/>code\ =\ code;}
+\DoxyCodeLine{00821\ \}}
+\DoxyCodeLine{00822\ }
+\DoxyCodeLine{00823\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00824\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_airline_a479293d9ce5a0269a6bd200cffec0388}{Airline<T>::getName}}()\textcolor{keyword}{\ const}\{}
+\DoxyCodeLine{00825\ \ \ \ \ \textcolor{keywordflow}{return}\ name;}
+\DoxyCodeLine{00826\ \}}
+\DoxyCodeLine{00827\ }
+\DoxyCodeLine{00828\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00829\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_a3662378d7635babf4fbdc43532d036bb}{Airline<T>::setName}}(\textcolor{keywordtype}{string}\ name)\{}
+\DoxyCodeLine{00830\ \ \ \ \ this-\/>name=name;}
+\DoxyCodeLine{00831\ \}}
+\DoxyCodeLine{00832\ }
+\DoxyCodeLine{00833\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00834\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_airline_a19668bf0ae80063cd624592f179ac9f6}{Airline<T>::getCallsign}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00835\ \ \ \ \ \textcolor{keywordflow}{return}\ callsign;}
+\DoxyCodeLine{00836\ \}}
+\DoxyCodeLine{00837\ }
+\DoxyCodeLine{00838\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00839\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_a707585f623b4befcc2d382c089eea8cf}{Airline<T>::setCallSign}}(std::string\ callsign)\ \{}
+\DoxyCodeLine{00840\ \ \ \ \ this-\/>callsign=callsign;}
+\DoxyCodeLine{00841\ \}}
+\DoxyCodeLine{00842\ }
+\DoxyCodeLine{00843\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00844\ \textcolor{keywordtype}{string}\ \mbox{\hyperlink{class_airline_ad6378cd4fc3d5a9b11ffd610bba40700}{Airline<T>::getCountry}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00845\ \ \ \ \ \textcolor{keywordflow}{return}\ country;}
+\DoxyCodeLine{00846\ \}}
+\DoxyCodeLine{00847\ }
+\DoxyCodeLine{00848\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00849\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_airline_ab4bda0af77b1a5785f9600e838d264ca}{Airline<T>::setCountry}}(std::string\ country)\ \{}
+\DoxyCodeLine{00850\ \ \ \ \ this-\/>country=country;}
+\DoxyCodeLine{00851\ \}}
+\DoxyCodeLine{00852\ }
+\DoxyCodeLine{00853\ }
+\DoxyCodeLine{00854\ \textcolor{comment}{/******************\ DFS\ ********************/}}
+\DoxyCodeLine{00855\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00856\ \textcolor{comment}{\ *\ Performs\ a\ depth-\/first\ search\ (dfs)\ traversal\ in\ a\ graph\ (this).}}
+\DoxyCodeLine{00857\ \textcolor{comment}{\ *\ Returns\ a\ vector\ with\ the\ contents\ of\ the\ vertices\ by\ dfs\ order.}}
+\DoxyCodeLine{00858\ \textcolor{comment}{\ *\ Follows\ the\ algorithm\ described\ in\ theoretical\ classes.}}
+\DoxyCodeLine{00859\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00860\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00861\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_a911798b1a89f8c4ae90ba3eee849cff8}{Graph<T>::dfs}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00862\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00863\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)}
+\DoxyCodeLine{00864\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00865\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)}
+\DoxyCodeLine{00866\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ \mbox{\hyperlink{class_airline}{v}}-\/>visited)}
+\DoxyCodeLine{00867\ \ \ \ \ \ \ \ \ \ \ \ \ dfsVisit(\mbox{\hyperlink{class_airline}{v}},\ \mbox{\hyperlink{class_airline}{res}});}
+\DoxyCodeLine{00868\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00869\ \}}
+\DoxyCodeLine{00870\ }
+\DoxyCodeLine{00871\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00872\ \textcolor{comment}{\ *\ Auxiliary\ function\ that\ visits\ a\ vertex\ (v)\ and\ its\ adjacent,\ recursively.}}
+\DoxyCodeLine{00873\ \textcolor{comment}{\ *\ Updates\ a\ parameter\ with\ the\ list\ of\ visited\ node\ contents.}}
+\DoxyCodeLine{00874\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00875\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00876\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph}{Graph<T>::dfsVisit}}(\mbox{\hyperlink{class_airline}{Vertex<T>}}\ *\mbox{\hyperlink{class_airline}{v}},\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \&\ \mbox{\hyperlink{class_airline}{res}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00877\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00878\ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>info);}
+\DoxyCodeLine{00879\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\ \mbox{\hyperlink{class_airline}{e}}\ :\ \mbox{\hyperlink{class_airline}{v}}-\/>adj)\ \{}
+\DoxyCodeLine{00880\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ =\ \mbox{\hyperlink{class_airline}{e}}.dest;}
+\DoxyCodeLine{00881\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ !\ \mbox{\hyperlink{class_airline}{w}}-\/>visited)}
+\DoxyCodeLine{00882\ \ \ \ \ \ \ \ \ \ \ \ \ dfsVisit(\mbox{\hyperlink{class_airline}{w}},\ \mbox{\hyperlink{class_airline}{res}});}
+\DoxyCodeLine{00883\ \ \ \ \ \}}
+\DoxyCodeLine{00884\ \}}
+\DoxyCodeLine{00885\ }
+\DoxyCodeLine{00886\ }
+\DoxyCodeLine{00887\ \textcolor{comment}{/******************\ DFS\ ********************/}}
+\DoxyCodeLine{00888\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00889\ \textcolor{comment}{\ *\ Performs\ a\ depth-\/first\ search\ (dfs)\ in\ a\ graph\ (this).}}
+\DoxyCodeLine{00890\ \textcolor{comment}{\ *\ Returns\ a\ vector\ with\ the\ contents\ of\ the\ vertices\ by\ dfs\ order,}}
+\DoxyCodeLine{00891\ \textcolor{comment}{\ *\ from\ the\ source\ node.}}
+\DoxyCodeLine{00892\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00893\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00894\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_a911798b1a89f8c4ae90ba3eee849cff8}{Graph<T>::dfs}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_airline}{T}}\ \&\ \mbox{\hyperlink{class_airline}{source}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00895\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00896\ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{s}}\ =\ findVertex(\mbox{\hyperlink{class_airline}{source}});}
+\DoxyCodeLine{00897\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{s}}\ ==\ \textcolor{keyword}{nullptr})}
+\DoxyCodeLine{00898\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00899\ }
+\DoxyCodeLine{00900\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)}
+\DoxyCodeLine{00901\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00902\ }
+\DoxyCodeLine{00903\ \ \ \ \ dfsVisit(\mbox{\hyperlink{class_airline}{s}},\ \mbox{\hyperlink{class_airline}{res}});}
+\DoxyCodeLine{00904\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00905\ \}}
+\DoxyCodeLine{00906\ }
+\DoxyCodeLine{00907\ }
+\DoxyCodeLine{00908\ \textcolor{comment}{/******************\ BFS\ ********************/}}
+\DoxyCodeLine{00909\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00910\ \textcolor{comment}{\ *\ Performs\ a\ breadth-\/first\ search\ (bfs)\ in\ a\ graph\ (this),\ starting}}
+\DoxyCodeLine{00911\ \textcolor{comment}{\ *\ from\ the\ vertex\ with\ the\ given\ source\ contents\ (source).}}
+\DoxyCodeLine{00912\ \textcolor{comment}{\ *\ Returns\ a\ vector\ with\ the\ contents\ of\ the\ vertices\ by\ bfs\ order.}}
+\DoxyCodeLine{00913\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00914\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00915\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_aa47a4130165550e208e7a063fce6983a}{Graph<T>::bfs}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_airline}{T}}\ \&\mbox{\hyperlink{class_airline}{source}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00916\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00917\ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{s}}\ =\ findVertex(\mbox{\hyperlink{class_airline}{source}});}
+\DoxyCodeLine{00918\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{s}}\ ==\ \mbox{\hyperlink{class_airline}{NULL}})}
+\DoxyCodeLine{00919\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00920\ \ \ \ \ \mbox{\hyperlink{class_airline}{queue<Vertex<T>}}\ *>\ \mbox{\hyperlink{class_airline}{q}};}
+\DoxyCodeLine{00921\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)}
+\DoxyCodeLine{00922\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00923\ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.push(\mbox{\hyperlink{class_airline}{s}});}
+\DoxyCodeLine{00924\ \ \ \ \ \mbox{\hyperlink{class_airline}{s}}-\/>visited\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00925\ \ \ \ \ \textcolor{keywordflow}{while}\ (!\mbox{\hyperlink{class_airline}{q}}.empty())\ \{}
+\DoxyCodeLine{00926\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ =\ \mbox{\hyperlink{class_airline}{q}}.front();}
+\DoxyCodeLine{00927\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.pop();}
+\DoxyCodeLine{00928\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>info);}
+\DoxyCodeLine{00929\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\ \mbox{\hyperlink{class_airline}{e}}\ :\ \mbox{\hyperlink{class_airline}{v}}-\/>adj)\ \{}
+\DoxyCodeLine{00930\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ =\ \mbox{\hyperlink{class_airline}{e}}.dest;}
+\DoxyCodeLine{00931\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ !\ \mbox{\hyperlink{class_airline}{w}}-\/>visited\ )\ \{}
+\DoxyCodeLine{00932\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.push(\mbox{\hyperlink{class_airline}{w}});}
+\DoxyCodeLine{00933\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{w}}-\/>visited\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00934\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00935\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00936\ \ \ \ \ \}}
+\DoxyCodeLine{00937\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00938\ \}}
+\DoxyCodeLine{00939\ }
+\DoxyCodeLine{00940\ }
+\DoxyCodeLine{00941\ \textcolor{comment}{/******************\ isDAG\ \ ********************/}}
+\DoxyCodeLine{00942\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00943\ \textcolor{comment}{\ *\ Performs\ a\ depth-\/first\ search\ in\ a\ graph\ (this),\ to\ determine\ if\ the\ graph}}
+\DoxyCodeLine{00944\ \textcolor{comment}{\ *\ is\ acyclic\ (acyclic\ directed\ graph\ or\ DAG).}}
+\DoxyCodeLine{00945\ \textcolor{comment}{\ *\ During\ the\ search,\ a\ cycle\ is\ found\ if\ an\ edge\ connects\ to\ a\ vertex}}
+\DoxyCodeLine{00946\ \textcolor{comment}{\ *\ that\ is\ being\ processed\ in\ the\ stack\ of\ recursive\ calls\ (see\ theoretical\ classes).}}
+\DoxyCodeLine{00947\ \textcolor{comment}{\ *\ Returns\ true\ if\ the\ graph\ is\ acyclic,\ and\ false\ otherwise.}}
+\DoxyCodeLine{00948\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00949\ }
+\DoxyCodeLine{00950\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00951\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph_a1ea1512afe5ab878301bc806c2eba9d2}{Graph<T>::isDAG}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00952\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)\ \{}
+\DoxyCodeLine{00953\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00954\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>processing\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00955\ \ \ \ \ \}}
+\DoxyCodeLine{00956\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)}
+\DoxyCodeLine{00957\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ \mbox{\hyperlink{class_airline}{v}}-\/>visited)}
+\DoxyCodeLine{00958\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ !\ dfsIsDAG(\mbox{\hyperlink{class_airline}{v}})\ )}
+\DoxyCodeLine{00959\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00960\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00961\ \}}
+\DoxyCodeLine{00962\ }
+\DoxyCodeLine{00967\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00968\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_graph}{Graph<T>::dfsIsDAG}}(\mbox{\hyperlink{class_airline}{Vertex<T>}}\ *\mbox{\hyperlink{class_airline}{v}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00969\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00970\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>processing\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00971\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\ \mbox{\hyperlink{class_airline}{e}}\ :\ \mbox{\hyperlink{class_airline}{v}}-\/>adj)\ \{}
+\DoxyCodeLine{00972\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ =\ \mbox{\hyperlink{class_airline}{e}}.dest;}
+\DoxyCodeLine{00973\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{w}}-\/>processing)}
+\DoxyCodeLine{00974\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00975\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ \mbox{\hyperlink{class_airline}{w}}-\/>visited)}
+\DoxyCodeLine{00976\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\ dfsIsDAG(\mbox{\hyperlink{class_airline}{w}}))}
+\DoxyCodeLine{00977\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00978\ \ \ \ \ \}}
+\DoxyCodeLine{00979\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>processing\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00980\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00981\ \}}
+\DoxyCodeLine{00982\ }
+\DoxyCodeLine{00983\ }
+\DoxyCodeLine{00984\ \textcolor{comment}{/******************\ toposort\ ********************/}}
+\DoxyCodeLine{00985\ \textcolor{comment}{//=============================================================================}}
+\DoxyCodeLine{00986\ \textcolor{comment}{//\ Exercise\ 1:\ Topological\ Sorting}}
+\DoxyCodeLine{00987\ \textcolor{comment}{//=============================================================================}}
+\DoxyCodeLine{00988\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00989\ \textcolor{comment}{\ *\ Performs\ a\ topological\ sorting\ of\ the\ vertices\ of\ a\ graph\ (this).}}
+\DoxyCodeLine{00990\ \textcolor{comment}{\ *\ Returns\ a\ vector\ with\ the\ contents\ of\ the\ vertices\ by\ topological\ order.}}
+\DoxyCodeLine{00991\ \textcolor{comment}{\ *\ If\ the\ graph\ has\ cycles,\ returns\ an\ empty\ vector.}}
+\DoxyCodeLine{00992\ \textcolor{comment}{\ *\ Follows\ the\ algorithm\ described\ in\ theoretical\ classes.}}
+\DoxyCodeLine{00993\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00994\ }
+\DoxyCodeLine{00995\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{00996\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_af1d4affd1f886bf598d0f4cf4a0cb7cb}{Graph<T>::topsort}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00997\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{00998\ \ \ \ \ \mbox{\hyperlink{class_airline}{queue<Vertex<T>}}\ *>\ \mbox{\hyperlink{class_airline}{q}};}
+\DoxyCodeLine{00999\ \ \ \ \ \textcolor{keywordflow}{if}(isDAG()==\textcolor{keyword}{false})\{}
+\DoxyCodeLine{01000\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01001\ \ \ \ \ \}}
+\DoxyCodeLine{01002\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{v}}:vertexSet)\{}
+\DoxyCodeLine{01003\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>indegree=0;}
+\DoxyCodeLine{01004\ \ \ \ \ \}}
+\DoxyCodeLine{01005\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{v}}:vertexSet)\{}
+\DoxyCodeLine{01006\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{e}}:\ \mbox{\hyperlink{class_airline}{v}}-\/>adj)\{}
+\DoxyCodeLine{01007\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{e}}.dest-\/>indegree++;}
+\DoxyCodeLine{01008\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01009\ \ \ \ \ \}}
+\DoxyCodeLine{01010\ \ \ \ \ \textcolor{comment}{//search\ for\ starting\ vertex}}
+\DoxyCodeLine{01011\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{v}}:\ vertexSet)\{}
+\DoxyCodeLine{01012\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{v}}-\/>indegree==0)\{}
+\DoxyCodeLine{01013\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.push(\mbox{\hyperlink{class_airline}{v}});}
+\DoxyCodeLine{01014\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01015\ \ \ \ \ \}}
+\DoxyCodeLine{01016\ \ \ \ \ \textcolor{keywordflow}{while}(!\mbox{\hyperlink{class_airline}{q}}.empty())\{}
+\DoxyCodeLine{01017\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{u}}\ =\ \mbox{\hyperlink{class_airline}{q}}.front();}
+\DoxyCodeLine{01018\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.pop();}
+\DoxyCodeLine{01019\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{u}}-\/>getInfo());}
+\DoxyCodeLine{01020\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{e}}:\mbox{\hyperlink{class_airline}{u}}-\/>adj)\{}
+\DoxyCodeLine{01021\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ =\ \mbox{\hyperlink{class_airline}{e}}.dest;}
+\DoxyCodeLine{01022\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{w}}-\/>indegree-\/-\/;}
+\DoxyCodeLine{01023\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{w}}-\/>indegree==0)\ \mbox{\hyperlink{class_airline}{q}}.push(\mbox{\hyperlink{class_airline}{w}});}
+\DoxyCodeLine{01024\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01025\ \ \ \ \ \}}
+\DoxyCodeLine{01026\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01027\ \}}
+\DoxyCodeLine{01028\ }
+\DoxyCodeLine{01029\ \textcolor{comment}{/**************************Data\ Management**********************/}}
+\DoxyCodeLine{01030\ }
+\DoxyCodeLine{01031\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01032\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_aa8e0942c62d61658c8e42d278798fa6d}{Graph<T>::createAirports}}()\ \{}
+\DoxyCodeLine{01033\ \ \ \ \ std::ifstream\ \mbox{\hyperlink{class_airline}{in}}(\textcolor{stringliteral}{"{}../data\_set/airports.csv"{}});}
+\DoxyCodeLine{01034\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_airline}{lineV}}(6);}
+\DoxyCodeLine{01035\ \ \ \ \ std::string\ code,\ name,\ city,\ country;}
+\DoxyCodeLine{01036\ \ \ \ \ \textcolor{keywordtype}{double}\ latitude,\ longitude;}
+\DoxyCodeLine{01037\ \ \ \ \ std::string\ \mbox{\hyperlink{class_airline}{line\_r}},\ \mbox{\hyperlink{class_airline}{word}};}
+\DoxyCodeLine{01038\ }
+\DoxyCodeLine{01039\ \ \ \ \ std::getline(\mbox{\hyperlink{class_airline}{in}},\ \mbox{\hyperlink{class_airline}{line\_r}});\ \textcolor{comment}{//\ skip\ header}}
+\DoxyCodeLine{01040\ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(\mbox{\hyperlink{class_airline}{in}},\ \mbox{\hyperlink{class_airline}{line\_r}}))\ \{}
+\DoxyCodeLine{01041\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{lineV}}.clear();}
+\DoxyCodeLine{01042\ \ \ \ \ \ \ \ \ std::istringstream\ \mbox{\hyperlink{class_airline}{iss}}(\mbox{\hyperlink{class_airline}{line\_r}});}
+\DoxyCodeLine{01043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(\mbox{\hyperlink{class_airline}{iss}},\ \mbox{\hyperlink{class_airline}{word}},\ \textcolor{charliteral}{','}))\ \{}
+\DoxyCodeLine{01044\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{lineV}}.push\_back(\mbox{\hyperlink{class_airline}{word}});}
+\DoxyCodeLine{01045\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01046\ \ \ \ \ \ \ \ \ code\ =\ \mbox{\hyperlink{class_airline}{lineV}}[0];}
+\DoxyCodeLine{01047\ \ \ \ \ \ \ \ \ name\ =\ \mbox{\hyperlink{class_airline}{lineV}}[1];}
+\DoxyCodeLine{01048\ \ \ \ \ \ \ \ \ city\ =\ \mbox{\hyperlink{class_airline}{lineV}}[2];}
+\DoxyCodeLine{01049\ \ \ \ \ \ \ \ \ country\ =\ \mbox{\hyperlink{class_airline}{lineV}}[3];}
+\DoxyCodeLine{01050\ \ \ \ \ \ \ \ \ latitude\ =\ \mbox{\hyperlink{class_airline}{stod}}(\mbox{\hyperlink{class_airline}{lineV}}[4]);}
+\DoxyCodeLine{01051\ \ \ \ \ \ \ \ \ longitude\ =\ \mbox{\hyperlink{class_airline}{stod}}(\mbox{\hyperlink{class_airline}{lineV}}[5]);}
+\DoxyCodeLine{01052\ }
+\DoxyCodeLine{01053\ \ \ \ \ \ \ \ \ addVertex(code,\ name,\ city,\ country,\ latitude,\ longitude);}
+\DoxyCodeLine{01054\ \ \ \ \ \}}
+\DoxyCodeLine{01055\ \}}
+\DoxyCodeLine{01056\ }
+\DoxyCodeLine{01057\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01058\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_a6e0ca2c1669ca08855d0cefa41ceb97f}{Graph<T>::createAirlines}}()\ \{}
+\DoxyCodeLine{01059\ \ \ \ \ std::ifstream\ \mbox{\hyperlink{class_airline}{in}}(\textcolor{stringliteral}{"{}../data\_set/airlines.csv"{}});}
+\DoxyCodeLine{01060\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_airline}{lineV}}(4);}
+\DoxyCodeLine{01061\ \ \ \ \ std::string\ code,\ name,\ callsign,\ country;}
+\DoxyCodeLine{01062\ \ \ \ \ std::string\ \mbox{\hyperlink{class_airline}{line\_r}},\ \mbox{\hyperlink{class_airline}{word}};}
+\DoxyCodeLine{01063\ }
+\DoxyCodeLine{01064\ \ \ \ \ std::getline(\mbox{\hyperlink{class_airline}{in}},\ \mbox{\hyperlink{class_airline}{line\_r}});\ \textcolor{comment}{//\ skip\ header}}
+\DoxyCodeLine{01065\ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(\mbox{\hyperlink{class_airline}{in}},\ \mbox{\hyperlink{class_airline}{line\_r}}))\ \{}
+\DoxyCodeLine{01066\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{lineV}}.clear();}
+\DoxyCodeLine{01067\ \ \ \ \ \ \ \ \ std::istringstream\ \mbox{\hyperlink{class_airline}{iss}}(\mbox{\hyperlink{class_airline}{line\_r}});}
+\DoxyCodeLine{01068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(\mbox{\hyperlink{class_airline}{iss}},\ \mbox{\hyperlink{class_airline}{word}},\ \textcolor{charliteral}{','}))\ \{}
+\DoxyCodeLine{01069\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{lineV}}.push\_back(\mbox{\hyperlink{class_airline}{word}});}
+\DoxyCodeLine{01070\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01071\ \ \ \ \ \ \ \ \ code\ =\ \mbox{\hyperlink{class_airline}{lineV}}[0];}
+\DoxyCodeLine{01072\ \ \ \ \ \ \ \ \ name\ =\ \mbox{\hyperlink{class_airline}{lineV}}[1];}
+\DoxyCodeLine{01073\ \ \ \ \ \ \ \ \ callsign\ =\ \mbox{\hyperlink{class_airline}{lineV}}[2];}
+\DoxyCodeLine{01074\ \ \ \ \ \ \ \ \ country\ =\ \mbox{\hyperlink{class_airline}{lineV}}[3];}
+\DoxyCodeLine{01075\ }
+\DoxyCodeLine{01076\ \ \ \ \ \ \ \ \ airlines.push\_back(\mbox{\hyperlink{class_airline}{Airline<T>}}(code,name,callsign,country));}
+\DoxyCodeLine{01077\ \ \ \ \ \}}
+\DoxyCodeLine{01078\ \}}
+\DoxyCodeLine{01079\ }
+\DoxyCodeLine{01080\ }
+\DoxyCodeLine{01081\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01082\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_ae0db3beb911c8e3afbd1a2cb927886e8}{Graph<T>::createFlights}}(\mbox{\hyperlink{class_airline}{vector<T>}}\ airlines)\{}
+\DoxyCodeLine{01083\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{air\_\_}};}
+\DoxyCodeLine{01084\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{x}}:\ airlines)\{}
+\DoxyCodeLine{01085\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{Airline<T>}}\ \mbox{\hyperlink{class_airline}{air\_}}\ =\ findAirline(\mbox{\hyperlink{class_airline}{x}});}
+\DoxyCodeLine{01086\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{air\_}}.code!=\textcolor{stringliteral}{"{}"{}})\ \mbox{\hyperlink{class_airline}{air\_\_}}.push\_back(\mbox{\hyperlink{class_airline}{air\_}}.code);}
+\DoxyCodeLine{01087\ \ \ \ \ \}}
+\DoxyCodeLine{01088\ }
+\DoxyCodeLine{01089\ \ \ \ \ std::ifstream\ \mbox{\hyperlink{class_airline}{in}}(\textcolor{stringliteral}{"{}../data\_set/flights.csv"{}});}
+\DoxyCodeLine{01090\ \ \ \ \ std::vector<std::string>\ \mbox{\hyperlink{class_airline}{lineV}}(3);}
+\DoxyCodeLine{01091\ \ \ \ \ std::string\ \mbox{\hyperlink{class_airline}{source}},\ \mbox{\hyperlink{class_airline}{target}},\ airline;}
+\DoxyCodeLine{01092\ \ \ \ \ std::string\ \mbox{\hyperlink{class_airline}{line\_r}},\ \mbox{\hyperlink{class_airline}{word}};}
+\DoxyCodeLine{01093\ }
+\DoxyCodeLine{01094\ \ \ \ \ std::getline(\mbox{\hyperlink{class_airline}{in}},\ \mbox{\hyperlink{class_airline}{line\_r}});\ \textcolor{comment}{//\ skip\ header}}
+\DoxyCodeLine{01095\ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(\mbox{\hyperlink{class_airline}{in}},\ \mbox{\hyperlink{class_airline}{line\_r}}))\ \{}
+\DoxyCodeLine{01096\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{lineV}}.clear();}
+\DoxyCodeLine{01097\ \ \ \ \ \ \ \ \ std::istringstream\ \mbox{\hyperlink{class_airline}{iss}}(\mbox{\hyperlink{class_airline}{line\_r}});}
+\DoxyCodeLine{01098\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (std::getline(\mbox{\hyperlink{class_airline}{iss}},\ \mbox{\hyperlink{class_airline}{word}},\ \textcolor{charliteral}{','}))\ \{}
+\DoxyCodeLine{01099\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{lineV}}.push\_back(\mbox{\hyperlink{class_airline}{word}});}
+\DoxyCodeLine{01100\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01101\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{source}}\ =\ \mbox{\hyperlink{class_airline}{lineV}}[0];}
+\DoxyCodeLine{01102\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{target}}\ =\ \mbox{\hyperlink{class_airline}{lineV}}[1];}
+\DoxyCodeLine{01103\ \ \ \ \ \ \ \ \ airline\ =\ \mbox{\hyperlink{class_airline}{lineV}}[2];}
+\DoxyCodeLine{01104\ }
+\DoxyCodeLine{01105\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{dist}}\ =\ 0;}
+\DoxyCodeLine{01106\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(!\mbox{\hyperlink{class_airline}{air\_\_}}.empty())\{}
+\DoxyCodeLine{01107\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{find}}(\mbox{\hyperlink{class_airline}{air\_\_}}.begin(),\ \mbox{\hyperlink{class_airline}{air\_\_}}.end(),airline)\ !=\ \mbox{\hyperlink{class_airline}{air\_\_}}.end())\ \{}
+\DoxyCodeLine{01108\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ removeEdge(\mbox{\hyperlink{class_airline}{source}},\mbox{\hyperlink{class_airline}{target}},airline);}
+\DoxyCodeLine{01109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ addEdge(\mbox{\hyperlink{class_airline}{source}},\ \mbox{\hyperlink{class_airline}{target}},\ airline,\ \mbox{\hyperlink{class_airline}{dist}});}
+\DoxyCodeLine{01110\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01111\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ removeEdge(\mbox{\hyperlink{class_airline}{source}},\mbox{\hyperlink{class_airline}{target}},airline);}
+\DoxyCodeLine{01112\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\{}
+\DoxyCodeLine{01114\ \ \ \ \ \ \ \ \ \ \ \ \ removeEdge(\mbox{\hyperlink{class_airline}{source}},\mbox{\hyperlink{class_airline}{target}},airline);}
+\DoxyCodeLine{01115\ \ \ \ \ \ \ \ \ \ \ \ \ addEdge(\mbox{\hyperlink{class_airline}{source}},\ \mbox{\hyperlink{class_airline}{target}},\ airline,\ \mbox{\hyperlink{class_airline}{dist}});}
+\DoxyCodeLine{01116\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01117\ \ \ \ \ \}}
+\DoxyCodeLine{01118\ \}}
+\DoxyCodeLine{01119\ }
+\DoxyCodeLine{01120\ \textcolor{keyword}{template}<\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01121\ \mbox{\hyperlink{class_airline}{vector<pair<T,T>}}>\ \mbox{\hyperlink{class_graph_a2bd34a3e27c0800ae48d7faecd92f5a0}{Graph<T>::maxTrip}}(\textcolor{keywordtype}{int}\ \&\mbox{\hyperlink{class_airline}{max}})\{}
+\DoxyCodeLine{01122\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<pair<T,T>}}>\ \mbox{\hyperlink{class_airline}{maxTrips}};}
+\DoxyCodeLine{01123\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01124\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{aux\_max}}=\mbox{\hyperlink{class_airline}{max}};}
+\DoxyCodeLine{01125\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)\{}
+\DoxyCodeLine{01126\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{x}}\ :\ vertexSet)\ \mbox{\hyperlink{class_airline}{x}}-\/>visited\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01127\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.clear();}
+\DoxyCodeLine{01128\ \ \ \ \ \ \ \ \ maxTrip\_rec(\mbox{\hyperlink{class_airline}{v}},\ 0,\ \mbox{\hyperlink{class_airline}{max}},\ \mbox{\hyperlink{class_airline}{res}});}
+\DoxyCodeLine{01129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{max}}>\mbox{\hyperlink{class_airline}{aux\_max}})\{}
+\DoxyCodeLine{01130\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{maxTrips}}.clear();}
+\DoxyCodeLine{01131\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01132\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{aux\_max}}=\mbox{\hyperlink{class_airline}{max}};}
+\DoxyCodeLine{01133\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ :\ \mbox{\hyperlink{class_airline}{res}})\{}
+\DoxyCodeLine{01134\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{maxTrips}}.push\_back(\{\mbox{\hyperlink{class_airline}{v}}-\/>getInfo(),\mbox{\hyperlink{class_airline}{w}}\});}
+\DoxyCodeLine{01135\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01136\ \ \ \ \ \}}
+\DoxyCodeLine{01137\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{maxTrips}};}
+\DoxyCodeLine{01138\ \}}
+\DoxyCodeLine{01139\ }
+\DoxyCodeLine{01140\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01141\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_ab5258be7d03a864d26a3039f8edc0654}{Graph<T>::maxTrip\_rec}}(\mbox{\hyperlink{class_airline}{Vertex<T>}}\ *\mbox{\hyperlink{class_airline}{v}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{stops}},\ \textcolor{keywordtype}{int}\ \&\mbox{\hyperlink{class_airline}{max}},\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \&\ \mbox{\hyperlink{class_airline}{res}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{01142\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>visited\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01143\ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{stops}}>\mbox{\hyperlink{class_airline}{max}})\{}
+\DoxyCodeLine{01144\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{max}}=\mbox{\hyperlink{class_airline}{stops}};}
+\DoxyCodeLine{01145\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.clear();}
+\DoxyCodeLine{01146\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>info);}
+\DoxyCodeLine{01147\ \ \ \ \ \}}
+\DoxyCodeLine{01148\ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{stops}}==\mbox{\hyperlink{class_airline}{max}})\{}
+\DoxyCodeLine{01149\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>info);}
+\DoxyCodeLine{01150\ \ \ \ \ \}}
+\DoxyCodeLine{01151\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\ \mbox{\hyperlink{class_airline}{e}}\ :\ \mbox{\hyperlink{class_airline}{v}}-\/>adj)\ \{}
+\DoxyCodeLine{01152\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ =\ \mbox{\hyperlink{class_airline}{e}}.dest;}
+\DoxyCodeLine{01153\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\ !\ \mbox{\hyperlink{class_airline}{w}}-\/>visited)}
+\DoxyCodeLine{01154\ \ \ \ \ \ \ \ \ \ \ \ \ maxTrip\_rec(\mbox{\hyperlink{class_airline}{w}},\ \mbox{\hyperlink{class_airline}{stops}}+1,\ \mbox{\hyperlink{class_airline}{max}},\ \mbox{\hyperlink{class_airline}{res}});}
+\DoxyCodeLine{01155\ \ \ \ \ \}}
+\DoxyCodeLine{01156\ \}}
+\DoxyCodeLine{01157\ }
+\DoxyCodeLine{01158\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01159\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_aa4e5eb61d9dfd86840903bbd824f34f1}{Graph<T>::topAirTraffic}}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{k}})\{}
+\DoxyCodeLine{01160\ }
+\DoxyCodeLine{01161\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<Vertex<T>}}\ *>\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01162\ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{cmp}}\ =\ [](\mbox{\hyperlink{class_airline}{Vertex<T>}}*\ \mbox{\hyperlink{class_airline}{a}},\ \mbox{\hyperlink{class_airline}{Vertex<T>}}*\ \mbox{\hyperlink{class_airline}{b}})\ \{}
+\DoxyCodeLine{01163\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{a}}-\/>getIndegree()+\mbox{\hyperlink{class_airline}{a}}-\/>getAdj().size()\ <\ \mbox{\hyperlink{class_airline}{b}}-\/>getIndegree()+\mbox{\hyperlink{class_airline}{b}}-\/>getAdj().size())\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01164\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01165\ \ \ \ \ \};}
+\DoxyCodeLine{01166\ }
+\DoxyCodeLine{01167\ \ \ \ \ std::priority\_queue<Vertex<T>\ *,\ std::vector<Vertex<T>\ *>,\ \textcolor{keyword}{decltype}(\mbox{\hyperlink{class_airline}{cmp}})>\ \mbox{\hyperlink{class_airline}{airportsQueue}}(\mbox{\hyperlink{class_airline}{cmp}});}
+\DoxyCodeLine{01168\ }
+\DoxyCodeLine{01169\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}:\ vertexSet)\ \{}
+\DoxyCodeLine{01170\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{airportsQueue}}.push(\mbox{\hyperlink{class_airline}{v}});}
+\DoxyCodeLine{01171\ \ \ \ \ \}}
+\DoxyCodeLine{01172\ \ \ \ \ \textcolor{keywordflow}{while}\ (!\mbox{\hyperlink{class_airline}{airportsQueue}}.empty())\ \{}
+\DoxyCodeLine{01173\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{Vertex<T>}}\ *\ \mbox{\hyperlink{class_airline}{top}}\ =\ \mbox{\hyperlink{class_airline}{airportsQueue}}.top();}
+\DoxyCodeLine{01174\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{top}});}
+\DoxyCodeLine{01175\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{airportsQueue}}.pop();}
+\DoxyCodeLine{01176\ \ \ \ \ \}}
+\DoxyCodeLine{01177\ }
+\DoxyCodeLine{01178\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{i}}=0;\mbox{\hyperlink{class_airline}{i}}<\mbox{\hyperlink{class_airline}{min}}((\textcolor{keywordtype}{int})\mbox{\hyperlink{class_airline}{res}}.size(),\mbox{\hyperlink{class_airline}{k}});\mbox{\hyperlink{class_airline}{i}}++)\{}
+\DoxyCodeLine{01179\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{cout}}\ <<\ \mbox{\hyperlink{class_airline}{i}}+1\ <<\ \textcolor{stringliteral}{"{}.\ "{}}\ <<\ \mbox{\hyperlink{class_airline}{res}}[\mbox{\hyperlink{class_airline}{i}}]-\/>getInfo()\ <<\ \textcolor{stringliteral}{"{}:\ "{}}\ <<\ \mbox{\hyperlink{class_airline}{res}}[\mbox{\hyperlink{class_airline}{i}}]-\/>getAdj().size()+\mbox{\hyperlink{class_airline}{res}}[\mbox{\hyperlink{class_airline}{i}}]-\/>getIndegree()\ <<\ \textcolor{stringliteral}{"{}\ flights"{}}\ <<\ \mbox{\hyperlink{class_airline}{endl}};}
+\DoxyCodeLine{01180\ \ \ \ \ \}}
+\DoxyCodeLine{01181\ }
+\DoxyCodeLine{01182\ \}}
+\DoxyCodeLine{01183\ }
+\DoxyCodeLine{01184\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01185\ \mbox{\hyperlink{class_airline}{unordered\_set<T>}}\ \mbox{\hyperlink{class_graph_a3eb49f71491f80cd4b6ef86338274999}{Graph<T>::articulationPoints}}()\ \{}
+\DoxyCodeLine{01186\ \ \ \ \ \mbox{\hyperlink{class_airline}{unordered\_set<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01187\ }
+\DoxyCodeLine{01188\ \ \ \ \ \mbox{\hyperlink{class_airline}{stack<T>}}\ \mbox{\hyperlink{class_airline}{s}};}
+\DoxyCodeLine{01189\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{i}}\ =\ 1;}
+\DoxyCodeLine{01190\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)\ \{}
+\DoxyCodeLine{01191\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setLow(9999);}
+\DoxyCodeLine{01192\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setNum(9999);}
+\DoxyCodeLine{01193\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setVisited(\textcolor{keyword}{false});}
+\DoxyCodeLine{01194\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setProcessing(\textcolor{keyword}{false});}
+\DoxyCodeLine{01195\ \ \ \ \ \}}
+\DoxyCodeLine{01196\ }
+\DoxyCodeLine{01197\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{v}}\ :\ vertexSet)\ \{}
+\DoxyCodeLine{01198\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{v}}-\/>isVisited())\ \{}
+\DoxyCodeLine{01199\ \ \ \ \ \ \ \ \ \ \ \ \ dfs\_art(\ \mbox{\hyperlink{class_airline}{v}},\ \mbox{\hyperlink{class_airline}{s}},\ \mbox{\hyperlink{class_airline}{res}},\ \mbox{\hyperlink{class_airline}{i}});}
+\DoxyCodeLine{01200\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01201\ \ \ \ \ \}}
+\DoxyCodeLine{01202\ }
+\DoxyCodeLine{01203\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01204\ \}}
+\DoxyCodeLine{01205\ }
+\DoxyCodeLine{01206\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01207\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_afd28a7d32434118d30cd1ff1950a427d}{Graph<T>::dfs\_art}}(\mbox{\hyperlink{class_airline}{Vertex<T>}}\ *\mbox{\hyperlink{class_airline}{v}},\ \mbox{\hyperlink{class_airline}{stack<T>}}\ \&\mbox{\hyperlink{class_airline}{s}},\ \mbox{\hyperlink{class_airline}{unordered\_set<T>}}\ \&\mbox{\hyperlink{class_airline}{l}},\ \textcolor{keywordtype}{int}\ \&\mbox{\hyperlink{class_airline}{i}})\{}
+\DoxyCodeLine{01208\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setLow(\mbox{\hyperlink{class_airline}{i}});}
+\DoxyCodeLine{01209\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setNum(\mbox{\hyperlink{class_airline}{i}});}
+\DoxyCodeLine{01210\ \ \ \ \ \mbox{\hyperlink{class_airline}{i}}++;}
+\DoxyCodeLine{01211\ \ \ \ \ \mbox{\hyperlink{class_airline}{s}}.push(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01212\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setProcessing(\textcolor{keyword}{true});}
+\DoxyCodeLine{01213\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setVisited(\textcolor{keyword}{true});}
+\DoxyCodeLine{01214\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{child}}=0;}
+\DoxyCodeLine{01215\ }
+\DoxyCodeLine{01216\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{e}}\ :\ \mbox{\hyperlink{class_airline}{v}}-\/>getAdj())\ \{}
+\DoxyCodeLine{01217\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{w}}\ =\ \mbox{\hyperlink{class_airline}{e}}.getDest();}
+\DoxyCodeLine{01218\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{child}}++;}
+\DoxyCodeLine{01219\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{w}}-\/>isVisited())\ \{}
+\DoxyCodeLine{01220\ \ \ \ \ \ \ \ \ \ \ \ \ dfs\_art(\mbox{\hyperlink{class_airline}{w}},\ \mbox{\hyperlink{class_airline}{s}},\ \mbox{\hyperlink{class_airline}{l}},\ \mbox{\hyperlink{class_airline}{i}});}
+\DoxyCodeLine{01221\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setLow(\mbox{\hyperlink{class_airline}{min}}(\mbox{\hyperlink{class_airline}{v}}-\/>getLow(),\ \mbox{\hyperlink{class_airline}{w}}-\/>getLow()));}
+\DoxyCodeLine{01222\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{w}}-\/>getLow()>=\mbox{\hyperlink{class_airline}{v}}-\/>getNum())\{}
+\DoxyCodeLine{01223\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{v}}-\/>getNum()==1\ \&\&\ \mbox{\hyperlink{class_airline}{child}}>1)\ \mbox{\hyperlink{class_airline}{l}}.insert(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01224\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{v}}-\/>getNum()!=1)\ \mbox{\hyperlink{class_airline}{l}}.insert(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01225\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01226\ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{w}}-\/>isProcessing())\ \{}
+\DoxyCodeLine{01227\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setLow(\mbox{\hyperlink{class_airline}{min}}(\mbox{\hyperlink{class_airline}{v}}-\/>getLow(),\ \mbox{\hyperlink{class_airline}{w}}-\/>getNum()));}
+\DoxyCodeLine{01228\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01229\ \ \ \ \ \}}
+\DoxyCodeLine{01230\ \ \ \ \ \mbox{\hyperlink{class_airline}{s}}.pop();}
+\DoxyCodeLine{01231\ \ \ \ \ \mbox{\hyperlink{class_airline}{v}}-\/>setProcessing(\textcolor{keyword}{false});}
+\DoxyCodeLine{01232\ \}}
+\DoxyCodeLine{01233\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01234\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_vertex_a66109a25093d91b20262c717fb7cdba2}{Vertex<T>::differentAirlines}}()\ \{}
+\DoxyCodeLine{01235\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01236\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<string>}}\ airlines;}
+\DoxyCodeLine{01237\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{flight}}\ :\ getAdj())\ \{}
+\DoxyCodeLine{01238\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01239\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ airline\ :\ airlines)\ \{}
+\DoxyCodeLine{01240\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (airline\ ==\ \mbox{\hyperlink{class_airline}{flight}}.getAirline().\mbox{\hyperlink{class_airline_abff64c6f25e418dd11e93bb2953be9d8}{getCode}}())\ \{}
+\DoxyCodeLine{01241\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01242\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01243\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01244\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01245\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{check}})\ \{}
+\DoxyCodeLine{01246\ \ \ \ \ \ \ \ \ \ \ \ \ airlines.push\_back(\mbox{\hyperlink{class_airline}{flight}}.getAirline().\mbox{\hyperlink{class_airline_abff64c6f25e418dd11e93bb2953be9d8}{getCode}}());}
+\DoxyCodeLine{01247\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01248\ \ \ \ \ \}}
+\DoxyCodeLine{01249\ \ \ \ \ \textcolor{keywordflow}{return}\ airlines.size();}
+\DoxyCodeLine{01250\ \}}
+\DoxyCodeLine{01251\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01252\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a3c98bcb4186790c39becdf3b6dd0c856}{Vertex<T>::differentCountries}}(\mbox{\hyperlink{class_airline}{vector<string>}}\ \&\mbox{\hyperlink{class_airline}{countries}})\ \{}
+\DoxyCodeLine{01253\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01254\ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{class_airline}{Edge<T>}}\ \mbox{\hyperlink{class_airline}{flight}}:\ getAdj())\ \{}
+\DoxyCodeLine{01255\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01256\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ country:\ \mbox{\hyperlink{class_airline}{countries}})\ \{}
+\DoxyCodeLine{01257\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (country\ ==\ \mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>\mbox{\hyperlink{class_airline_ad6378cd4fc3d5a9b11ffd610bba40700}{getCountry}}())\ \{}
+\DoxyCodeLine{01258\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01259\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01260\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01261\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01262\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{check}})\ \{}
+\DoxyCodeLine{01263\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{countries}}.push\_back(\mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>\mbox{\hyperlink{class_airline_ad6378cd4fc3d5a9b11ffd610bba40700}{getCountry}}());}
+\DoxyCodeLine{01264\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01265\ \ \ \ \ \}}
+\DoxyCodeLine{01266\ \}}
+\DoxyCodeLine{01267\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01268\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_acc40b34bee412f8f24b8e56844435c22}{Graph<T>::findAirportByName}}(\mbox{\hyperlink{class_airline}{T}}\ name)\{}
+\DoxyCodeLine{01269\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01270\ \ \ \ \ \textcolor{keywordflow}{if}(name.size()==3\ \&\&\ \mbox{\hyperlink{class_airline}{isupper}}(name[0])\ \&\&\ \mbox{\hyperlink{class_airline}{isupper}}(name[1])\ \&\&\ \mbox{\hyperlink{class_airline}{isupper}}(name[2]))\{}
+\DoxyCodeLine{01271\ \ \ \ \ \ \ \ \ \textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}\ =\ findVertex(name);}
+\DoxyCodeLine{01272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{v}}!=\mbox{\hyperlink{class_airline}{NULL}})\ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01273\ \ \ \ \ \}}
+\DoxyCodeLine{01274\ \ \ \ \ \textcolor{keywordflow}{else}\{}
+\DoxyCodeLine{01275\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}:\ vertexSet)\{}
+\DoxyCodeLine{01276\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{v}}-\/>name==name)\{}
+\DoxyCodeLine{01277\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01278\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01279\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01280\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01281\ \ \ \ \ \}}
+\DoxyCodeLine{01282\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01283\ \}}
+\DoxyCodeLine{01284\ }
+\DoxyCodeLine{01285\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01286\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_a51c72604df8508f4cdd9e05c13fc3096}{Graph<T>::findAirportByCity}}(\mbox{\hyperlink{class_airline}{T}}\ city)\{}
+\DoxyCodeLine{01287\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01288\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}:vertexSet)\{}
+\DoxyCodeLine{01289\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{v}}-\/>city==city)\{}
+\DoxyCodeLine{01290\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01291\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01292\ \ \ \ \ \}}
+\DoxyCodeLine{01293\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01294\ \}}
+\DoxyCodeLine{01295\ }
+\DoxyCodeLine{01296\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01297\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_graph_a338b4dd28d2e851b63594210a4ac0e8c}{Graph<T>::findAirportByCoordinates}}(\mbox{\hyperlink{class_airline}{T}}\ latitude,\ \mbox{\hyperlink{class_airline}{T}}\ longitude)\{}
+\DoxyCodeLine{01298\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01299\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{min}}\ =\ 999999999.9;}
+\DoxyCodeLine{01300\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{lat}}=\mbox{\hyperlink{class_airline}{stod}}(latitude);}
+\DoxyCodeLine{01301\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{lon}}=\mbox{\hyperlink{class_airline}{stod}}(longitude);}
+\DoxyCodeLine{01302\ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{v}}:vertexSet)\{}
+\DoxyCodeLine{01303\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{hvrsn}}\ =\ haversine(\mbox{\hyperlink{class_airline}{lat}},\mbox{\hyperlink{class_airline}{lon}},\mbox{\hyperlink{class_airline}{v}}-\/>latitude,\mbox{\hyperlink{class_airline}{v}}-\/>longitude);}
+\DoxyCodeLine{01304\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{hvrsn}}<\mbox{\hyperlink{class_airline}{min}})\{}
+\DoxyCodeLine{01305\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.clear();}
+\DoxyCodeLine{01306\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01307\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{min}}\ =\ \mbox{\hyperlink{class_airline}{hvrsn}};}
+\DoxyCodeLine{01308\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01309\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}(\mbox{\hyperlink{class_airline}{hvrsn}}==\mbox{\hyperlink{class_airline}{min}})\{}
+\DoxyCodeLine{01310\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{v}}-\/>getInfo());}
+\DoxyCodeLine{01311\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01312\ \ \ \ \ \}}
+\DoxyCodeLine{01313\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01314\ \}}
+\DoxyCodeLine{01315\ }
+\DoxyCodeLine{01316\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01317\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_graph_a53015e8f5ce8a021f8446be54ca4e157}{Graph<T>::haversine}}(\textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{src\_lat}},\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{src\_long}},\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{dest\_lat}},\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{dest\_long}})\ \{}
+\DoxyCodeLine{01318\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{lat1}}\ =\ \mbox{\hyperlink{class_airline}{src\_lat}}\ *\ \mbox{\hyperlink{class_airline}{M\_PI}}\ /\ 180;}
+\DoxyCodeLine{01319\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{lon1}}\ =\ \mbox{\hyperlink{class_airline}{src\_long}}\ *\ \mbox{\hyperlink{class_airline}{M\_PI}}\ /\ 180;}
+\DoxyCodeLine{01320\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{lat2}}\ =\ \mbox{\hyperlink{class_airline}{dest\_lat}}\ *\ \mbox{\hyperlink{class_airline}{M\_PI}}\ /\ 180;}
+\DoxyCodeLine{01321\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{lon2}}\ =\ \mbox{\hyperlink{class_airline}{dest\_long}}\ *\ \mbox{\hyperlink{class_airline}{M\_PI}}\ /\ 180;}
+\DoxyCodeLine{01322\ }
+\DoxyCodeLine{01323\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{delta\_lat}}\ =\ \mbox{\hyperlink{class_airline}{lat2}}\ -\/\ \mbox{\hyperlink{class_airline}{lat1}};}
+\DoxyCodeLine{01324\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{delta\_lon}}\ =\ \mbox{\hyperlink{class_airline}{lon2}}\ -\/\ \mbox{\hyperlink{class_airline}{lon1}};}
+\DoxyCodeLine{01325\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{aux}}\ =\ \mbox{\hyperlink{class_airline}{pow}}(\mbox{\hyperlink{class_airline}{sin}}(\mbox{\hyperlink{class_airline}{delta\_lat}}/2),\ 2)\ +\ \mbox{\hyperlink{class_airline}{cos}}(\mbox{\hyperlink{class_airline}{lat1}})\ *\ \mbox{\hyperlink{class_airline}{cos}}(\mbox{\hyperlink{class_airline}{lat2}})\ *\ \mbox{\hyperlink{class_airline}{pow}}(\mbox{\hyperlink{class_airline}{sin}}(\mbox{\hyperlink{class_airline}{delta\_lon}}/2),\ 2);}
+\DoxyCodeLine{01326\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{c}}\ =\ 2.0\ *\ \mbox{\hyperlink{class_airline}{atan2}}(\mbox{\hyperlink{class_airline}{sqrt}}(\mbox{\hyperlink{class_airline}{aux}}),\ \mbox{\hyperlink{class_airline}{sqrt}}(1.0\ -\/\ \mbox{\hyperlink{class_airline}{aux}}));}
+\DoxyCodeLine{01327\ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{class_airline}{earth\_radius}}\ =\ 6371.0;}
+\DoxyCodeLine{01328\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{c}}\ *\ \mbox{\hyperlink{class_airline}{earth\_radius}};}
+\DoxyCodeLine{01329\ \}}
+\DoxyCodeLine{01330\ }
+\DoxyCodeLine{01331\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01332\ \mbox{\hyperlink{class_airline}{vector<vector<vector<T>}}>>\ \mbox{\hyperlink{class_graph_a03bda79aca4a1976590275d8149ebe2e}{Graph<T>::bestOption}}(\mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{s}},\ \mbox{\hyperlink{class_airline}{vector<T>}}\ \mbox{\hyperlink{class_airline}{d}})}
+\DoxyCodeLine{01333\ \{}
+\DoxyCodeLine{01334\ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<vector<vector<T>}}>>\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01335\ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{minStops}}\ =\ \mbox{\hyperlink{class_airline}{INT\_MAX}};}
+\DoxyCodeLine{01336\ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{source}}\ :\ \mbox{\hyperlink{class_airline}{s}})\ \{}
+\DoxyCodeLine{01337\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{Vertex<T>}}*\ \mbox{\hyperlink{class_airline}{src}}\ =\ findVertex(\mbox{\hyperlink{class_airline}{source}});}
+\DoxyCodeLine{01338\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{destination}}\ :\ \mbox{\hyperlink{class_airline}{d}})\ \{}
+\DoxyCodeLine{01339\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{Vertex<T>}}*\ dest=\ findVertex(\mbox{\hyperlink{class_airline}{destination}});}
+\DoxyCodeLine{01340\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}(\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{x}}\ :vertexSet)\ \mbox{\hyperlink{class_airline}{x}}-\/>setVisited(\textcolor{keyword}{false});}
+\DoxyCodeLine{01341\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<vector<T>}}>\ \mbox{\hyperlink{class_airline}{currentPath}}\ =\ \{\};}
+\DoxyCodeLine{01342\ }
+\DoxyCodeLine{01343\ \ \ \ \ \ \ \ \ \ \ \ \ std::queue<vector<vector<T>>>\ \mbox{\hyperlink{class_airline}{q}};}
+\DoxyCodeLine{01344\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.push(\{\{\textcolor{stringliteral}{"{}"{}},\mbox{\hyperlink{class_airline}{src}}-\/>getInfo(),\textcolor{stringliteral}{"{}"{}}\}\});}
+\DoxyCodeLine{01345\ }
+\DoxyCodeLine{01346\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{while}\ (!\mbox{\hyperlink{class_airline}{q}}.empty())\ \{}
+\DoxyCodeLine{01347\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{currentPath}}=\mbox{\hyperlink{class_airline}{q}}.front();}
+\DoxyCodeLine{01348\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.pop();}
+\DoxyCodeLine{01349\ }
+\DoxyCodeLine{01350\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{Vertex<T>}}*\ \mbox{\hyperlink{class_airline}{currentVertex}}\ =\ findVertex(\mbox{\hyperlink{class_airline}{currentPath}}.back()[1]);}
+\DoxyCodeLine{01351\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{currentVertex}}-\/>setVisited(\textcolor{keyword}{true});}
+\DoxyCodeLine{01352\ }
+\DoxyCodeLine{01353\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{currentVertex}}\ ==\ dest)\ \{}
+\DoxyCodeLine{01354\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{currentPath}}.size()\ <\ \mbox{\hyperlink{class_airline}{minStops}})\ \{}
+\DoxyCodeLine{01355\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{minStops}}\ =\ \mbox{\hyperlink{class_airline}{currentPath}}.size();}
+\DoxyCodeLine{01356\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{currentPath}}.erase(\mbox{\hyperlink{class_airline}{currentPath}}.begin());}
+\DoxyCodeLine{01357\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.clear();}
+\DoxyCodeLine{01358\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{currentPath}});}
+\DoxyCodeLine{01359\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dest-\/>setVisited(\textcolor{keyword}{false});}
+\DoxyCodeLine{01360\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}\ \textcolor{keywordflow}{else}\ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{currentPath}}.size()\ ==\ \mbox{\hyperlink{class_airline}{minStops}})\ \{}
+\DoxyCodeLine{01361\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{currentPath}}.erase(\mbox{\hyperlink{class_airline}{currentPath}}.begin());}
+\DoxyCodeLine{01362\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{res}}.push\_back(\mbox{\hyperlink{class_airline}{currentPath}});}
+\DoxyCodeLine{01363\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ dest-\/>setVisited(\textcolor{keyword}{false});}
+\DoxyCodeLine{01364\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01365\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01366\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{currentPath}}.size()\ <\ \mbox{\hyperlink{class_airline}{minStops}})\ \{}
+\DoxyCodeLine{01367\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \&\mbox{\hyperlink{class_airline}{edge}}:\ \mbox{\hyperlink{class_airline}{currentVertex}}-\/>getAdj())\ \{}
+\DoxyCodeLine{01368\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{Vertex<T>}}\ *\mbox{\hyperlink{class_airline}{neighbor}}\ =\ \mbox{\hyperlink{class_airline}{edge}}.getDest();}
+\DoxyCodeLine{01369\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{neighbor}}-\/>isVisited())\ \{}
+\DoxyCodeLine{01370\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vector<vector<T>}}>\ \mbox{\hyperlink{class_airline}{newPath}}\ =\ \mbox{\hyperlink{class_airline}{currentPath}};}
+\DoxyCodeLine{01371\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{newPath}}.push\_back(\{\mbox{\hyperlink{class_airline}{currentVertex}}-\/>getInfo(),\ \mbox{\hyperlink{class_airline}{neighbor}}-\/>getInfo(),\ \mbox{\hyperlink{class_airline}{edge}}.getAirline().\mbox{\hyperlink{class_airline_a479293d9ce5a0269a6bd200cffec0388}{getName}}()\});}
+\DoxyCodeLine{01372\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{q}}.push(\mbox{\hyperlink{class_airline}{newPath}});}
+\DoxyCodeLine{01373\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01374\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01375\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01376\ }
+\DoxyCodeLine{01377\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01378\ }
+\DoxyCodeLine{01379\ }
+\DoxyCodeLine{01380\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01381\ \ \ \ \ \}}
+\DoxyCodeLine{01382\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_airline}{res}};}
+\DoxyCodeLine{01383\ \}}
+\DoxyCodeLine{01384\ }
+\DoxyCodeLine{01385\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01386\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a54d3a34c3ba539e0752166bdff8c02a1}{Vertex<T>::differentCities}}(\mbox{\hyperlink{class_airline}{vector<string>}}\ \&\mbox{\hyperlink{class_airline}{cities}})\ \{}
+\DoxyCodeLine{01387\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01388\ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{class_airline}{Edge<T>}}\ \mbox{\hyperlink{class_airline}{flight}}\ :\ getAdj())\ \{}
+\DoxyCodeLine{01389\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01390\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ city\ :\ \mbox{\hyperlink{class_airline}{cities}})\ \{}
+\DoxyCodeLine{01391\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (city\ ==\ \mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>getCity())\ \{}
+\DoxyCodeLine{01392\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01393\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01394\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01395\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01396\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{check}})\ \{}
+\DoxyCodeLine{01397\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{cities}}.push\_back(\mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>getCity());}
+\DoxyCodeLine{01398\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01399\ \ \ \ \ \}}
+\DoxyCodeLine{01400\ \}}
+\DoxyCodeLine{01401\ }
+\DoxyCodeLine{01402\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01403\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_vertex_a3aabb3a752bf5e772fcf0aab45fdb8bf}{Vertex<T>::differentAirports}}(\mbox{\hyperlink{class_airline}{vector<std::string>}}\ \&\mbox{\hyperlink{class_airline}{airports}})\ \{}
+\DoxyCodeLine{01404\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01405\ \ \ \ \ \textcolor{keywordflow}{for}\ (\mbox{\hyperlink{class_airline}{Edge<T>}}\ \mbox{\hyperlink{class_airline}{flight}}\ :\ getAdj())\ \{}
+\DoxyCodeLine{01406\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{01407\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{airport}}\ :\ \mbox{\hyperlink{class_airline}{airports}})\ \{}
+\DoxyCodeLine{01408\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{airport}}\ ==\ \mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>getInfo())\ \{}
+\DoxyCodeLine{01409\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{check}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{01410\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{break};}
+\DoxyCodeLine{01411\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01412\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01413\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{check}})\ \{}
+\DoxyCodeLine{01414\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{airports}}.push\_back(\mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>getInfo());}
+\DoxyCodeLine{01415\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01416\ \ \ \ \ \}}
+\DoxyCodeLine{01417\ \}}
+\DoxyCodeLine{01418\ }
+\DoxyCodeLine{01419\ \textcolor{keyword}{template}\ <\textcolor{keyword}{class}\ T>}
+\DoxyCodeLine{01420\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_graph_a7df70eaf971501b700e1c59c0dd60b13}{Graph<T>::airportsAtDistance}}(\mbox{\hyperlink{class_airline}{Vertex<string>}}\ *\mbox{\hyperlink{class_airline}{vert}},\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_airline}{k}},\ \mbox{\hyperlink{class_airline}{vector<string>}}\ \&\mbox{\hyperlink{class_airline}{airports}},\ \mbox{\hyperlink{class_airline}{vector<string>}}\ \&\mbox{\hyperlink{class_airline}{cities}},\ \mbox{\hyperlink{class_airline}{vector<string>}}\ \&\mbox{\hyperlink{class_airline}{countries}})\ \{}
+\DoxyCodeLine{01421\ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>setVisited(\textcolor{keyword}{true});}
+\DoxyCodeLine{01422\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_airline}{k}}\ ==\ 0)\ \{}
+\DoxyCodeLine{01423\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>differentAirports(\mbox{\hyperlink{class_airline}{airports}});}
+\DoxyCodeLine{01424\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>differentCities(\mbox{\hyperlink{class_airline}{cities}});}
+\DoxyCodeLine{01425\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>differentCountries(\mbox{\hyperlink{class_airline}{countries}});}
+\DoxyCodeLine{01426\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};}
+\DoxyCodeLine{01427\ \ \ \ \ \}}
+\DoxyCodeLine{01428\ \ \ \ \ \textcolor{keywordflow}{else}\ \{}
+\DoxyCodeLine{01429\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>differentAirports(\mbox{\hyperlink{class_airline}{airports}});}
+\DoxyCodeLine{01430\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>differentCities(\mbox{\hyperlink{class_airline}{cities}});}
+\DoxyCodeLine{01431\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_airline}{vert}}-\/>differentCountries(\mbox{\hyperlink{class_airline}{countries}});}
+\DoxyCodeLine{01432\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{auto}\ \mbox{\hyperlink{class_airline}{flight}}\ :\ \mbox{\hyperlink{class_airline}{vert}}-\/>getAdj())\ \{}
+\DoxyCodeLine{01433\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_airline}{flight}}.getDest()-\/>isVisited())\ \{}
+\DoxyCodeLine{01434\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ airportsAtDistance(\mbox{\hyperlink{class_airline}{flight}}.getDest(),\ \mbox{\hyperlink{class_airline}{k}}\ -\/\ 1,\ \mbox{\hyperlink{class_airline}{airports}},\ \mbox{\hyperlink{class_airline}{cities}},\ \mbox{\hyperlink{class_airline}{countries}});}
+\DoxyCodeLine{01435\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01436\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{01437\ \ \ \ \ \}}
+\DoxyCodeLine{01438\ \}}
+\DoxyCodeLine{01439\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{/*\ GRAPH\_H\_\ */}\textcolor{preprocessor}{}}
+
+\end{DoxyCode}

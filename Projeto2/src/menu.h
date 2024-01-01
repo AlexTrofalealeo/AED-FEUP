@@ -10,6 +10,7 @@
 class Menu {
 private:
     Graph<string> graph;
+    bool filtered=false;
 public:
     /**
      * @brief Initializes the menu
@@ -24,10 +25,10 @@ public:
      */
     void bestFlightOptions();
     /**
-     * @brief Initializes the filters menu
+     * @brief Opens the filter menu
+     * @return The maximum number of airlines
      */
-    void filter();
-
+    int filter();
     /**
      * @brief Prints the error screen
      */

@@ -1,0 +1,569 @@
+\doxysection{Data\+\_\+management Class Reference}
+\hypertarget{class_data__management}{}\label{class_data__management}\index{Data\_management@{Data\_management}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_data__management_ac7c877e6827f4bcc8efda6d016df87e6}{create\+Students}} ()
+\begin{DoxyCompactList}\small\item\em Adds all students to the corresponding vector. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_ac763eb24c4b4d42d544ab84c70c1aed6}{create\+Schedules}} ()
+\begin{DoxyCompactList}\small\item\em Adds all schedules to the corresponding vector. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_a3fbff2e0cb66f97a0570464a5cc5d1c5}{create\+Classes}} ()
+\begin{DoxyCompactList}\small\item\em Adds all classes to the corresponding vector. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_aa76d5e50dd912c343e0673d9606cfda5}{load\+Changes}} ()
+\begin{DoxyCompactList}\small\item\em Loads all system changes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_af97cca46261c48b08ae2e9446c7650ae}{write\+Files}} ()
+\begin{DoxyCompactList}\small\item\em Writes all system changes. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ \mbox{\hyperlink{class_data__management_ac6a0da3c3571938064158d3d7ee0f6e3}{order\+Students\+Name}} ()
+\begin{DoxyCompactList}\small\item\em Sorts students in alphabetical order. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ \mbox{\hyperlink{class_data__management_a890a841f0b87289175dddfcf22dad6bb}{order\+Students\+Up}} ()
+\begin{DoxyCompactList}\small\item\em Sorts students by up number. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$ \mbox{\hyperlink{class_data__management_ada62781fa1c01b90c1a5c937d0f7cc22}{order\+Classes}} ()
+\begin{DoxyCompactList}\small\item\em Sorts classes by uc code and class code. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_ac55034ab829bda25525f79eec086dd06}{print\+Students}} (vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ students)
+\begin{DoxyCompactList}\small\item\em Prints all students. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_student}{Student}} \mbox{\hyperlink{class_data__management_af236a343482f9ec35e874a206d203419}{find\+Name}} (string name)
+\begin{DoxyCompactList}\small\item\em Searches in students to find one with the desired name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_student}{Student}} \mbox{\hyperlink{class_data__management_a363ca3e680ee07d7fea2ddb78ef48131}{find\+Up}} (int up)
+\begin{DoxyCompactList}\small\item\em Searches in students to find one with the desired up. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_data__management_ac76ab1ef8efbea24d4b0be32efad88f8}{find\+Pos}} (\mbox{\hyperlink{class_student}{Student}} student)
+\begin{DoxyCompactList}\small\item\em Finds the position of student in the vector students. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_data__management_a2791c51e33530a9a6ccf96cd859745ff}{find\+Pos}} (\mbox{\hyperlink{class_class}{Class}} class\+\_\+)
+\begin{DoxyCompactList}\small\item\em Finds the position of class\+\_\+ in the vector classes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_ad94e18fd168cee8e73dba707e4021c22}{update}} (\mbox{\hyperlink{class_student}{Student}} student)
+\begin{DoxyCompactList}\small\item\em Updates the \doxylink{class_student}{Student} in the vector students. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_ae5ad9f1f9752d80fcc3f996af23f8110}{update}} (\mbox{\hyperlink{class_class}{Class}} class\+\_\+, int n)
+\begin{DoxyCompactList}\small\item\em Updates the number of students in a class. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_data__management_af7a143c9705b2d98218b5da4ff38577c}{check\+Schedule\+Compatibility}} (\mbox{\hyperlink{class_class}{Class}} class\+\_\+, \mbox{\hyperlink{class_student}{Student}} student)
+\begin{DoxyCompactList}\small\item\em Checks availability for a \doxylink{class_student}{Student} in a \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_data__management_ac16fd4519f58ea9f900a0a504fe114d1}{check\+Class\+Balance}} (\mbox{\hyperlink{class_class}{Class}} class\+\_\+)
+\begin{DoxyCompactList}\small\item\em Checks balance between all classes of the uc of class. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$ \mbox{\hyperlink{class_data__management_a3a02713183f44f288badbe5f879ffdd7}{get\+Available\+Classes}} (string uc, \mbox{\hyperlink{class_student}{Student}} student)
+\begin{DoxyCompactList}\small\item\em Gives a vector with all compatible classes for student in a certain uc. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ \mbox{\hyperlink{class_data__management_a0a4769c08aaffb0b8462b4a603bc4074}{order\+Schedule}} (vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ schedule)
+\begin{DoxyCompactList}\small\item\em Orders a vector of schedules based on weekday and then by starting hour. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ \mbox{\hyperlink{class_data__management_a5c0c03589a28dc5a59e813e0e7259180}{find\+Class\+Schedule}} (\mbox{\hyperlink{class_class}{Class}} class\+\_\+)
+\begin{DoxyCompactList}\small\item\em Creates the schedule of a certain class. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ \mbox{\hyperlink{class_data__management_af19099c7d662084511875632733a0ca0}{find\+Uc\+Class\+Schedule}} (\mbox{\hyperlink{class_class}{Class}} class\+\_\+)
+\begin{DoxyCompactList}\small\item\em Creates the schedule of a certain class. \end{DoxyCompactList}\item 
+vector$<$ vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ $>$ \mbox{\hyperlink{class_data__management_ac546776ce2931bee259d90def782bbfa}{student\+Schedule}} (\mbox{\hyperlink{class_student}{Student}} student)
+\begin{DoxyCompactList}\small\item\em Gives the schedule of a certain student. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_a23a6289d1f7b639e9400bb1b6c7b4b5e}{print\+Classes}} (vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$ classes)
+\begin{DoxyCompactList}\small\item\em Prints a vector of classes. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_af1fac3658d1c6b871a7ac76643aa2590}{print\+Schedules}} (vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ schedules)
+\begin{DoxyCompactList}\small\item\em Prints a vector of schedules. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_a7c5e9c846e8bad4253e80797d239e71b}{print\+Schedule}} (vector$<$ vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ $>$ schedule)
+\begin{DoxyCompactList}\small\item\em Prints a \doxylink{class_schedule}{Schedule} of a student. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_class}{Class}} \mbox{\hyperlink{class_data__management_a0e0537a27400c8b3bd65e956db43f54d}{find\+Class}} (string class\+Code)
+\begin{DoxyCompactList}\small\item\em Finds a class based on the class code. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_data__management_aa4153a451926dd82c3bc643444ec03e1}{print\+Schedule}} (vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ schedule)
+\begin{DoxyCompactList}\small\item\em Prints a vector of schedules. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ \mbox{\hyperlink{class_data__management_a239ac32b2ca1b5ca7af6a5f0afb038b0}{students\+In\+Class}} (string class\+Name)
+\begin{DoxyCompactList}\small\item\em Gives a vector with all students in a certain class. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ \mbox{\hyperlink{class_data__management_a787cd4a437b183c4c16bff687d32abdd}{students\+In\+Uc}} (string uc\+Name)
+\begin{DoxyCompactList}\small\item\em Gives a vector with all students in a certain uc. \end{DoxyCompactList}\item 
+vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ \mbox{\hyperlink{class_data__management_a86a21d40d7bb70264ef5dc92f36c42ce}{students\+In\+Year}} (char year)
+\begin{DoxyCompactList}\small\item\em Gives a vector with all students in a certain year. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_data__management_a5db4b4bdad597b3c4d1579790381265d}\label{class_data__management_a5db4b4bdad597b3c4d1579790381265d} 
+std\+::vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ {\bfseries schedules}
+\item 
+\Hypertarget{class_data__management_ac62e2e8718152bb55af4e97e360c809c}\label{class_data__management_ac62e2e8718152bb55af4e97e360c809c} 
+std\+::vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ {\bfseries students}
+\item 
+\Hypertarget{class_data__management_a13a6b552f25205c3621a6b52ba7d605f}\label{class_data__management_a13a6b552f25205c3621a6b52ba7d605f} 
+std\+::vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$ {\bfseries classes}
+\item 
+\Hypertarget{class_data__management_a0cafbeec3be4b3076386818fc98653f8}\label{class_data__management_a0cafbeec3be4b3076386818fc98653f8} 
+stack$<$ vector$<$ string $>$ $>$ {\bfseries changes}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_data__management_ac16fd4519f58ea9f900a0a504fe114d1}\label{class_data__management_ac16fd4519f58ea9f900a0a504fe114d1} 
+\index{Data\_management@{Data\_management}!checkClassBalance@{checkClassBalance}}
+\index{checkClassBalance@{checkClassBalance}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{checkClassBalance()}{checkClassBalance()}}
+{\footnotesize\ttfamily bool Data\+\_\+management\+::check\+Class\+Balance (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}}}]{class\+\_\+ }\end{DoxyParamCaption})}
+
+
+
+Checks balance between all classes of the uc of class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class whose uc is being checked \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the difference between class and others in the same uc is lower than 3, false otherwise
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_af7a143c9705b2d98218b5da4ff38577c}\label{class_data__management_af7a143c9705b2d98218b5da4ff38577c} 
+\index{Data\_management@{Data\_management}!checkScheduleCompatibility@{checkScheduleCompatibility}}
+\index{checkScheduleCompatibility@{checkScheduleCompatibility}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{checkScheduleCompatibility()}{checkScheduleCompatibility()}}
+{\footnotesize\ttfamily bool Data\+\_\+management\+::check\+Schedule\+Compatibility (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}}}]{class\+\_\+,  }\item[{\mbox{\hyperlink{class_student}{Student}}}]{student }\end{DoxyParamCaption})}
+
+
+
+Checks availability for a \doxylink{class_student}{Student} in a \doxylink{class_class}{Class}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The \doxylink{class_class}{Class} to be checked \\
+\hline
+{\em student} & The \doxylink{class_student}{Student} to be checked \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if compatible, false otherwise
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a3fbff2e0cb66f97a0570464a5cc5d1c5}\label{class_data__management_a3fbff2e0cb66f97a0570464a5cc5d1c5} 
+\index{Data\_management@{Data\_management}!createClasses@{createClasses}}
+\index{createClasses@{createClasses}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{createClasses()}{createClasses()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::create\+Classes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Adds all classes to the corresponding vector. 
+
+Reads all the classes from the input files and adds them to classes
+
+This function has a time complexity of O(n\texorpdfstring{$^\wedge$}{\string^}2) \Hypertarget{class_data__management_ac763eb24c4b4d42d544ab84c70c1aed6}\label{class_data__management_ac763eb24c4b4d42d544ab84c70c1aed6} 
+\index{Data\_management@{Data\_management}!createSchedules@{createSchedules}}
+\index{createSchedules@{createSchedules}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{createSchedules()}{createSchedules()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::create\+Schedules (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Adds all schedules to the corresponding vector. 
+
+Reads all the schedules from the input files and adds them to schedules
+
+This function has a time complexity of O(n\texorpdfstring{$^\wedge$}{\string^}2) \Hypertarget{class_data__management_ac7c877e6827f4bcc8efda6d016df87e6}\label{class_data__management_ac7c877e6827f4bcc8efda6d016df87e6} 
+\index{Data\_management@{Data\_management}!createStudents@{createStudents}}
+\index{createStudents@{createStudents}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{createStudents()}{createStudents()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::create\+Students (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Adds all students to the corresponding vector. 
+
+Reads all the students from the input files and adds them to students
+
+This function has a time complexity of O(n\texorpdfstring{$^\wedge$}{\string^}2) \Hypertarget{class_data__management_a0e0537a27400c8b3bd65e956db43f54d}\label{class_data__management_a0e0537a27400c8b3bd65e956db43f54d} 
+\index{Data\_management@{Data\_management}!findClass@{findClass}}
+\index{findClass@{findClass}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findClass()}{findClass()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_class}{Class}} Data\+\_\+management\+::find\+Class (\begin{DoxyParamCaption}\item[{string}]{class\+Code }\end{DoxyParamCaption})}
+
+
+
+Finds a class based on the class code. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+Code} & The class code which will be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The \doxylink{class_class}{Class} with the desired class code
+\end{DoxyReturn}
+This function has a time complexity of O(log n) \Hypertarget{class_data__management_a5c0c03589a28dc5a59e813e0e7259180}\label{class_data__management_a5c0c03589a28dc5a59e813e0e7259180} 
+\index{Data\_management@{Data\_management}!findClassSchedule@{findClassSchedule}}
+\index{findClassSchedule@{findClassSchedule}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findClassSchedule()}{findClassSchedule()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ Data\+\_\+management\+::find\+Class\+Schedule (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}}}]{class\+\_\+ }\end{DoxyParamCaption})}
+
+
+
+Creates the schedule of a certain class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class whose schedule will be created \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with the schedules of the class
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_af236a343482f9ec35e874a206d203419}\label{class_data__management_af236a343482f9ec35e874a206d203419} 
+\index{Data\_management@{Data\_management}!findName@{findName}}
+\index{findName@{findName}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findName()}{findName()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_student}{Student}} Data\+\_\+management\+::find\+Name (\begin{DoxyParamCaption}\item[{string}]{name }\end{DoxyParamCaption})}
+
+
+
+Searches in students to find one with the desired name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The name to be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The student with the desired name
+\end{DoxyReturn}
+This function has a time complexity of O(log n) \Hypertarget{class_data__management_a2791c51e33530a9a6ccf96cd859745ff}\label{class_data__management_a2791c51e33530a9a6ccf96cd859745ff} 
+\index{Data\_management@{Data\_management}!findPos@{findPos}}
+\index{findPos@{findPos}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findPos()}{findPos()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily int Data\+\_\+management\+::find\+Pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}}}]{class\+\_\+ }\end{DoxyParamCaption})}
+
+
+
+Finds the position of class\+\_\+ in the vector classes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The position of class in classes, -\/1 if not found
+\end{DoxyReturn}
+This function has a time complexity of O(log n) \Hypertarget{class_data__management_ac76ab1ef8efbea24d4b0be32efad88f8}\label{class_data__management_ac76ab1ef8efbea24d4b0be32efad88f8} 
+\index{Data\_management@{Data\_management}!findPos@{findPos}}
+\index{findPos@{findPos}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findPos()}{findPos()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily int Data\+\_\+management\+::find\+Pos (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_student}{Student}}}]{student }\end{DoxyParamCaption})}
+
+
+
+Finds the position of student in the vector students. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em student} & The student to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The position of student in students, -\/1 if not found
+\end{DoxyReturn}
+This function has a time complexity of O(log n) \Hypertarget{class_data__management_af19099c7d662084511875632733a0ca0}\label{class_data__management_af19099c7d662084511875632733a0ca0} 
+\index{Data\_management@{Data\_management}!findUcClassSchedule@{findUcClassSchedule}}
+\index{findUcClassSchedule@{findUcClassSchedule}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findUcClassSchedule()}{findUcClassSchedule()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ Data\+\_\+management\+::find\+Uc\+Class\+Schedule (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}}}]{class\+\_\+ }\end{DoxyParamCaption})}
+
+
+
+Creates the schedule of a certain class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class whose schedule will be created \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with the schedules of the class
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a363ca3e680ee07d7fea2ddb78ef48131}\label{class_data__management_a363ca3e680ee07d7fea2ddb78ef48131} 
+\index{Data\_management@{Data\_management}!findUp@{findUp}}
+\index{findUp@{findUp}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{findUp()}{findUp()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_student}{Student}} Data\+\_\+management\+::find\+Up (\begin{DoxyParamCaption}\item[{int}]{up }\end{DoxyParamCaption})}
+
+
+
+Searches in students to find one with the desired up. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em up} & The up to be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The student with the desired up
+\end{DoxyReturn}
+This function has a time complexity of O(log n) \Hypertarget{class_data__management_a3a02713183f44f288badbe5f879ffdd7}\label{class_data__management_a3a02713183f44f288badbe5f879ffdd7} 
+\index{Data\_management@{Data\_management}!getAvailableClasses@{getAvailableClasses}}
+\index{getAvailableClasses@{getAvailableClasses}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{getAvailableClasses()}{getAvailableClasses()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$ Data\+\_\+management\+::get\+Available\+Classes (\begin{DoxyParamCaption}\item[{string}]{uc,  }\item[{\mbox{\hyperlink{class_student}{Student}}}]{student }\end{DoxyParamCaption})}
+
+
+
+Gives a vector with all compatible classes for student in a certain uc. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em uc} & The uc to be checked \\
+\hline
+{\em student} & The student to be checked \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with all compatible classes
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_aa76d5e50dd912c343e0673d9606cfda5}\label{class_data__management_aa76d5e50dd912c343e0673d9606cfda5} 
+\index{Data\_management@{Data\_management}!loadChanges@{loadChanges}}
+\index{loadChanges@{loadChanges}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{loadChanges()}{loadChanges()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::load\+Changes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Loads all system changes. 
+
+Reads all the changes from a previously created file with all changes made to the system and stores in changes
+
+This function has a time complexity of O(n\texorpdfstring{$^\wedge$}{\string^}2) \Hypertarget{class_data__management_ada62781fa1c01b90c1a5c937d0f7cc22}\label{class_data__management_ada62781fa1c01b90c1a5c937d0f7cc22} 
+\index{Data\_management@{Data\_management}!orderClasses@{orderClasses}}
+\index{orderClasses@{orderClasses}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{orderClasses()}{orderClasses()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$ Data\+\_\+management\+::order\+Classes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sorts classes by uc code and class code. 
+
+\begin{DoxyReturn}{Returns}
+Vector with classes ordered by uc code first and class code after
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a0a4769c08aaffb0b8462b4a603bc4074}\label{class_data__management_a0a4769c08aaffb0b8462b4a603bc4074} 
+\index{Data\_management@{Data\_management}!orderSchedule@{orderSchedule}}
+\index{orderSchedule@{orderSchedule}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{orderSchedule()}{orderSchedule()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ Data\+\_\+management\+::order\+Schedule (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$}]{schedule }\end{DoxyParamCaption})}
+
+
+
+Orders a vector of schedules based on weekday and then by starting hour. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em schedule} & The vector that will be ordered \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with the schedules ordered by weekday first and starting hour second
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_ac6a0da3c3571938064158d3d7ee0f6e3}\label{class_data__management_ac6a0da3c3571938064158d3d7ee0f6e3} 
+\index{Data\_management@{Data\_management}!orderStudentsName@{orderStudentsName}}
+\index{orderStudentsName@{orderStudentsName}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{orderStudentsName()}{orderStudentsName()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ Data\+\_\+management\+::order\+Students\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sorts students in alphabetical order. 
+
+\begin{DoxyReturn}{Returns}
+Vector with students ordered by name
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a890a841f0b87289175dddfcf22dad6bb}\label{class_data__management_a890a841f0b87289175dddfcf22dad6bb} 
+\index{Data\_management@{Data\_management}!orderStudentsUp@{orderStudentsUp}}
+\index{orderStudentsUp@{orderStudentsUp}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{orderStudentsUp()}{orderStudentsUp()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ Data\+\_\+management\+::order\+Students\+Up (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Sorts students by up number. 
+
+\begin{DoxyReturn}{Returns}
+Vector with students ordered by up
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a23a6289d1f7b639e9400bb1b6c7b4b5e}\label{class_data__management_a23a6289d1f7b639e9400bb1b6c7b4b5e} 
+\index{Data\_management@{Data\_management}!printClasses@{printClasses}}
+\index{printClasses@{printClasses}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{printClasses()}{printClasses()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::print\+Classes (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{class_class}{Class}} $>$}]{classes }\end{DoxyParamCaption})}
+
+
+
+Prints a vector of classes. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em classes} & The vector of classes that will be printed\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_aa4153a451926dd82c3bc643444ec03e1}\label{class_data__management_aa4153a451926dd82c3bc643444ec03e1} 
+\index{Data\_management@{Data\_management}!printSchedule@{printSchedule}}
+\index{printSchedule@{printSchedule}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{printSchedule()}{printSchedule()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::print\+Schedule (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$}]{schedule }\end{DoxyParamCaption})}
+
+
+
+Prints a vector of schedules. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em schedule} & The vector of schedules to be printed\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a7c5e9c846e8bad4253e80797d239e71b}\label{class_data__management_a7c5e9c846e8bad4253e80797d239e71b} 
+\index{Data\_management@{Data\_management}!printSchedule@{printSchedule}}
+\index{printSchedule@{printSchedule}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{printSchedule()}{printSchedule()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::print\+Schedule (\begin{DoxyParamCaption}\item[{vector$<$ vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ $>$}]{schedule }\end{DoxyParamCaption})}
+
+
+
+Prints a \doxylink{class_schedule}{Schedule} of a student. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em schedule} & The vector of vectors of schedules that will be printed\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_af1fac3658d1c6b871a7ac76643aa2590}\label{class_data__management_af1fac3658d1c6b871a7ac76643aa2590} 
+\index{Data\_management@{Data\_management}!printSchedules@{printSchedules}}
+\index{printSchedules@{printSchedules}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{printSchedules()}{printSchedules()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::print\+Schedules (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$}]{schedules }\end{DoxyParamCaption})}
+
+
+
+Prints a vector of schedules. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em schedules} & The vector of schedules that will be printed\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_ac55034ab829bda25525f79eec086dd06}\label{class_data__management_ac55034ab829bda25525f79eec086dd06} 
+\index{Data\_management@{Data\_management}!printStudents@{printStudents}}
+\index{printStudents@{printStudents}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{printStudents()}{printStudents()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::print\+Students (\begin{DoxyParamCaption}\item[{vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$}]{students }\end{DoxyParamCaption})}
+
+
+
+Prints all students. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em students} & Vector with all students to print\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_ac546776ce2931bee259d90def782bbfa}\label{class_data__management_ac546776ce2931bee259d90def782bbfa} 
+\index{Data\_management@{Data\_management}!studentSchedule@{studentSchedule}}
+\index{studentSchedule@{studentSchedule}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{studentSchedule()}{studentSchedule()}}
+{\footnotesize\ttfamily vector$<$ vector$<$ \mbox{\hyperlink{class_schedule}{Schedule}} $>$ $>$ Data\+\_\+management\+::student\+Schedule (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_student}{Student}}}]{student }\end{DoxyParamCaption})}
+
+
+
+Gives the schedule of a certain student. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em student} & The student whose schedule will be created \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector with 5 vectors, 1 for each day of the week, with the respective Schedules
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a239ac32b2ca1b5ca7af6a5f0afb038b0}\label{class_data__management_a239ac32b2ca1b5ca7af6a5f0afb038b0} 
+\index{Data\_management@{Data\_management}!studentsInClass@{studentsInClass}}
+\index{studentsInClass@{studentsInClass}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{studentsInClass()}{studentsInClass()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ Data\+\_\+management\+::students\+In\+Class (\begin{DoxyParamCaption}\item[{string}]{class\+Name }\end{DoxyParamCaption})}
+
+
+
+Gives a vector with all students in a certain class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+Name} & The class code to be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with all the students in the desired class
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a787cd4a437b183c4c16bff687d32abdd}\label{class_data__management_a787cd4a437b183c4c16bff687d32abdd} 
+\index{Data\_management@{Data\_management}!studentsInUc@{studentsInUc}}
+\index{studentsInUc@{studentsInUc}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{studentsInUc()}{studentsInUc()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ Data\+\_\+management\+::students\+In\+Uc (\begin{DoxyParamCaption}\item[{string}]{uc\+Name }\end{DoxyParamCaption})}
+
+
+
+Gives a vector with all students in a certain uc. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em uc\+Name} & The uc code to be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with all the students in the desired uc
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_a86a21d40d7bb70264ef5dc92f36c42ce}\label{class_data__management_a86a21d40d7bb70264ef5dc92f36c42ce} 
+\index{Data\_management@{Data\_management}!studentsInYear@{studentsInYear}}
+\index{studentsInYear@{studentsInYear}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{studentsInYear()}{studentsInYear()}}
+{\footnotesize\ttfamily vector$<$ \mbox{\hyperlink{class_student}{Student}} $>$ Data\+\_\+management\+::students\+In\+Year (\begin{DoxyParamCaption}\item[{char}]{year }\end{DoxyParamCaption})}
+
+
+
+Gives a vector with all students in a certain year. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em year} & The class code to be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with all the students in the desired year
+\end{DoxyReturn}
+This function has a time complexity of O(n) \Hypertarget{class_data__management_ae5ad9f1f9752d80fcc3f996af23f8110}\label{class_data__management_ae5ad9f1f9752d80fcc3f996af23f8110} 
+\index{Data\_management@{Data\_management}!update@{update}}
+\index{update@{update}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}}}]{class\+\_\+,  }\item[{int}]{n }\end{DoxyParamCaption})}
+
+
+
+Updates the number of students in a class. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class to be updated \\
+\hline
+{\em n} & The difference in number of students between after and before the update\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(1) \Hypertarget{class_data__management_ad94e18fd168cee8e73dba707e4021c22}\label{class_data__management_ad94e18fd168cee8e73dba707e4021c22} 
+\index{Data\_management@{Data\_management}!update@{update}}
+\index{update@{update}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_student}{Student}}}]{student }\end{DoxyParamCaption})}
+
+
+
+Updates the \doxylink{class_student}{Student} in the vector students. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em student} & The \doxylink{class_student}{Student} to be updated\\
+\hline
+\end{DoxyParams}
+This function has a time complexity of O(1) \Hypertarget{class_data__management_af97cca46261c48b08ae2e9446c7650ae}\label{class_data__management_af97cca46261c48b08ae2e9446c7650ae} 
+\index{Data\_management@{Data\_management}!writeFiles@{writeFiles}}
+\index{writeFiles@{writeFiles}!Data\_management@{Data\_management}}
+\doxysubsubsection{\texorpdfstring{writeFiles()}{writeFiles()}}
+{\footnotesize\ttfamily void Data\+\_\+management\+::write\+Files (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Writes all system changes. 
+
+Writes all the changes made to the system in files
+
+This function has a time complexity of O(n\texorpdfstring{$^\wedge$}{\string^}2) 
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/pedro/\+CLion\+Projects/\+AEDprojects/\+Projeto1/src/data\+\_\+management.\+h\item 
+C\+:/\+Users/pedro/\+CLion\+Projects/\+AEDprojects/\+Projeto1/src/data\+\_\+management.\+cpp\end{DoxyCompactItemize}

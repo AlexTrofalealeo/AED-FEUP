@@ -1,0 +1,187 @@
+\doxysection{Class Class Reference}
+\hypertarget{class_class}{}\label{class_class}\index{Class@{Class}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_class_a1bd42fe81218eb8e80dc5c24b83876a4}{Class}} (std\+::string uc\+Code, std\+::string class\+Code)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_class_a9f6e16bf011081f9e2a805da288929ff}{get\+Uc\+Code}} () const
+\begin{DoxyCompactList}\small\item\em Getter for the uc code of the \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_class_ad874ea4ad6b5788d3ef79ad3bb940383}{set\+Uc\+Code}} (std\+::string \&uc\+Code)
+\begin{DoxyCompactList}\small\item\em Setter for the uc code of the \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_class_ab288e918b9e1c46f6a912207979f5ad2}{get\+Class\+Code}} () const
+\begin{DoxyCompactList}\small\item\em Getter for the class code of the \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_class_adf029539740399a6db908583eaefd657}{set\+Class\+Code}} (std\+::string \&class\+Code)
+\begin{DoxyCompactList}\small\item\em Setter for the class code of the \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_class_afd2b0cba32731146d0e0cb571aee5445}{add\+Num\+Of\+Students}} (int num)
+\begin{DoxyCompactList}\small\item\em Adds n students to the num\+Of\+Students. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_class_acb46a2191577cb391b86211fa7dc2211}{check\+Vacancy}} () const
+\begin{DoxyCompactList}\small\item\em Checks if \doxylink{class_class}{Class} is available for new students. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_class_ae5b6beff65b223a69ce8734c78c3c8e3}{get\+Num\+Of\+Students}} () const
+\begin{DoxyCompactList}\small\item\em Getter for the number of students code enrolled in \doxylink{class_class}{Class}. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_class_abb156bdd675fbaab24ad4a213041a204}{operator==}} (const \mbox{\hyperlink{class_class}{Class}} \&class\+\_\+) const
+\begin{DoxyCompactList}\small\item\em Overloaded operator for equality comparison of Students. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_class_a804de9d446e86b1dd8de3974d0a660b9}{operator$<$}} (const \mbox{\hyperlink{class_class}{Class}} \&class\+\_\+) const
+\begin{DoxyCompactList}\small\item\em Overloaded operator for comparison of \doxylink{class_class}{Class}. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_class_a1bd42fe81218eb8e80dc5c24b83876a4}\label{class_class_a1bd42fe81218eb8e80dc5c24b83876a4} 
+\index{Class@{Class}!Class@{Class}}
+\index{Class@{Class}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{Class()}{Class()}}
+{\footnotesize\ttfamily Class\+::\+Class (\begin{DoxyParamCaption}\item[{std\+::string}]{uc\+Code,  }\item[{std\+::string}]{class\+Code }\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_class}{Class}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em uc\+Code} & The uc code the \doxylink{class_class}{Class} will have \\
+\hline
+{\em class\+Code} & The class code the \doxylink{class_class}{Class} will have \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_class_afd2b0cba32731146d0e0cb571aee5445}\label{class_class_afd2b0cba32731146d0e0cb571aee5445} 
+\index{Class@{Class}!addNumOfStudents@{addNumOfStudents}}
+\index{addNumOfStudents@{addNumOfStudents}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{addNumOfStudents()}{addNumOfStudents()}}
+{\footnotesize\ttfamily void Class\+::add\+Num\+Of\+Students (\begin{DoxyParamCaption}\item[{int}]{num }\end{DoxyParamCaption})}
+
+
+
+Adds n students to the num\+Of\+Students. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em num} & Number of students being added to \doxylink{class_class}{Class} \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_class_acb46a2191577cb391b86211fa7dc2211}\label{class_class_acb46a2191577cb391b86211fa7dc2211} 
+\index{Class@{Class}!checkVacancy@{checkVacancy}}
+\index{checkVacancy@{checkVacancy}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{checkVacancy()}{checkVacancy()}}
+{\footnotesize\ttfamily bool Class\+::check\+Vacancy (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Checks if \doxylink{class_class}{Class} is available for new students. 
+
+\begin{DoxyReturn}{Returns}
+True if num\+Of\+Students lower than 30, else true 
+\end{DoxyReturn}
+\Hypertarget{class_class_ab288e918b9e1c46f6a912207979f5ad2}\label{class_class_ab288e918b9e1c46f6a912207979f5ad2} 
+\index{Class@{Class}!getClassCode@{getClassCode}}
+\index{getClassCode@{getClassCode}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{getClassCode()}{getClassCode()}}
+{\footnotesize\ttfamily std\+::string Class\+::get\+Class\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Getter for the class code of the \doxylink{class_class}{Class}. 
+
+\begin{DoxyReturn}{Returns}
+The class code of the \doxylink{class_class}{Class} 
+\end{DoxyReturn}
+\Hypertarget{class_class_ae5b6beff65b223a69ce8734c78c3c8e3}\label{class_class_ae5b6beff65b223a69ce8734c78c3c8e3} 
+\index{Class@{Class}!getNumOfStudents@{getNumOfStudents}}
+\index{getNumOfStudents@{getNumOfStudents}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{getNumOfStudents()}{getNumOfStudents()}}
+{\footnotesize\ttfamily int Class\+::get\+Num\+Of\+Students (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Getter for the number of students code enrolled in \doxylink{class_class}{Class}. 
+
+\begin{DoxyReturn}{Returns}
+The number of students enrolled in \doxylink{class_class}{Class} 
+\end{DoxyReturn}
+\Hypertarget{class_class_a9f6e16bf011081f9e2a805da288929ff}\label{class_class_a9f6e16bf011081f9e2a805da288929ff} 
+\index{Class@{Class}!getUcCode@{getUcCode}}
+\index{getUcCode@{getUcCode}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{getUcCode()}{getUcCode()}}
+{\footnotesize\ttfamily std\+::string Class\+::get\+Uc\+Code (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Getter for the uc code of the \doxylink{class_class}{Class}. 
+
+\begin{DoxyReturn}{Returns}
+The uc code of the \doxylink{class_class}{Class} 
+\end{DoxyReturn}
+\Hypertarget{class_class_a804de9d446e86b1dd8de3974d0a660b9}\label{class_class_a804de9d446e86b1dd8de3974d0a660b9} 
+\index{Class@{Class}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily bool Class\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_class}{Class}} \&}]{class\+\_\+ }\end{DoxyParamCaption}) const}
+
+
+
+Overloaded operator for comparison of \doxylink{class_class}{Class}. 
+
+Compares Classes based on their uc codes first, and by class codes second 
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class being compared to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the uc code is lower, if equal returns true of the class code, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_class_abb156bdd675fbaab24ad4a213041a204}\label{class_class_abb156bdd675fbaab24ad4a213041a204} 
+\index{Class@{Class}!operator==@{operator==}}
+\index{operator==@{operator==}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily bool Class\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_class}{Class}} \&}]{class\+\_\+ }\end{DoxyParamCaption}) const}
+
+
+
+Overloaded operator for equality comparison of Students. 
+
+Compares Students based on their up numbers 
+\begin{DoxyParams}{Parameters}
+{\em other} & The student being compared to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the Classes\textquotesingle{} uc code and class code are equal, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_class_adf029539740399a6db908583eaefd657}\label{class_class_adf029539740399a6db908583eaefd657} 
+\index{Class@{Class}!setClassCode@{setClassCode}}
+\index{setClassCode@{setClassCode}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{setClassCode()}{setClassCode()}}
+{\footnotesize\ttfamily void Class\+::set\+Class\+Code (\begin{DoxyParamCaption}\item[{std\+::string \&}]{class\+Code }\end{DoxyParamCaption})}
+
+
+
+Setter for the class code of the \doxylink{class_class}{Class}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+Code} & The class code that the \doxylink{class_class}{Class} will be set to \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_class_ad874ea4ad6b5788d3ef79ad3bb940383}\label{class_class_ad874ea4ad6b5788d3ef79ad3bb940383} 
+\index{Class@{Class}!setUcCode@{setUcCode}}
+\index{setUcCode@{setUcCode}!Class@{Class}}
+\doxysubsubsection{\texorpdfstring{setUcCode()}{setUcCode()}}
+{\footnotesize\ttfamily void Class\+::set\+Uc\+Code (\begin{DoxyParamCaption}\item[{std\+::string \&}]{uc\+Code }\end{DoxyParamCaption})}
+
+
+
+Setter for the uc code of the \doxylink{class_class}{Class}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em uc\+Code} & The uc code that the \doxylink{class_class}{Class} will be set to \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/pedro/\+CLion\+Projects/\+AEDprojects/\+Projeto1/src/class.\+h\item 
+C\+:/\+Users/pedro/\+CLion\+Projects/\+AEDprojects/\+Projeto1/src/class.\+cpp\end{DoxyCompactItemize}

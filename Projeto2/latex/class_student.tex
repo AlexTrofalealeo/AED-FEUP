@@ -1,0 +1,248 @@
+\doxysection{Student Class Reference}
+\hypertarget{class_student}{}\label{class_student}\index{Student@{Student}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_student_a4a610217b148a8a26a054f61f32bb598}{Student}} (int up, std\+::string name)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_student}{Student}. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_student_aec96339d520567089a553d09af8b4f1d}{get\+Up}} () const
+\begin{DoxyCompactList}\small\item\em Getter for the student\textquotesingle{}s up. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_student_ad2da99c954c6288900665ffae438f5df}{set\+Up}} (int up)
+\begin{DoxyCompactList}\small\item\em Setter for the student\textquotesingle{}s up. \end{DoxyCompactList}\item 
+std\+::string \mbox{\hyperlink{class_student_af2b671e64af8a240f59652414a8b8047}{get\+Name}} () const
+\begin{DoxyCompactList}\small\item\em Getter for the student\textquotesingle{}s name. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_student_ab86045bcd30ae50f1dcbcaadff147316}{set\+Name}} (std\+::string \&name)
+\begin{DoxyCompactList}\small\item\em Setter for the student\textquotesingle{}s name. \end{DoxyCompactList}\item 
+std\+::list$<$ \mbox{\hyperlink{class_class}{Class}} $>$ \mbox{\hyperlink{class_student_a600fbaa1084747313f9bc3ea6c5235b9}{get\+Classes}} () const
+\begin{DoxyCompactList}\small\item\em Getter for the student\textquotesingle{}s class list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_student_a8663e53222ff3a555abd9fc41c862875}{add\+Class}} (\mbox{\hyperlink{class_class}{Class}} \&class\+\_\+)
+\begin{DoxyCompactList}\small\item\em Adds a class to the student\textquotesingle{}s class list. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_student_a898741007ae628b81762dc09cf7344bb}{remove\+Class}} (\mbox{\hyperlink{class_class}{Class}} \&class\+\_\+)
+\begin{DoxyCompactList}\small\item\em Removes a class to the student\textquotesingle{}s class list. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_class}{Class}} \mbox{\hyperlink{class_student_a545662c5d8204e616cadfe6d372d1ad0}{search\+By\+Uc}} (const std\+::string \&uc) const
+\begin{DoxyCompactList}\small\item\em Searches for the class of a uc where the \doxylink{class_student}{Student} is enrolled. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_student_a9fa16bcc2db2fa13a47e729b6dbc7ab3}{operator==}} (const \mbox{\hyperlink{class_student}{Student}} \&student) const
+\begin{DoxyCompactList}\small\item\em Overloaded operator for equality comparison of Students. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_student_a44b0dc0efbc95f687706f28363e897db}{operator$<$}} (const \mbox{\hyperlink{class_student}{Student}} \&other) const
+\begin{DoxyCompactList}\small\item\em Overloaded operator for comparison of Students. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_student_a08b9bbf807f1333b72f371d556ff1fc2}{Student}} (int up, std\+::string \&name, std\+::list$<$ \mbox{\hyperlink{class_class}{Class}} $>$ \&classes)
+\begin{DoxyCompactList}\small\item\em Constructor for \doxylink{class_student}{Student}. \end{DoxyCompactList}\item 
+\Hypertarget{class_student_a78e0a36e97d117f12bd1879ca7e5cf9c}\label{class_student_a78e0a36e97d117f12bd1879ca7e5cf9c} 
+void {\bfseries print} ()
+\begin{DoxyCompactList}\small\item\em Prints the \doxylink{class_student}{Student}\textquotesingle{}s name, up and classes. \end{DoxyCompactList}\item 
+int \mbox{\hyperlink{class_student_a4650ce6858180e39812dea028413fc1b}{number\+Ucs}} ()
+\begin{DoxyCompactList}\small\item\em Number of ucs that \doxylink{class_student}{Student} is enrolled in. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_student_a4a610217b148a8a26a054f61f32bb598}\label{class_student_a4a610217b148a8a26a054f61f32bb598} 
+\index{Student@{Student}!Student@{Student}}
+\index{Student@{Student}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{Student()}{Student()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily Student\+::\+Student (\begin{DoxyParamCaption}\item[{int}]{up,  }\item[{std\+::string}]{name }\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_student}{Student}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em up} & The up code that the variable will have \\
+\hline
+{\em name} & The name that the variable will have \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_student_a08b9bbf807f1333b72f371d556ff1fc2}\label{class_student_a08b9bbf807f1333b72f371d556ff1fc2} 
+\index{Student@{Student}!Student@{Student}}
+\index{Student@{Student}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{Student()}{Student()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily Student\+::\+Student (\begin{DoxyParamCaption}\item[{int}]{up,  }\item[{std\+::string \&}]{name,  }\item[{std\+::list$<$ \mbox{\hyperlink{class_class}{Class}} $>$ \&}]{classes }\end{DoxyParamCaption})}
+
+
+
+Constructor for \doxylink{class_student}{Student}. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em up} & The up code that the variable will have \\
+\hline
+{\em name} & The name that the variable will have \\
+\hline
+{\em classes} & The list with the Classes of the \doxylink{class_student}{Student} \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_student_a8663e53222ff3a555abd9fc41c862875}\label{class_student_a8663e53222ff3a555abd9fc41c862875} 
+\index{Student@{Student}!addClass@{addClass}}
+\index{addClass@{addClass}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{addClass()}{addClass()}}
+{\footnotesize\ttfamily void Student\+::add\+Class (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}} \&}]{class\+\_\+ }\end{DoxyParamCaption})}
+
+
+
+Adds a class to the student\textquotesingle{}s class list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class variable that will be added \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_student_a600fbaa1084747313f9bc3ea6c5235b9}\label{class_student_a600fbaa1084747313f9bc3ea6c5235b9} 
+\index{Student@{Student}!getClasses@{getClasses}}
+\index{getClasses@{getClasses}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{getClasses()}{getClasses()}}
+{\footnotesize\ttfamily std\+::list$<$ \mbox{\hyperlink{class_class}{Class}} $>$ Student\+::get\+Classes (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Getter for the student\textquotesingle{}s class list. 
+
+\begin{DoxyReturn}{Returns}
+The list with all the classes of the student 
+\end{DoxyReturn}
+\Hypertarget{class_student_af2b671e64af8a240f59652414a8b8047}\label{class_student_af2b671e64af8a240f59652414a8b8047} 
+\index{Student@{Student}!getName@{getName}}
+\index{getName@{getName}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{getName()}{getName()}}
+{\footnotesize\ttfamily std\+::string Student\+::get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Getter for the student\textquotesingle{}s name. 
+
+\begin{DoxyReturn}{Returns}
+The name of the student 
+\end{DoxyReturn}
+\Hypertarget{class_student_aec96339d520567089a553d09af8b4f1d}\label{class_student_aec96339d520567089a553d09af8b4f1d} 
+\index{Student@{Student}!getUp@{getUp}}
+\index{getUp@{getUp}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{getUp()}{getUp()}}
+{\footnotesize\ttfamily int Student\+::get\+Up (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+
+
+Getter for the student\textquotesingle{}s up. 
+
+\begin{DoxyReturn}{Returns}
+The up of the student 
+\end{DoxyReturn}
+\Hypertarget{class_student_a4650ce6858180e39812dea028413fc1b}\label{class_student_a4650ce6858180e39812dea028413fc1b} 
+\index{Student@{Student}!numberUcs@{numberUcs}}
+\index{numberUcs@{numberUcs}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{numberUcs()}{numberUcs()}}
+{\footnotesize\ttfamily int Student\+::number\+Ucs (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Number of ucs that \doxylink{class_student}{Student} is enrolled in. 
+
+\begin{DoxyReturn}{Returns}
+The number of ucs that \doxylink{class_student}{Student} is enrolled in 
+\end{DoxyReturn}
+\Hypertarget{class_student_a44b0dc0efbc95f687706f28363e897db}\label{class_student_a44b0dc0efbc95f687706f28363e897db} 
+\index{Student@{Student}!operator$<$@{operator$<$}}
+\index{operator$<$@{operator$<$}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{operator$<$()}{operator<()}}
+{\footnotesize\ttfamily bool Student\+::operator$<$ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_student}{Student}} \&}]{other }\end{DoxyParamCaption}) const}
+
+
+
+Overloaded operator for comparison of Students. 
+
+Compares Students based on their up numbers 
+\begin{DoxyParams}{Parameters}
+{\em other} & The student being compared to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the \doxylink{class_student}{Student}\textquotesingle{}s up is lower than other\textquotesingle{}s, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_student_a9fa16bcc2db2fa13a47e729b6dbc7ab3}\label{class_student_a9fa16bcc2db2fa13a47e729b6dbc7ab3} 
+\index{Student@{Student}!operator==@{operator==}}
+\index{operator==@{operator==}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{operator==()}{operator==()}}
+{\footnotesize\ttfamily bool Student\+::operator== (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_student}{Student}} \&}]{student }\end{DoxyParamCaption}) const}
+
+
+
+Overloaded operator for equality comparison of Students. 
+
+Compares Students based on their up numbers 
+\begin{DoxyParams}{Parameters}
+{\em student} & The student being compared to \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the ups are equal, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_student_a898741007ae628b81762dc09cf7344bb}\label{class_student_a898741007ae628b81762dc09cf7344bb} 
+\index{Student@{Student}!removeClass@{removeClass}}
+\index{removeClass@{removeClass}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{removeClass()}{removeClass()}}
+{\footnotesize\ttfamily void Student\+::remove\+Class (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_class}{Class}} \&}]{class\+\_\+ }\end{DoxyParamCaption})}
+
+
+
+Removes a class to the student\textquotesingle{}s class list. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em class\+\_\+} & The class variable that will be removed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_student_a545662c5d8204e616cadfe6d372d1ad0}\label{class_student_a545662c5d8204e616cadfe6d372d1ad0} 
+\index{Student@{Student}!searchByUc@{searchByUc}}
+\index{searchByUc@{searchByUc}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{searchByUc()}{searchByUc()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{class_class}{Class}} Student\+::search\+By\+Uc (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{uc }\end{DoxyParamCaption}) const}
+
+
+
+Searches for the class of a uc where the \doxylink{class_student}{Student} is enrolled. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em uc} & The uc that we want to discover the class \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The class of the uc in which the \doxylink{class_student}{Student} is enrolled 
+\end{DoxyReturn}
+\Hypertarget{class_student_ab86045bcd30ae50f1dcbcaadff147316}\label{class_student_ab86045bcd30ae50f1dcbcaadff147316} 
+\index{Student@{Student}!setName@{setName}}
+\index{setName@{setName}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{setName()}{setName()}}
+{\footnotesize\ttfamily void Student\+::set\+Name (\begin{DoxyParamCaption}\item[{std\+::string \&}]{name }\end{DoxyParamCaption})}
+
+
+
+Setter for the student\textquotesingle{}s name. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em up} & The name that will be set \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_student_ad2da99c954c6288900665ffae438f5df}\label{class_student_ad2da99c954c6288900665ffae438f5df} 
+\index{Student@{Student}!setUp@{setUp}}
+\index{setUp@{setUp}!Student@{Student}}
+\doxysubsubsection{\texorpdfstring{setUp()}{setUp()}}
+{\footnotesize\ttfamily void Student\+::set\+Up (\begin{DoxyParamCaption}\item[{int}]{up }\end{DoxyParamCaption})}
+
+
+
+Setter for the student\textquotesingle{}s up. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em up} & The up that will be set \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+C\+:/\+Users/pedro/\+CLion\+Projects/\+AEDprojects/\+Projeto1/src/student.\+h\item 
+C\+:/\+Users/pedro/\+CLion\+Projects/\+AEDprojects/\+Projeto1/src/student.\+cpp\end{DoxyCompactItemize}

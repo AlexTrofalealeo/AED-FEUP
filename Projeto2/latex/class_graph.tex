@@ -1,0 +1,501 @@
+\doxysection{Graph\texorpdfstring{$<$}{<} T \texorpdfstring{$>$}{>} Class Template Reference}
+\hypertarget{class_graph}{}\label{class_graph}\index{Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}{find\+Vertex}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{in}}) \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{int}} \mbox{\hyperlink{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}{get\+Num\+Vertex}} () \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph_aa56852a8994d4d54a16a8e7bd06ac13d}{add\+Vertex}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{in}}, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{string}} \&name, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{string}} \&city, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{string}} \&country, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{float}} \&latitude, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{float}} \&longitude)
+\item 
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph_af9c903104ad69a7782979fa9caedf163}{remove\+Vertex}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{in}})
+\item 
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph_a6ee9e765e5dd1d56c42903dd500b712b}{add\+Edge}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{sourc}}, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&dest, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&airline, \mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_airline}{w}})
+\item 
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph_a1431a48241f8d79a8cd079d06ba3ceb1}{remove\+Edge}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{sourc}}, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&dest, \mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&airline)
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_graph_a923b43995f81ad9319bbc81a1e433e64}{get\+Vertex\+Set}} () \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{Airline}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ \mbox{\hyperlink{class_graph_ae854cf1e837ede15677fa6dd3fb14042}{get\+Airlines}} () \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_a911798b1a89f8c4ae90ba3eee849cff8}{dfs}} () \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_a510522c8221b321a82e687fe2f2cb484}{dfs}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{source}}) \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_aa47a4130165550e208e7a063fce6983a}{bfs}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{source}}) \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_af1d4affd1f886bf598d0f4cf4a0cb7cb}{topsort}} () \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph_a1ea1512afe5ab878301bc806c2eba9d2}{is\+DAG}} () \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{Airline}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_a9a9c6224b7330cbf432db15ab90cfed7}{find\+Airline}} (\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&\mbox{\hyperlink{class_airline}{a}}) \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_aa8e0942c62d61658c8e42d278798fa6d}{create\+Airports}} ()
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_a6e0ca2c1669ca08855d0cefa41ceb97f}{create\+Airlines}} ()
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_ae0db3beb911c8e3afbd1a2cb927886e8}{create\+Flights}} (\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ airlines)
+\begin{DoxyCompactList}\small\item\em Creates flights between airports. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{pair}}$<$ \mbox{\hyperlink{class_airline}{T}}, \mbox{\hyperlink{class_airline}{T}} $>$ $>$ \mbox{\hyperlink{class_graph_a2bd34a3e27c0800ae48d7faecd92f5a0}{max\+Trip}} (\mbox{\hyperlink{class_airline}{int}} \&\mbox{\hyperlink{class_airline}{max}})
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_ab5258be7d03a864d26a3039f8edc0654}{max\+Trip\+\_\+rec}} (\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{class_airline}{v}}, \mbox{\hyperlink{class_airline}{int}} \mbox{\hyperlink{class_airline}{stops}}, \mbox{\hyperlink{class_airline}{int}} \&\mbox{\hyperlink{class_airline}{max}}, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \&\mbox{\hyperlink{class_airline}{res}}) \mbox{\hyperlink{class_airline}{const}}
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_aa4e5eb61d9dfd86840903bbd824f34f1}{top\+Air\+Traffic}} (\mbox{\hyperlink{class_airline}{int}} \mbox{\hyperlink{class_airline}{k}})
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_afd28a7d32434118d30cd1ff1950a427d}{dfs\+\_\+art}} (\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{class_airline}{v}}, \mbox{\hyperlink{class_airline}{stack}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \&\mbox{\hyperlink{class_airline}{s}}, \mbox{\hyperlink{class_airline}{unordered\+\_\+set}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \&\mbox{\hyperlink{class_airline}{res}}, \mbox{\hyperlink{class_airline}{int}} \&\mbox{\hyperlink{class_airline}{i}})
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_a7df70eaf971501b700e1c59c0dd60b13}{airports\+At\+Distance}} (\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{class_airline}{vert}}, \mbox{\hyperlink{class_airline}{int}} \mbox{\hyperlink{class_airline}{k}}, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \&\mbox{\hyperlink{class_airline}{airports}}, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \&\mbox{\hyperlink{class_airline}{cities}}, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \&\mbox{\hyperlink{class_airline}{countries}})
+\item 
+\mbox{\hyperlink{class_airline}{unordered\+\_\+set}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_a3eb49f71491f80cd4b6ef86338274999}{articulation\+Points}} ()
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_acc40b34bee412f8f24b8e56844435c22}{find\+Airport\+By\+Name}} (\mbox{\hyperlink{class_airline}{T}} name)
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_a51c72604df8508f4cdd9e05c13fc3096}{find\+Airport\+By\+City}} (\mbox{\hyperlink{class_airline}{T}} city)
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph_a338b4dd28d2e851b63594210a4ac0e8c}{find\+Airport\+By\+Coordinates}} (\mbox{\hyperlink{class_airline}{T}} latitude, \mbox{\hyperlink{class_airline}{T}} longitude)
+\item 
+\mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_graph_a53015e8f5ce8a021f8446be54ca4e157}{haversine}} (\mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_airline}{src\+\_\+lat}}, \mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_airline}{src\+\_\+long}}, \mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_airline}{dest\+\_\+lat}}, \mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_airline}{dest\+\_\+long}})
+\item 
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ $>$ \mbox{\hyperlink{class_graph_a03bda79aca4a1976590275d8149ebe2e}{best\+Option}} (\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_airline}{s}}, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_airline}{d}})
+\item 
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph_a02c0df248e3ed5d9b37f550783d36da8}{dfs\+Best\+Option}} (\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{class_airline}{v}}, \mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}dest, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ \&\mbox{\hyperlink{class_airline}{path}}, \mbox{\hyperlink{class_airline}{int}} \mbox{\hyperlink{class_airline}{stops}}, \mbox{\hyperlink{class_airline}{int}} \&\mbox{\hyperlink{class_airline}{min}}, \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ $>$ \&\mbox{\hyperlink{class_airline}{res}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_graph_a6ee9e765e5dd1d56c42903dd500b712b}\label{class_graph_a6ee9e765e5dd1d56c42903dd500b712b} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addEdge@{addEdge}}
+\index{addEdge@{addEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addEdge()}{addEdge()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::add\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{sourc,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{dest,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{airline,  }\item[{\mbox{\hyperlink{class_airline}{double}}}]{w }\end{DoxyParamCaption})}
+
+Function to add a flight to the system 
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The code of the source airport of the new flight \\
+\hline
+{\em dest} & The code of the destination airport of the new flight \\
+\hline
+{\em airline} & The airline of the new flight \\
+\hline
+{\em w} & The weight of the new flight \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns false if either one of the airports or the airline codes are not valid, true otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_aa56852a8994d4d54a16a8e7bd06ac13d}\label{class_graph_aa56852a8994d4d54a16a8e7bd06ac13d} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!addVertex@{addVertex}}
+\index{addVertex@{addVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{addVertex()}{addVertex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::add\+Vertex (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{in,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{string}} \&}]{name,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{string}} \&}]{city,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{string}} \&}]{country,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{float}} \&}]{latitude,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{float}} \&}]{longitude }\end{DoxyParamCaption})}
+
+Function that adds a airport to the system 
+\begin{DoxyParams}{Parameters}
+{\em in} & The code of the new airport \\
+\hline
+{\em name} & The name of the new airport \\
+\hline
+{\em city} & The city of the new airport \\
+\hline
+{\em country} & The country of the new airport \\
+\hline
+{\em latitude} & The latitude of the new airport \\
+\hline
+{\em longitude} & The longitude of the new airport \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns false if there was already an airport with that code, true otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a7df70eaf971501b700e1c59c0dd60b13}\label{class_graph_a7df70eaf971501b700e1c59c0dd60b13} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!airportsAtDistance@{airportsAtDistance}}
+\index{airportsAtDistance@{airportsAtDistance}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{airportsAtDistance()}{airportsAtDistance()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::airports\+At\+Distance (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \texorpdfstring{$\ast$}{*}}]{vert,  }\item[{\mbox{\hyperlink{class_airline}{int}}}]{k,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \&}]{airports,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \&}]{cities,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{string}} $>$ \&}]{countries }\end{DoxyParamCaption})}
+
+Function that helps calculate all the possible destinations from an airport with a maximum number of stops 
+\begin{DoxyParams}{Parameters}
+{\em vert} & The source airport \\
+\hline
+{\em k} & The max number of stops \\
+\hline
+{\em airports} & A vector with all the airports that are reachable with k stops \\
+\hline
+{\em cities} & A vector with all the cities that are reachable with k stops \\
+\hline
+{\em countries} & A vector with all the countries that are reachable with k stops \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_graph_a3eb49f71491f80cd4b6ef86338274999}\label{class_graph_a3eb49f71491f80cd4b6ef86338274999} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!articulationPoints@{articulationPoints}}
+\index{articulationPoints@{articulationPoints}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{articulationPoints()}{articulationPoints()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{unordered\+\_\+set}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::articulation\+Points (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Function to calculate the essential airports of the graph \begin{DoxyReturn}{Returns}
+A set with all the airports that are an articulation point of the graph 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a03bda79aca4a1976590275d8149ebe2e}\label{class_graph_a03bda79aca4a1976590275d8149ebe2e} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!bestOption@{bestOption}}
+\index{bestOption@{bestOption}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{bestOption()}{bestOption()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::best\+Option (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$}]{s,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$}]{d }\end{DoxyParamCaption})}
+
+Function to get the best option of combination of flights from one of the airports in s to one in d 
+\begin{DoxyParams}{Parameters}
+{\em s} & Vector with the codes of possible sources \\
+\hline
+{\em d} & Vector with the codes of possible destinations \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector with a vector for each source, and in that vector another one for each path 
+\end{DoxyReturn}
+\Hypertarget{class_graph_aa47a4130165550e208e7a063fce6983a}\label{class_graph_aa47a4130165550e208e7a063fce6983a} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!bfs@{bfs}}
+\index{bfs@{bfs}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{bfs()}{bfs()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::bfs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{source }\end{DoxyParamCaption}) const}
+
+Function to perform a breadth first search with one specific airport as source 
+\begin{DoxyParams}{Parameters}
+{\em source} & The source airport for the bfs \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with all visited airports, in order of visit 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a6e0ca2c1669ca08855d0cefa41ceb97f}\label{class_graph_a6e0ca2c1669ca08855d0cefa41ceb97f} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!createAirlines@{createAirlines}}
+\index{createAirlines@{createAirlines}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{createAirlines()}{createAirlines()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::create\+Airlines (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Function to read the information from the data set and create the airlines \Hypertarget{class_graph_aa8e0942c62d61658c8e42d278798fa6d}\label{class_graph_aa8e0942c62d61658c8e42d278798fa6d} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!createAirports@{createAirports}}
+\index{createAirports@{createAirports}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{createAirports()}{createAirports()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::create\+Airports (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+Function to read the information from the data set and create the airports \Hypertarget{class_graph_ae0db3beb911c8e3afbd1a2cb927886e8}\label{class_graph_ae0db3beb911c8e3afbd1a2cb927886e8} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!createFlights@{createFlights}}
+\index{createFlights@{createFlights}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{createFlights()}{createFlights()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::create\+Flights (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$}]{airlines }\end{DoxyParamCaption})}
+
+
+
+Creates flights between airports. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em airlines} & Airlines to be filtered \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_graph_a911798b1a89f8c4ae90ba3eee849cff8}\label{class_graph_a911798b1a89f8c4ae90ba3eee849cff8} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!dfs@{dfs}}
+\index{dfs@{dfs}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{dfs()}{dfs()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::dfs (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Function to perform a depth first search through all the airports \begin{DoxyReturn}{Returns}
+The vector with all the airports, in order of visit 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a510522c8221b321a82e687fe2f2cb484}\label{class_graph_a510522c8221b321a82e687fe2f2cb484} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!dfs@{dfs}}
+\index{dfs@{dfs}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{dfs()}{dfs()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::dfs (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{source }\end{DoxyParamCaption}) const}
+
+Function to perform a depth first search with one specific airport as source 
+\begin{DoxyParams}{Parameters}
+{\em source} & The source airport for the dfs \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The vector with all visited airports, in order of visit 
+\end{DoxyReturn}
+\Hypertarget{class_graph_afd28a7d32434118d30cd1ff1950a427d}\label{class_graph_afd28a7d32434118d30cd1ff1950a427d} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!dfs\_art@{dfs\_art}}
+\index{dfs\_art@{dfs\_art}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{dfs\_art()}{dfs\_art()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::dfs\+\_\+art (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{v,  }\item[{\mbox{\hyperlink{class_airline}{stack}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \&}]{s,  }\item[{\mbox{\hyperlink{class_airline}{unordered\+\_\+set}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \&}]{res,  }\item[{\mbox{\hyperlink{class_airline}{int}} \&}]{i }\end{DoxyParamCaption})}
+
+Auxiliary function to test for articulation points, using recursion 
+\begin{DoxyParams}{Parameters}
+{\em v} & The airport currently being tested \\
+\hline
+{\em s} & Auxiliary stack for breadth first search \\
+\hline
+{\em res} & Set for the articulation points \\
+\hline
+{\em i} & Auxiliary field \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_graph_a02c0df248e3ed5d9b37f550783d36da8}\label{class_graph_a02c0df248e3ed5d9b37f550783d36da8} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!dfsBestOption@{dfsBestOption}}
+\index{dfsBestOption@{dfsBestOption}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{dfsBestOption()}{dfsBestOption()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::dfs\+Best\+Option (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{v,  }\item[{\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{dest,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ \&}]{path,  }\item[{\mbox{\hyperlink{class_airline}{int}}}]{stops,  }\item[{\mbox{\hyperlink{class_airline}{int}} \&}]{min,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ $>$ \&}]{res }\end{DoxyParamCaption})}
+
+Auxiliary function to calculate the best option of flight 
+\begin{DoxyParams}{Parameters}
+{\em v} & The source airport \\
+\hline
+{\em dest} & The destination airport \\
+\hline
+{\em path} & A vector to store the path, while in recursion \\
+\hline
+{\em stops} & The number of stops already done \\
+\hline
+{\em min} & The number of stops of the current best option \\
+\hline
+{\em res} & The final vector to store all the best options \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_graph_a9a9c6224b7330cbf432db15ab90cfed7}\label{class_graph_a9a9c6224b7330cbf432db15ab90cfed7} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findAirline@{findAirline}}
+\index{findAirline@{findAirline}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findAirline()}{findAirline()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{Airline}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::find\+Airline (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{a }\end{DoxyParamCaption}) const}
+
+Function to find the airline with a specific code 
+\begin{DoxyParams}{Parameters}
+{\em a} & The code of the airline to be found \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns the airline if successful, null otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a51c72604df8508f4cdd9e05c13fc3096}\label{class_graph_a51c72604df8508f4cdd9e05c13fc3096} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findAirportByCity@{findAirportByCity}}
+\index{findAirportByCity@{findAirportByCity}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findAirportByCity()}{findAirportByCity()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::find\+Airport\+By\+City (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{T}}}]{city }\end{DoxyParamCaption})}
+
+Function to find an airport by city 
+\begin{DoxyParams}{Parameters}
+{\em name} & The name of the city to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector with the codes of airports that satisfy the search 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a338b4dd28d2e851b63594210a4ac0e8c}\label{class_graph_a338b4dd28d2e851b63594210a4ac0e8c} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findAirportByCoordinates@{findAirportByCoordinates}}
+\index{findAirportByCoordinates@{findAirportByCoordinates}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findAirportByCoordinates()}{findAirportByCoordinates()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::find\+Airport\+By\+Coordinates (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{T}}}]{latitude,  }\item[{\mbox{\hyperlink{class_airline}{T}}}]{longitude }\end{DoxyParamCaption})}
+
+Function to find an airport by coordinates 
+\begin{DoxyParams}{Parameters}
+{\em latitude} & The latitude to search \\
+\hline
+{\em longitude} & The longitude to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector with the closest airport to the given coordinates 
+\end{DoxyReturn}
+\Hypertarget{class_graph_acc40b34bee412f8f24b8e56844435c22}\label{class_graph_acc40b34bee412f8f24b8e56844435c22} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findAirportByName@{findAirportByName}}
+\index{findAirportByName@{findAirportByName}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findAirportByName()}{findAirportByName()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::find\+Airport\+By\+Name (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{T}}}]{name }\end{DoxyParamCaption})}
+
+Function to find an airport by name 
+\begin{DoxyParams}{Parameters}
+{\em name} & The name of the airport to search \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector with the codes of airports that satisfy the search 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a8b7b7465fbfd562e2a469f90a437ab75}\label{class_graph_a8b7b7465fbfd562e2a469f90a437ab75} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!findVertex@{findVertex}}
+\index{findVertex@{findVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{findVertex()}{findVertex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::find\+Vertex (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{in }\end{DoxyParamCaption}) const}
+
+Function that finds an airport with a certain code 
+\begin{DoxyParams}{Parameters}
+{\em in} & The code to be searched \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The airport (\doxylink{class_vertex}{Vertex}) if found, null otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_ae854cf1e837ede15677fa6dd3fb14042}\label{class_graph_ae854cf1e837ede15677fa6dd3fb14042} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getAirlines@{getAirlines}}
+\index{getAirlines@{getAirlines}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getAirlines()}{getAirlines()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{Airline}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::get\+Airlines (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Getter for the vector with all airlines \begin{DoxyReturn}{Returns}
+Returns the vector with all airlines in the system 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71}\label{class_graph_a0853eac15cdf0f06d63f4b8a7820ec71} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getNumVertex@{getNumVertex}}
+\index{getNumVertex@{getNumVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getNumVertex()}{getNumVertex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{int}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::get\+Num\+Vertex (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Getter for the number of airports in the graph \begin{DoxyReturn}{Returns}
+The number of airports 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a923b43995f81ad9319bbc81a1e433e64}\label{class_graph_a923b43995f81ad9319bbc81a1e433e64} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!getVertexSet@{getVertexSet}}
+\index{getVertexSet@{getVertexSet}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{getVertexSet()}{getVertexSet()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::get\+Vertex\+Set (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Getter for the vector with all airports \begin{DoxyReturn}{Returns}
+Returns the vector with all airports in the system 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a53015e8f5ce8a021f8446be54ca4e157}\label{class_graph_a53015e8f5ce8a021f8446be54ca4e157} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!haversine@{haversine}}
+\index{haversine@{haversine}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{haversine()}{haversine()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{double}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::haversine (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{double}}}]{src\+\_\+lat,  }\item[{\mbox{\hyperlink{class_airline}{double}}}]{src\+\_\+long,  }\item[{\mbox{\hyperlink{class_airline}{double}}}]{dest\+\_\+lat,  }\item[{\mbox{\hyperlink{class_airline}{double}}}]{dest\+\_\+long }\end{DoxyParamCaption})}
+
+Function that calculates the distance between two pairs of coordinates 
+\begin{DoxyParams}{Parameters}
+{\em src\+\_\+lat} & Latitude of source airport \\
+\hline
+{\em src\+\_\+long} & Longitude of source airport \\
+\hline
+{\em dest\+\_\+lat} & Latitude of destination airport \\
+\hline
+{\em dest\+\_\+long} & Longitude of destination airport \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+
+\end{DoxyReturn}
+\Hypertarget{class_graph_a1ea1512afe5ab878301bc806c2eba9d2}\label{class_graph_a1ea1512afe5ab878301bc806c2eba9d2} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!isDAG@{isDAG}}
+\index{isDAG@{isDAG}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{isDAG()}{isDAG()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::is\+DAG (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Function to determine if the graph is acyclic \begin{DoxyReturn}{Returns}
+Returns true if the graph is acyclic, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_a2bd34a3e27c0800ae48d7faecd92f5a0}\label{class_graph_a2bd34a3e27c0800ae48d7faecd92f5a0} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!maxTrip@{maxTrip}}
+\index{maxTrip@{maxTrip}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{maxTrip()}{maxTrip()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{pair}}$<$ \mbox{\hyperlink{class_airline}{T}}, \mbox{\hyperlink{class_airline}{T}} $>$ $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::max\+Trip (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{int}} \&}]{max }\end{DoxyParamCaption})}
+
+Function to discover the longest trip or trips if tied 
+\begin{DoxyParams}{Parameters}
+{\em max} & Auxiliary field to store the absolut max through the recursion \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A vector with all the pairs of source and destination tied for longest trip 
+\end{DoxyReturn}
+\Hypertarget{class_graph_ab5258be7d03a864d26a3039f8edc0654}\label{class_graph_ab5258be7d03a864d26a3039f8edc0654} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!maxTrip\_rec@{maxTrip\_rec}}
+\index{maxTrip\_rec@{maxTrip\_rec}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{maxTrip\_rec()}{maxTrip\_rec()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::max\+Trip\+\_\+rec (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_vertex}{Vertex}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \texorpdfstring{$\ast$}{*}}]{v,  }\item[{\mbox{\hyperlink{class_airline}{int}}}]{stops,  }\item[{\mbox{\hyperlink{class_airline}{int}} \&}]{max,  }\item[{\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \&}]{res }\end{DoxyParamCaption}) const}
+
+Auxiliary function to discover the longest trip from a specific airport 
+\begin{DoxyParams}{Parameters}
+{\em v} & The source airport \\
+\hline
+{\em stops} & Auxiliary field to store the number of current stops \\
+\hline
+{\em max} & The absolute max \\
+\hline
+{\em res} & The vector with all the pairs of source and destination \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_graph_a1431a48241f8d79a8cd079d06ba3ceb1}\label{class_graph_a1431a48241f8d79a8cd079d06ba3ceb1} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeEdge@{removeEdge}}
+\index{removeEdge@{removeEdge}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeEdge()}{removeEdge()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::remove\+Edge (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{sourc,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{dest,  }\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{airline }\end{DoxyParamCaption})}
+
+Function to remove a flight from the system 
+\begin{DoxyParams}{Parameters}
+{\em sourc} & The code of the source airport of the flight to be removed \\
+\hline
+{\em dest} & The code of the destination airport of the flight to be removed \\
+\hline
+{\em airline} & The airline of the flight to be removed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns false if either one of the airports or the airline codes are not valid, true otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_af9c903104ad69a7782979fa9caedf163}\label{class_graph_af9c903104ad69a7782979fa9caedf163} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!removeVertex@{removeVertex}}
+\index{removeVertex@{removeVertex}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{removeVertex()}{removeVertex()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{bool}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::remove\+Vertex (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{const}} \mbox{\hyperlink{class_airline}{T}} \&}]{in }\end{DoxyParamCaption})}
+
+Function to remove a airport from the system 
+\begin{DoxyParams}{Parameters}
+{\em in} & The code of the airport to be removed \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Returns true if there was an airport with the desired code, false otherwise 
+\end{DoxyReturn}
+\Hypertarget{class_graph_aa4e5eb61d9dfd86840903bbd824f34f1}\label{class_graph_aa4e5eb61d9dfd86840903bbd824f34f1} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!topAirTraffic@{topAirTraffic}}
+\index{topAirTraffic@{topAirTraffic}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{topAirTraffic()}{topAirTraffic()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{void}} \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::top\+Air\+Traffic (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_airline}{int}}}]{k }\end{DoxyParamCaption})}
+
+Function that prints the top k airports with the most flights 
+\begin{DoxyParams}{Parameters}
+{\em k} & The number of airports to be printed \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_graph_af1d4affd1f886bf598d0f4cf4a0cb7cb}\label{class_graph_af1d4affd1f886bf598d0f4cf4a0cb7cb} 
+\index{Graph$<$ T $>$@{Graph$<$ T $>$}!topsort@{topsort}}
+\index{topsort@{topsort}!Graph$<$ T $>$@{Graph$<$ T $>$}}
+\doxysubsubsection{\texorpdfstring{topsort()}{topsort()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{class_airline}{class}} \mbox{\hyperlink{class_airline}{T}} $>$ \\
+\mbox{\hyperlink{class_airline}{vector}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$ \mbox{\hyperlink{class_graph}{Graph}}$<$ \mbox{\hyperlink{class_airline}{T}} $>$\+::topsort (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Function to perform a topological sorting in the airports of the system \begin{DoxyReturn}{Returns}
+The vector with the airports, ordered by topological sorting 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+src/Graph.\+h\end{DoxyCompactItemize}

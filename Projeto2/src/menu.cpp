@@ -10,8 +10,12 @@ void Menu::menu(){
     char input=1;
     graph.createAirports();
     graph.createAirlines();
-    graph.createFlights();
+    graph.createFlights({});
     while (input!=0) {
+        if(filtered==true){
+            graph.createFlights({});
+            filtered=false;
+        }
         cout << "|========================================|" << endl;
         cout << "|                  MENU                  |" << endl;
         cout << "|========================================|" << endl;
@@ -363,42 +367,72 @@ void Menu::bestFlightOptions(){
             cout << "No destination available!" << endl;
         }
         if (input == '0') {break;}
-        filter();
+        int n = filter();
+        cout << "Finding best option..." << endl;
         auto options = graph.bestOption(s,d);
         if(options.empty()) cout << "Trip not possible." << endl;
         else {
             for (int i = 0;i<options.size();i++) {
-                cout << "Option " << i+1 << ": (" << options[i].size() << " stops)" << endl;
+                unordered_set<string> air__;
                 for (auto x: options[i]) {
-                    cout << x[0] << " -> " << x[1] << " (" << x[2] << ")\n";
+                    air__.insert(x[2]);
+                }
+                if(air__.size()<=n){
+                    cout << "Option " << i + 1 << ": (" << options[i].size() << " stops)" << endl;
+                    for (auto x: options[i]) {
+                        cout << x[0] << " -> " << x[1] << " (" << x[2] << ")\n";
+                    }
                 }
             }
         }
     }
 }
 
-void Menu::filter(){
+int Menu::filter(){
     char input=0;
+    int num=9999;
+    string airline="empty";
+    vector<string> airlines;
     cout << "|========================================|" << endl;
     cout << "|                 FILTER                 |" << endl;
     cout << "|========================================|" << endl;
-    cout << "| 1. Filter by airports                  |" << endl;
-    cout << "| 2. Filter by number of airports        |" << endl;
+    cout << "| 1. Filter by airlines                  |" << endl;
+    cout << "| 2. Filter by number of airlines        |" << endl;
     cout << "| 0. No filter                           |" << endl;
     cout << "|========================================|" << endl;
-    while(input>=0 && input<=2) {
-        cin >> input;
-        if (input == '1') {
-            cout << "WORK IN PROGRESS" << endl;
+    cin >> input;
+    cin.ignore();
+    if (input == '1') {
+        while(airline!=""){
+            cout << "Select Airline:" << endl;
+            getline(cin, airline);
+            if(airline=="")break;
+            airlines.push_back(airline);
         }
-        else if (input == '2') {
-            cout << "WORK IN PROGRESS" << endl;
+        if(!airlines.empty()) {
+            cout << "Filtering flights..." << endl;
+            graph.createFlights(airlines);
+            filtered=true;
         }
-        else if (input == '0') {}
-        else {
-            error();
-        } // error message
     }
+    else if (input == '2') {
+        if(filtered==true){
+            graph.createFlights({});
+            filtered=false;
+        }
+        cout << "Maximum Number of Airlines:" << endl;
+        cin >> num;
+    }
+    else if (input == '0') {
+        if(filtered==true){
+            graph.createFlights({});
+            filtered=false;
+        }
+    }
+    else {
+        error();
+    } // error message
+    return num;
 }
 
 void Menu::error() {
