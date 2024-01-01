@@ -15,11 +15,17 @@ public:
      * @brief Initializes the menu
      */
     void menu();
-
+    /**
+     * @brief Initializes the statistics menu
+     */
     void statistics();
-
+    /**
+     * @brief Initializes the best flight options menu
+     */
     void bestFlightOptions();
-
+    /**
+     * @brief Initializes the filters menu
+     */
     void filter();
 
     /**

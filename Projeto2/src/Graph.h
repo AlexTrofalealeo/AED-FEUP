@@ -39,48 +39,170 @@ class Vertex {
     int indegree;          // auxiliary field
     int num;               // auxiliary field
     int low;               // auxiliary field
-
+    /**
+     * @brief Adds a flight to the graph from the specified airport
+     * @param dest The airport of destination
+     * @param airline The airline of the new flight
+     * @param w The weight of the flight
+     */
     void addEdge(Vertex<T> *dest, Airline<T> airline, double w);
+    /**
+     * Removes a flight from the system
+     * @param d The destination of the flight to be removed
+     * @param airline The airline of the flight to be removed
+     * @return Returns true if successful, false otherwise
+     */
     bool removeEdgeTo(Vertex<T> *d, Airline<T> airline);
 public:
+    /**
+     * Constructor for the Vertex class (airports)
+     * @param in The code of the new airport
+     * @param name The full name of the new airport
+     * @param city The city of the new airport
+     * @param country The country of the new airport
+     * @param latitude The latitude of the new airport
+     * @param longitude The longitude of the new airport
+     */
     Vertex(T in, string name, string city, string country, float latitude, float longitude);
+    /**
+     * Getter for the code of the airport
+     * @return Returns the code of the airport
+     */
     T getInfo() const;
+    /**
+     * Setter for the code of the airport
+     * @param in The new code of the airport
+     */
     void setInfo(T in);
+    /**
+     * Getter for the name of the airport
+     * @return Returns the name of the airport
+     */
     string getName() const;
+    /**
+     * Setter for the name of the airport
+     * @param name The new name of the airport
+     */
     void setName(string name);
+    /**
+     * Getter for the city of the airport
+     * @return Returns the city of the airport
+     */
     string getCity() const;
+    /**
+     * Setter for the city of the airport
+     * @param city The new city of the airport
+     */
     void setCity(string city);
+    /**
+     * Getter for the country of the airport
+     * @return Returns the country of the airport
+     */
     string getCountry() const;
+    /**
+     * Setter for the country of the airport
+     * @param country The new country of the airport
+     */
     void setCountry(string country);
+    /**
+     * Getter for the latitude of the airport
+     * @return Returns the latitude of the airport
+     */
     float getLatitude() const;
+    /**
+     * Setter for the latitude of the airport
+     * @param latitude The new name of the airport
+     */
     void setLatitude(float latitude);
+    /**
+     * Getter for the longitude of the airport
+     * @return Returns the longitude of the airport
+     */
     float getLongitude() const;
+    /**
+     * Setter for the longitude of the airport
+     * @param longitude The new name of the airport
+     */
     void setLongitude(float longitude);
+    /**
+     * Getter for the visited status of an airport
+     * @return Returns true if visited, false otherwise
+     */
     bool isVisited() const;
+    /**
+     * Setter for the visited status of the airport
+     * @param v The new status of the visited variable
+     */
     void setVisited(bool v);
+    /**
+     * Getter for the processing status of an airport
+     * @return Returns true if processing, false otherwise
+     */
     bool isProcessing() const;
+    /**
+     * Setter for the processing status of the airport
+     * @param p The new status of the processing variable
+     */
     void setProcessing(bool p);
+    /**
+     * Getter of the vector of flights of an airport
+     * @return The vector with all outgoing flights from the airport
+     */
     const vector<Edge<T>> &getAdj() const;
+    /**
+     * Setter of the vector of flights of an airport
+     * @param adj The new vector with all outgoing flights from the airport
+     */
     void setAdj(const vector<Edge<T>> &adj);
-
+    /**
+     * Getter for the in degree of the airport
+     * @return The in degree of the airport
+     */
     int getIndegree() const;
-
+    /**
+     * Setter for the in degree of the airport
+     * @param indegree The new in degree of the airport
+     */
     void setIndegree(int indegree);
-
+    /**
+     * Getter for the num auxiliary field of the airport
+     * @return The num of the airport
+     */
     int getNum() const;
-
+    /**
+     * Setter for the num auxiliary field of the airport
+     * @param num The new num of the airport
+     */
     void setNum(int num);
-
+    /**
+     * Getter for the low auxiliary field of the airport
+     * @return The low of the airport
+     */
     int getLow() const;
-
+    /**
+     * Setter for the low auxiliary field of the airport
+     * @param low The new low of the airport
+     */
     void setLow(int low);
-
+    /**
+     * Function that calculates the number of different airlines with outgoing flights from an airport
+     * @return The number of distinct airlines
+     */
     int differentAirlines();
-
+    /**
+     * Updates a vector with all the countries with direct flights from the airport that are not already in the vector
+     * @param countries The vector that will be updated
+     */
     void differentCountries(vector<string> &countries);
-
+    /**
+     * Updates a vector with all the cities with direct flights from the airport that are not already in the vector
+     * @param cities The vector that will be updated
+     */
     void differentCities(vector<string> &cities);
-
+    /**
+     * Updates a vector with all the codes of the airports with direct flights from the airport that are not already in the vector
+     * @param airports The vector that will be updated
+     */
     void differentAirports(vector<string> &airports);
 
     friend class Graph<T>;
@@ -93,14 +215,53 @@ class Airline {
     string callsign;
     string  country;
 public:
+    /**
+     * Constructor for the Airline Class
+     * @param code The code of the airline
+     * @param name The name of the airline
+     * @param callsign The call sign of the airline
+     * @param country The country of the airline
+     */
     Airline(T code, string name, string callsign, string country);
+    /**
+     * Getter for the code of the airline
+     * @return The code of the airline
+     */
     T getCode() const;
+    /**
+     * Setter for the code of the airline
+     * @param in The new code of the airline
+     */
     void setCode(T in);
+    /**
+     * Getter for the name of the airline
+     * @return The name of the airline
+     */
     string getName() const;
+    /**
+     * Setter for the name of the airline
+     * @param name The new name of the airline
+     */
     void setName(string name);
+    /**
+     * Getter for the call sign of the airline
+     * @return The call sign of the airline
+     */
     string getCallsign() const;
+    /**
+     * Setter for the call sign of the airline
+     * @param callsign The new call sign of the airline
+     */
     void setCallSign(string callsign);
+    /**
+     * Getter for the country of the airline
+     * @return The country of the airline
+     */
     string getCountry() const;
+    /**
+     * Setter for the country of the airline
+     * @param country The new country of the airline
+     */
     void setCountry(string country);
     friend class Graph<T>;
     friend class Edge<T>;
@@ -112,12 +273,42 @@ class Edge {
     double weight;         // edge weight
     Airline<T> airline;
 public:
+    /**
+     * Constructor for the Edge class (flights)
+     * @param d The airport of destination for the flight
+     * @param a The airline that operates the flight
+     * @param w The weight of the flight
+     */
     Edge(Vertex<T> *d, Airline<T> a, double w);
+    /**
+     * Getter for the destination of the flight
+     * @return The destination of the flight
+     */
     Vertex<T> *getDest() const;
+    /**
+     * Setter for the destination of the flight
+     * @param dest The new destination of the flight
+     */
     void setDest(Vertex<T> *dest);
+    /**
+     * Getter for the airline of the flight
+     * @return The airline of the flight
+     */
     Airline<T> getAirline() const;
+    /**
+     * Setter for the airline of the flight
+     * @param airline The new airline of the flight
+     */
     void setAirline(Airline<T> airline);
+    /**
+     * Getter for the weight of the flight
+     * @return The weight of the flight
+     */
     double getWeight() const;
+    /**
+     * Setter for the weight of the flight
+     * @param weight The new weight of the flight
+     */
     void setWeight(double weight);
     friend class Graph<T>;
     friend class Vertex<T>;
@@ -130,38 +321,204 @@ class Graph {
     stack<Vertex<T>> _stack_;           // auxiliary field
     list<list<T>> _list_sccs_;        // auxiliary field
     vector<Airline<T>> airlines;
-
-    void dfsVisit(Vertex<T> *v,  vector<T> & res) const;
+    /**
+     * Auxiliary function that visits a vertex and its adjacent, recursively, and updates a vector with the visited vertex
+     * @param v The vertex to be visited
+     * @param res The vector to be updated
+     */
+    void dfsVisit(Vertex<T> *v, vector<T> & res) const;
+    /**
+     * Auxiliary function that visits a vertex and its adjacent, recursively, and checks if the graph is acyclic
+     * @param v The vertex to be searched
+     * @return Returns true if there is no cycle, false otherwise
+     */
     bool dfsIsDAG(Vertex<T> *v) const;
 public:
+    /**
+     * Function that finds an airport with a certain code
+     * @param in The code to be searched
+     * @return The airport (Vertex) if found, null otherwise
+     */
     Vertex<T> *findVertex(const T &in) const;
+    /**
+     * Getter for the number of airports in the graph
+     * @return The number of airports
+     */
     int getNumVertex() const;
+    /**
+     * Function that adds a airport to the system
+     * @param in The code of the new airport
+     * @param name The name of the new airport
+     * @param city The city of the new airport
+     * @param country The country of the new airport
+     * @param latitude The latitude of the new airport
+     * @param longitude The longitude of the new airport
+     * @return Returns false if there was already an airport with that code, true otherwise
+     */
     bool addVertex(const T &in, const string &name, const string &city, const string &country, const float &latitude, const float &longitude);
+    /**
+     * Function to remove a airport from the system
+     * @param in The code of the airport to be removed
+     * @return Returns true if there was an airport with the desired code, false otherwise
+     */
     bool removeVertex(const T &in);
+    /**
+     * Function to add a flight to the system
+     * @param sourc The code of the source airport of the new flight
+     * @param dest The code of the destination airport of the new flight
+     * @param airline The airline of the new flight
+     * @param w The weight of the new flight
+     * @return Returns false if either one of the airports or the airline codes are not valid, true otherwise
+     */
     bool addEdge(const T &sourc, const T &dest, const T &airline, double w);
+    /**
+     * Function to remove a flight from the system
+     * @param sourc The code of the source airport of the flight to be removed
+     * @param dest The code of the destination airport of the flight to be removed
+     * @param airline The airline of the flight to be removed
+     * @return Returns false if either one of the airports or the airline codes are not valid, true otherwise
+     */
     bool removeEdge(const T &sourc, const T &dest, const T &airline);
-    vector<Vertex<T> * > getVertexSet() const;
+    /**
+     * Getter for the vector with all airports
+     * @return Returns the vector with all airports in the system
+     */
+    vector<Vertex<T>*> getVertexSet() const;
+    /**
+     * Getter for the vector with all airlines
+     * @return Returns the vector with all airlines in the system
+     */
     vector<Airline<T>> getAirlines() const;
+    /**
+     * Function to perform a depth first search through all the airports
+     * @return The vector with all the airports, in order of visit
+     */
     vector<T> dfs() const;
+    /**
+     * Function to perform a depth first search with one specific airport as source
+     * @param source The source airport for the dfs
+     * @return The vector with all visited airports, in order of visit
+     */
     vector<T> dfs(const T & source) const;
+    /**
+     * Function to perform a breadth first search with one specific airport as source
+     * @param source The source airport for the bfs
+     * @return The vector with all visited airports, in order of visit
+     */
     vector<T> bfs(const T &source) const;
+    /**
+     * Function to perform a topological sorting in the airports of the system
+     * @return The vector with the airports, ordered by topological sorting
+     */
     vector<T> topsort() const;
+    /**
+     * Function to determine if the graph is acyclic
+     * @return Returns true if the graph is acyclic, false otherwise
+     */
     bool isDAG() const;
+    /**
+     * Function to find the airline with a specific code
+     * @param a The code of the airline to be found
+     * @return Returns the airline if successful, null otherwise
+     */
     Airline<T> findAirline(const T &a) const;
+    /**
+     * Function to read the information from the data set and creat the airports
+     */
     void createAirports();
+    /**
+     * Function to read the information from the data set and creat the airlines
+     */
     void createAirlines();
+    /**
+     * Function to read the information from the data set and creat the flights
+     */
     void createFlights();
+    /**
+     * Function to discover the longest trip or trips if tied
+     * @param max Auxiliary field to store the absolut max through the recursion
+     * @return A vector with all the pairs of source and destination tied for longest trip
+     */
     vector<pair<T,T>> maxTrip(int &max);
+    /**
+     * Auxiliary function to discover the longest trip from a specific airport
+     * @param v The source airport
+     * @param stops Auxiliary field to store the number of current stops
+     * @param max The absolute max
+     * @param res The vector with all the pairs of source and destination
+     */
     void maxTrip_rec(Vertex<T> *v, int stops, int &max, vector<T> & res) const;
+    /**
+     * Function that prints the top k airports with the most flights
+     * @param k The number of airports to be printed
+     */
     void topAirTraffic(int k);
+    /**
+     * Auxiliary function to test for articulation points, using recursion
+     * @param v The airport currently being tested
+     * @param s Auxiliary stack for breadth first search
+     * @param res Set for the articulation points
+     * @param i Auxiliary field
+     */
     void dfs_art(Vertex<T> *v, stack<T> &s, unordered_set<T> &res, int &i);
+    /**
+     * Function that helps calculate all the possible destinations from an airport with a maximum number of stops
+     * @param vert The source airport
+     * @param k The max number of stops
+     * @param airports A vector with all the airports that are reachable with k stops
+     * @param cities A vector with all the cities that are reachable with k stops
+     * @param countries A vector with all the countries that are reachable with k stops
+     */
     void airportsAtDistance(Vertex<string> *vert, int k, vector<string> &airports, vector<string> &cities, vector<string> &countries);
+    /**
+     * Function to calculate the essential airports of the graph
+     * @return A set with all the airports that are an articulation point of the graph
+     */
     unordered_set<T> articulationPoints();
+    /**
+     * Function to find an airport by name
+     * @param name The name of the airport to search
+     * @return A vector with the codes of airports that satisfy the search
+     */
     vector<T> findAirportByName(T name);
+    /**
+     * Function to find an airport by city
+     * @param name The name of the city to search
+     * @return A vector with the codes of airports that satisfy the search
+     */
     vector<T> findAirportByCity(T city);
+    /**
+     * Function to find an airport by coordinates
+     * @param latitude The latitude to search
+     * @param longitude The longitude to search
+     * @return A vector with the closest airport to the given coordinates
+     */
     vector<T> findAirportByCoordinates(T latitude, T longitude);
+    /**
+     * Function that calculates the distance between two pairs of coordinates
+     * @param src_lat Latitude of source airport
+     * @param src_long Longitude of source airport
+     * @param dest_lat Latitude of destination airport
+     * @param dest_long Longitude of destination airport
+     * @return
+     */
     double haversine(double src_lat, double src_long, double dest_lat, double dest_long);
+    /**
+     * Function to get the best option of combination of flights from one of the airports in s to one in d
+     * @param s Vector with the codes of possible sources
+     * @param d Vector with the codes of possible destinations
+     * @return A vector with a vector for each source, and in that vector another one for each path
+     */
     vector<vector<vector<T>>> bestOption(vector<T> s, vector<T> d);
+    /**
+     * Auxiliary function to calculate the best option of flight
+     * @param v The source airport
+     * @param dest The destination airport
+     * @param path A vector to store the path, while in recursion
+     * @param stops The number of stops already done
+     * @param min The number of stops of the current best option
+     * @param res The final vector to store all the best options
+     */
     void dfsBestOption(Vertex<T> *v, Vertex<T> *dest, vector<vector<T>> &path, int stops, int &min, vector<vector<vector<T>>> &res);
 
     };
@@ -554,7 +911,7 @@ vector<T> Graph<T>::dfs(const T & source) const {
  * Returns a vector with the contents of the vertices by bfs order.
  */
 template <class T>
-vector<T> Graph<T>::bfs(const T & source) const {
+vector<T> Graph<T>::bfs(const T &source) const {
     vector<T> res;
     auto s = findVertex(source);
     if (s == NULL)
@@ -627,7 +984,6 @@ bool Graph<T>::dfsIsDAG(Vertex<T> *v) const {
 //=============================================================================
 // Exercise 1: Topological Sorting
 //=============================================================================
-// TODO
 /*
  * Performs a topological sorting of the vertices of a graph (this).
  * Returns a vector with the contents of the vertices by topological order.
